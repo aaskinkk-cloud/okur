@@ -675,8 +675,10 @@ html.nt-sekme .surum{color:#a08a62}
 .ny-yeni{display:flex;align-items:center;gap:8px;min-height:40px;padding-left:30px;color:#a88c5c}.ny-yeni svg{width:18px;height:18px;flex:none}
 .ny-yeni input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#5a3b1e;padding:8px 2px}
 .ny-tb{margin-top:6px;padding:8px 2px 2px;border-top:1px solid rgba(122,84,30,.15);font-size:13px;font-weight:700;color:#9a7544}.ny-tb small{opacity:.7}
-.nk-kgs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 2px}.nk-kgs button{flex:none}
-.nk-kgs button.yok{width:auto;padding:0 9px;border-radius:15px}
+.nk-arpan .nk-rs.nk-kgs{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;padding:3px 2px;overflow:visible}
+.nk-kgs button{width:34px;height:34px}
+.nk-kgs button.yok,.nk-kgs button.cz{width:100%;max-width:64px;height:34px;padding:0 4px;border-radius:17px;font:700 11.5px system-ui;color:#8a7d68}
+.nk-kgs button.cz{background:#fff;border:1.5px dashed #c9b88f;box-shadow:none}.nk-kgs button.cz.on{background:#5a3b1e;color:#fff;border-style:solid}
 .nk-kgs button.kg{background:var(--r);border:1px solid rgba(0,0,0,.12)}
 /* ===== 5.3: Hedef bölümleri (tablo) · Alışveriş bağlantısı ===== */
 .hb-tb{min-width:600px}.hb-tb th.hb-n{text-align:right;width:84px}.hb-tb th.hb-ck,.hb-tb td.hb-ck{text-align:center;width:34px}.hb-tb th.hb-x{width:30px}.hb-tb th.hb-tr{width:128px}
@@ -691,6 +693,19 @@ html.nt-sekme .surum{color:#a08a62}
 .kl-on a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-width:0}.kl-on img{width:20px;height:20px;border-radius:4px}.kl-on b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kl-on small{color:var(--soluk)}
 .kl-alt{display:flex;gap:8px;align-items:center}
 .hk-ekler>.ekle:only-child{grid-column:1/-1;flex:1 1 100%}
+
+/* 5.4 */
+.nt-kutub{height:34px;padding:0 12px;border:1.5px solid rgba(122,84,30,.35);border-radius:17px;background:rgba(255,255,255,.55);color:#6b4a22;font:700 13px system-ui,sans-serif;flex:none}
+.nt-kutub.on{background:#5a3b1e;color:#fff;border-color:#5a3b1e}
+.nt-yaz.kutulu #ntYaz{display:none}
+.nt-yaz.kutulu .nt-yap{flex:1 1 auto;max-height:none;border-top:0}
+.nt-yap{max-height:60%}
+.nkg-dg{display:flex;align-items:center}
+.nkg-ok{width:30px;height:24px;border:0;background:none;color:#b8a27a;padding:0;display:grid;place-items:center}.nkg-ok svg{width:17px;height:17px}.nkg-ok.on{color:#1f8f8a}
+.nk-czb{display:inline-flex;align-items:center;gap:5px}.nk-czb svg{width:15px;height:15px}.nk-czb.on{background:#5a3b1e!important;color:#fff!important;border-color:#5a3b1e!important}
+html.nt-cizgisiz .nkg{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%);background-size:100% 100%}
+html.nt-cizgisiz .nt-kagit{--kc:transparent!important}
+html.nt-cizgisiz .nt-satirlar{background-image:none}
 </style>
 </head>
 <body>
@@ -1100,7 +1115,7 @@ html.nt-sekme header.top{gap:6px}
 <script>
 (function(){
 'use strict';
-const SURUM='5.3';
+const SURUM='5.4';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2519,19 +2534,20 @@ function nkKagit(n){const L0=nkSat(n.metin),B=ntBas(L0[0]),r=ntKagitRenk(n),e=n.
     '<b class="nkg-t">'+(ntPin(n)?'<span class="nkg-pin">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+(esc(B.t)||'<i>Boş not</i>')+'</b>'+
     (rest.length?'<span class="nkg-m">'+esc(rest.join('\n'))+'</span>':'')+nkYapOzet(n)+
     '<span class="nkg-alt"><small>'+((n.baglar||[]).length?nkSvg(NKI.link):'')+nkTar(ntZ(n))+'</small>'+
-    (n.arsiv?'<button class="nk-geri" onclick="event.stopPropagation();A.ntArsiv(\''+id+'\')">Geri yükle</button>':'<button class="nkg-fav'+(n.fav?' on':'')+'" onclick="event.stopPropagation();A.ntFav(\''+id+'\')" aria-label="Favori" aria-pressed="'+!!n.fav+'">'+nkYildiz(n.fav)+'</button>')+'</span></div>'}
+    (n.arsiv?'<button class="nk-geri" onclick="event.stopPropagation();A.ntArsiv(\''+id+'\')">Geri yükle</button>':'<span class="nkg-dg"><button class="nkg-ok'+(n.bitti?' on':'')+'" onclick="event.stopPropagation();A.ntTamam(\''+id+'\')" aria-label="Tamamlandı" aria-pressed="'+!!n.bitti+'">'+nkSvg(NKI.ok)+'</button><button class="nkg-fav'+(n.fav?' on':'')+'" onclick="event.stopPropagation();A.ntFav(\''+id+'\')" aria-label="Favori" aria-pressed="'+!!n.fav+'">'+nkYildiz(n.fav)+'</button></span>')+'</span></div>'}
 /* iki sütun: kartlar tahmini yüksekliğe göre kısa sütuna eklenir (Keep gibi); sıra soldan sağa korunur */
 function nkgBlok(l){if(!ntSutun2())return '<div class="nkg-k1">'+l.map(nkKagit).join('')+'</div>';
   const k=[[],[]],y=[0,0];l.forEach(n=>{const L=nkSat(n.metin).length,h=3+Math.min(Math.max(L-1,0),ntIki()?8:5)+((n.yap||[]).length?Math.min((n.yap||[]).filter(x=>!x.ok).length,3)+1:0);const i=y[0]<=y[1]?0:1;k[i].push(n);y[i]+=h});
   return '<div class="nkg-grid"><div class="nkg-kol">'+k[0].map(nkKagit).join('')+'</div><div class="nkg-kol">'+k[1].map(nkKagit).join('')+'</div></div>'}
 /* ana sayfa etiket menüsü (C7): dokun = o etiketin notları; tekrar dokun = tümü */
-function ntEtkMenu(){const say=new Map();D.notlar.forEach(n=>{if(n.arsiv&&NOT.f!=='arsiv')return;(n.etk||[]).forEach(e=>say.set(e,(say.get(e)||0)+1))});
-  const l=(D.notEtiketler||[]).filter(e=>say.has(e));if(!l.length)return '';
-  return '<div class="nk-renkler nk-etkm" role="tablist" aria-label="Etiketler">'+nkSvg(NKI.etiket)+'<button class="'+(!NOT.etkF?'on':'')+'" onclick="A.ntEtkF(\'\')">Tümü</button>'+
+const ntCizgi=()=>{try{return localStorage.getItem('nt.cizgi')!=='0'}catch(e){return true}};
+function ntEtkMenu(){const cz='<button class="nk-czb'+(ntCizgi()?' on':'')+'" onclick="A.ntCizgiHepsi()" aria-pressed="'+ntCizgi()+'" title="Bütün notlarda çizgiyi aç / kapat">'+nkSvg('<path d="M4 7h16M4 12h16M4 17h16"/>')+(ntCizgi()?'Çizgili':'Çizgisiz')+'</button>';const say=new Map();D.notlar.forEach(n=>{if(n.arsiv&&NOT.f!=='arsiv')return;(n.etk||[]).forEach(e=>say.set(e,(say.get(e)||0)+1))});
+  const l=(D.notEtiketler||[]).filter(e=>say.has(e));if(!l.length)return '<div class="nk-renkler nk-etkm">'+cz+'</div>';
+  return '<div class="nk-renkler nk-etkm" role="tablist" aria-label="Etiketler">'+cz+nkSvg(NKI.etiket)+'<button class="'+(!NOT.etkF?'on':'')+'" onclick="A.ntEtkF(\'\')">Tümü</button>'+
     l.map(e=>{const r=nkEtkRenk(e);return '<button class="pc'+(NOT.etkF===e?' on':'')+'" style="--pb:'+r[0]+';--pf:'+r[1]+'" data-e="'+esc(e)+'" onclick="A.ntEtkF(this.dataset.e)">#'+esc(e)+' <small>'+say.get(e)+'</small></button>'}).join('')+'</div>'}
 /* yapılacaklar (C4): not penceresinde onay kutuları; işaretlenen üstü çizili olarak alttaki "Tamamlananlar"a iner */
 function ntYapCiz(){const n=ntBul(NOT.duz),el=$('#ntYap');if(!n||!el)return;const y=n.yap||[];
-  if(!y.length&&!NOT.yapAc){el.innerHTML='';el.hidden=true;return}el.hidden=false;
+  if(!y.length&&!NOT.yapAc&&!n.kutu){el.innerHTML='';el.hidden=true;return}el.hidden=false;
   const ak=y.filter(x=>!x.ok),tm=y.filter(x=>x.ok);
   const sat=x=>'<div class="ny'+(x.ok?' ok':'')+'" data-y="'+x.id+'">'+(x.ok?'<span class="ny-tut bos"></span>':'<span class="ny-tut" aria-label="Sürükle: sırayı değiştir" title="Sürükle">'+nkSvg('<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',1)+'</span>')+
     '<input type="checkbox" class="ny-ck"'+(x.ok?' checked':'')+' aria-label="Tamamlandı" onchange="A.ntYapIs(\''+x.id+'\',this.checked)">'+
@@ -2553,7 +2569,7 @@ function ntYapSurukle(el){const L=el.querySelector('#nyL');if(!L)return;
       const yeni=sira.map(i=>y.find(x=>x.id===i)).filter(Boolean).concat(y.filter(x=>!sira.includes(x.id)));if(yeni.map(x=>x.id).join()!==y.map(x=>x.id).join()){n.yap=yeni;ntYapKaydet(n)}};
     t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)}))}
 function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';
-  try{document.documentElement.classList.toggle('nt-yatik',ntYatik())}catch(e){}
+  try{document.documentElement.classList.toggle('nt-yatik',ntYatik());document.documentElement.classList.toggle('nt-cizgisiz',!ntCizgi())}catch(e){}
   const ark=D.notlar.filter(n=>n.arsiv).length;
   let l=ntSirala(D.notlar.filter(n=>F==='arsiv'?!!n.arsiv:!n.arsiv));
   if(F==='fav')l=l.filter(n=>n.fav);
@@ -2582,7 +2598,8 @@ function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';
     return '<button class="'+(DF?'nt-sat2 nk-dgrp':'nk-grp')+(kp?' kapali':'')+'" aria-expanded="'+!kp+'" onclick="A.ntGrup(\''+k+'\')">'+nkSvg(NKI.asagi)+ad+' <small>'+dizi.length+'</small></button>'+(kp?'':blok(dizi))};
   if(F==='tarih'&&l.length){const m=new Map();l.slice().sort((a,b)=>ntZ(b)-ntZ(a)).forEach(n=>{const [a,b]=nkGrupTar(ntZ(n));if(!m.has(a))m.set(a,[b,[]]);m.get(a)[1].push(n)});m.forEach((v,a)=>{g+=grup(a,v[0],v[1])})}
   else if(F==='etiket'&&l.length)NK_KAT.forEach(k=>{const d=l.filter(n=>nkKat(n)[0]===k[0]);if(d.length)g+=grup(k[0],k[1],d)});
-  else{const sb=l.filter(ntPin),dg=l.filter(n=>!ntPin(n));if(sb.length&&F!=='arsiv')g+=grup('sabit','Sabitlenenler',sb)+(dg.length?grup('diger','Diğer notlar',dg):'');else g+=blok(l)}
+  else{const bt=F==='arsiv'?[]:l.filter(n=>n.bitti),ak=l.filter(n=>!(F!=='arsiv'&&n.bitti)),sb=ak.filter(ntPin),dg=ak.filter(n=>!ntPin(n));if(sb.length&&F!=='arsiv')g+=grup('sabit','Sabitlenenler',sb)+(dg.length?grup('diger','Diğer notlar',dg):'');else g+=blok(ak);
+    if(bt.length)g+=grup('bitti','Tamamlananlar',bt)}   /* 5.4: ✓ ile işaretlenen not ana sayfanın en altındaki Tamamlananlar'a iner */
   if(!l.length)g+='<p class="nk-bos">'+(q?'Aramaya uyan not yok.':F==='fav'?'Favori not yok. Kartlardaki ☆ ile ekle.':F==='arsiv'?'Arşiv boş. Notu açıp “Arşivle” ile buraya taşıyabilirsin.':F==='etiket'&&NOT.renk?'Bu renkte not yok.':F==='tum'?'':'Henüz not yok.')+'</p>';
   if(DF){if(F==='tum'&&!q)for(let i=l.length;i<14;i++)g+='<div class="nt-sat2 nt-bosluk" onclick="A.ntUstte()" aria-hidden="true"></div>';
     h+='<div class="nt-kagit nt-defter nk-defter'+(ntIki()?' iki':'')+(ntYatik()?' yatik':'')+'"><div class="nt-satirlar" id="ntSatirlar">'+g+'</div></div>'}
@@ -2626,7 +2643,7 @@ function ntAltCiz(){const n=ntBul(NOT.duz),el=$('#ntAlt');if(!n||!el)return;cons
     '<div class="nk-arb">Etiketler<button class="nk-arbd'+(NOT.etkDuz?' on':'')+'" onclick="A.ntEtkDuz()">'+(NOT.etkDuz?'Tamam':'Düzenle')+'</button></div><div class="nk-etkl">'+(D.notEtiketler||[]).map(x=>{const r=nkEtkRenk(x),on=e.includes(x);
       return '<button class="nk-etb'+(on?' on':'')+'" style="--pb:'+r[0]+';--pf:'+r[1]+'" data-e="'+esc(x)+'" onclick="A.'+(NOT.etkDuz?'ntEtkSil':'ntEtkSec')+'(this.dataset.e)" aria-pressed="'+on+'">#'+esc(x)+(NOT.etkDuz?'<i>×</i>':on?'<i>✓</i>':'')+'</button>'}).join('')+
       '<label class="nk-etyeni"><input id="ntEtkYeni" placeholder="+ Yeni etiket" maxlength="24" enterkeyhint="done" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.ntEtkEkle()}"><button onclick="A.ntEtkEkle()" aria-label="Etiketi ekle">'+nkSvg(NKI.arti)+'</button></label></div>'+
-    '<div class="nk-arb">Kâğıt<button class="nk-arbd'+(n.cizgisiz?' on':'')+'" onclick="A.ntCizgisiz()" aria-pressed="'+!!n.cizgisiz+'">'+(n.cizgisiz?'✓ Çizgisiz':'Çizgisiz')+'</button></div><div class="nk-rs nk-kgs"><button class="yok'+(!n.kagit?' on':'')+'" onclick="A.ntKagitSec(\'\')" aria-label="Otomatik (etikete göre)" title="Otomatik (etikete göre)">Oto</button>'+NT_KAGIT.map(x=>'<button style="--r:'+x[2]+'" class="kg'+(n.kagit===x[0]?' on':'')+'" onclick="A.ntKagitSec(\''+x[0]+'\')" aria-label="'+x[1]+'" title="'+x[1]+'"></button>').join('')+'</div>'+
+    '<div class="nk-arb">Kâğıt rengi ve çizgi</div><div class="nk-rs nk-kgs"><button class="yok'+(!n.kagit?' on':'')+'" onclick="A.ntKagitSec(\'\')" aria-label="Otomatik (etikete göre)" title="Otomatik (etikete göre)">Oto</button>'+NT_KAGIT.map(x=>'<button style="--r:'+x[2]+'" class="kg'+(n.kagit===x[0]?' on':'')+'" onclick="A.ntKagitSec(\''+x[0]+'\')" aria-label="'+x[1]+'" title="'+x[1]+'"></button>').join('')+'<button class="cz'+(n.cizgisiz?' on':'')+'" onclick="A.ntCizgisiz()" aria-pressed="'+!!n.cizgisiz+'">Çizgisiz</button></div>'+
     '<div class="nk-arb">Renk</div><div class="nk-rs"><button class="yok'+(!n.renk?' on':'')+'" onclick="A.ntRenkSec(\'\')" aria-label="Konu rengi" title="Konu rengi">A</button>'+NK_RENK.map(x=>'<button style="--r:'+x[1]+'" class="'+(n.renk===x[0]?'on':'')+'" onclick="A.ntRenkSec(\''+x[0]+'\')" aria-label="'+x[2]+'" title="'+x[2]+'"></button>').join('')+'</div>'+
     '<div class="nk-arb">İşlemler</div><div class="nk-sira">'+
       bt('','A.ntSabit(\''+id+'\')',nkSvg(NKI.pin),'Sabitle',!!n.sabit&&!n.bas)+bt('','A.ntBas(\''+id+'\')',nkSvg(NKI.bas),'Başa tuttur',!!n.bas)+
@@ -2649,7 +2666,7 @@ function ntGit(h){const [t,x]=String(h||'').split(':');
   ntKapat();try{window.parent.OB.git(h)}catch(e){toast('Bu bağlantı Okur & Bütçe uygulamasında açılır')}}
 /* yazma: sarı not kâğıdı, yazdıkça kaydedilir */
 function ntDuzen(id){const n=ntBul(id);if(!n)return;
-  NOT.yapAc=false;const o=ntKatman('<div class="nt-kagit nt-yaz" style="'+ntKagitStil(n)+'"><div class="nt-bas"><span id="ntDurum">'+(n.olusturma?ntTarih(n.olusturma):'')+'</span><button class="nt-x nt-yapb" onclick="A.ntYapAc()" aria-label="Yapılacak listesi" title="Yapılacak listesi">'+nkSvg(NKI.ok)+'</button><button class="nt-x" onclick="A.ntBitti()" aria-label="Bitti">×</button></div>'+
+  NOT.yapAc=false;const o=ntKatman('<div class="nt-kagit nt-yaz'+(n.kutu?' kutulu':'')+'" style="'+ntKagitStil(n)+'"><div class="nt-bas"><span id="ntDurum">'+(n.olusturma?ntTarih(n.olusturma):'')+'</span><button class="nt-kutub'+(n.kutu?' on':'')+'" id="ntKutuB" onclick="A.ntKutu()" aria-pressed="'+!!n.kutu+'" title="Satırları onay kutusuna çevir / metne döndür">'+(n.kutu?'≡ Metin':'☐ Kutucuk')+'</button><button class="nt-x" onclick="A.ntBitti()" aria-label="Bitti">×</button></div>'+
     '<input id="ntBaslik" class="nt-bsl" placeholder="'+esc(ntBol(n.metin)[0]?'Başlık':(ntBas(nkSat(n.metin)[0]).t||'Başlık'))+'" spellcheck="true" enterkeyhint="next" autocomplete="off" value="'+esc(ntBol(n.metin)[0])+'">'+
     '<textarea id="ntYaz" placeholder="Aklından geçeni yaz…" spellcheck="true">'+esc(ntBol(n.metin)[1])+'</textarea><div class="nt-yap" id="ntYap" hidden></div></div>'+
     '<div class="nt-baglar" id="ntBaglar"></div><div class="nk-alt" id="ntAlt"></div>','yazim');
@@ -2685,6 +2702,14 @@ function ntSeciciAc(ifade,degis){NTS.ifade=ifade;NTS.degis=degis;NTS.ara='';
   const p=document.createElement('div');p.id='ntSec';p.className='nt-secici';p.innerHTML='<div class="nt-pen2"><div class="nt-bas"><span>“'+esc(ifade.length>40?ifade.slice(0,39)+'…':ifade)+'” neye bağlansın?</span><button class="nt-x" onclick="A.ntSecKapat()" aria-label="Kapat">×</button></div><div class="nt-sek"></div><input class="inp" type="search" placeholder="Ara" oninput="A.ntSecAra(this.value)"><div class="nt-sl"></div></div>';
   $('#ntKat').appendChild(p);ntSecici()}
 const NTA={
+  /* 5.4: Kutucuk modu (Keep gibi) — metnin satırları onay kutusuna döner, metin alanı gizlenir; tekrar dokun = maddeler metne döner (tamamlananlar "✓ " ile) */
+  ntKutu:()=>{const n=ntBul(NOT.duz);if(!n)return;const ta=$('#ntYaz');
+    if(!n.kutu){const L=(ta?ta.value:'').split('\n').map(x=>x.trim()).filter(Boolean),y=n.yap||[];
+      n.yap=y.filter(x=>!x.ok).concat(L.map(m=>({id:yid('Y'),m:m.replace(/^([-•*☐□]|\[ \])\s*/,''),ok:false})),y.filter(x=>x.ok));if(ta)ta.value='';n.kutu=true;NOT.yapAc=true}
+    else{const sat=(n.yap||[]).map(x=>(x.ok?'✓ ':'')+x.m);if(ta)ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+sat.join('\n');n.yap=[];delete n.kutu;NOT.yapAc=false}
+    ntYazKaydet();ntYapKaydet(n);const k=document.querySelector('#ntKat .nt-yaz');if(k)k.classList.toggle('kutulu',!!n.kutu);
+    const b=$('#ntKutuB');if(b){b.classList.toggle('on',!!n.kutu);b.textContent=n.kutu?'≡ Metin':'☐ Kutucuk';b.setAttribute('aria-pressed',String(!!n.kutu))}
+    ntYapCiz();if(n.kutu)setTimeout(()=>{const i=$('#nyYeni');if(i)i.focus()},40);toast(n.kutu?'Satırlar onay kutusu oldu':'Maddeler metne döndü')},
   ntYapAc:()=>{const n=ntBul(NOT.duz);if(!n)return;NOT.yapAc=true;ntYapCiz();setTimeout(()=>{const i=$('#nyYeni');if(i){i.focus();i.scrollIntoView({block:'nearest'})}},30)},
   ntYapEkle:()=>{const n=ntBul(NOT.duz),i=$('#nyYeni');if(!n||!i)return;const v=i.value.trim();if(!v)return;const y=n.yap||[];n.yap=y.filter(x=>!x.ok).concat([{id:yid('Y'),m:v,ok:false}],y.filter(x=>x.ok));ntYapKaydet(n);ntYapCiz();const j=$('#nyYeni');if(j)j.focus()},
   ntYapIs:(yid_,v)=>{const n=ntBul(NOT.duz);if(!n)return;const y=n.yap||[],x=y.find(z=>z.id===yid_);if(!x)return;x.ok=!!v;
@@ -2693,6 +2718,7 @@ const NTA={
   ntYapSil:yid_=>{const n=ntBul(NOT.duz);if(!n)return;n.yap=(n.yap||[]).filter(z=>z.id!==yid_);ntYapKaydet(n);ntYapCiz()},
   ntKagitSec:k=>{const n=ntBul(NOT.duz);if(!n)return;if(k)n.kagit=k;else delete n.kagit;n.duzenleme=Date.now();kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntAltCiz();ciz()},
   ntCizgisiz:()=>{const n=ntBul(NOT.duz);if(!n)return;if(n.cizgisiz)delete n.cizgisiz;else n.cizgisiz=true;kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntAltCiz();ciz()},
+  ntCizgiHepsi:()=>{const y=!ntCizgi();try{localStorage.setItem('nt.cizgi',y?'1':'0')}catch(e){}document.documentElement.classList.toggle('nt-cizgisiz',!y);ciz();toast(y?'Bütün notlar çizgili':'Bütün notlar çizgisiz')},
   ntGorSec:v=>{ntYerindeBitir();try{localStorage.setItem('nt.gorunum',v)}catch(e){}ciz()},
   ntSutunSec:v=>{try{localStorage.setItem('nt.sutun',v)}catch(e){}ciz()},
   ntYerinde,ntUstte:()=>{const y=document.querySelector('.nk-yeni,.nt-yeni-sat');if(!y||y.classList.contains('nk-yaziyor')||y.classList.contains('nt-sat-yaz'))return;y.scrollIntoView({block:'nearest'});ntYerinde('',y)},

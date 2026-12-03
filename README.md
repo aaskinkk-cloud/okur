@@ -7,6 +7,12 @@
 
 
 
+## 141 (04.12.2026) · Notlar düzeltmeleri (Bütçe & Hedef 5.4)
+- **Kâğıt rengi ve çizgi bölümü yarım görünüyordu:** 8 sütunluk ızgaraya 9 düğme konmuş, yana kayan satırda sonuncusu taşıyordu. Artık 5×2 eşit ızgara: Oto + 8 renk + **Çizgisiz**.
+- **☐ Kutucuk** (not penceresinin üstünde, yazılı düğme): notun satırları onay kutusuna döner, metin alanı gizlenir, liste tam boy. Tekrar dokun (≡ Metin) = maddeler metne döner (tamamlananlar "✓ " ile). İşaretlenen madde üstü çizili olarak alttaki **Tamamlananlar**'a iner.
+- **Ana sayfada tamamlanan not en altta:** kartlardaki ✓ (kâğıt kartlara da eklendi) ile işaretlenen not **Tamamlananlar** bölümüne iner; işaret kaldırılınca geri döner.
+- **Tek tuşla bütün notların çizgisi:** Notlar ana sayfasının üstünde **Çizgili / Çizgisiz** düğmesi (kartlarda ve yazma alanında; tercih hatırlanır). Not başına Çizgisiz ayrıca duruyor.
+
 ## 140 (03.12.2026) · Notlar: kâğıt kartlar, yapılacaklar, renkler, etiket menüsü · Hedef bölümleri · Alışveriş bağlantısı (Bütçe & Hedef 5.3)
 **Notlar**
 - **Defter çizgileri kesilmiyordu — kök neden [muhtemel]:** çizgiler yazı alanı boyunca tek parça dev bir degrade resim olarak çiziliyordu; telefonda bu resim ekran kartının doku sınırını aşınca belli satırdan sonra hiç çizilmiyordu. Artık çizgi tek satırlık küçük bir karo olarak tekrarlanır: içerik ne kadar uzarsa uzasın çizgi devam eder, metinle birlikte kayar, satır yüksekliğiyle hizalıdır (masaüstünde 700 satırla denendi; telefonda denenmedi).
