@@ -7,6 +7,11 @@
 
 
 
+## 142 (04.12.2026) · Kutucuk ve çizgi simgeleri, paragraf maddeler (Bütçe & Hedef 5.5)
+- Not penceresinin üstünde yazılı düğme yerine iki simge: **☑ onay kutuları** ve **≡ çizgili / çizgisiz** (bütün notlar; ana sayfadaki düğmeyle aynı ayar). Açıkken koyu zeminli.
+- Kutucuk maddesi artık **paragrafın tamamını** gösterir (tek satıra kesilmez; madde yüksekliği yazıya göre büyür).
+- **Kök neden — paragraf arası boşluk kayboluyordu:** metin maddelere çevrilirken boş satırlar atılıyor, geri dönüşte maddeler tek satır aralığıyla birleşiyordu. Artık paragraflar arasında boş satır varsa geri dönüşte aynen konur (denendi: gidiş-dönüş sonrası metin birebir aynı).
+
 ## 141 (04.12.2026) · Notlar düzeltmeleri (Bütçe & Hedef 5.4)
 - **Kâğıt rengi ve çizgi bölümü yarım görünüyordu:** 8 sütunluk ızgaraya 9 düğme konmuş, yana kayan satırda sonuncusu taşıyordu. Artık 5×2 eşit ızgara: Oto + 8 renk + **Çizgisiz**.
 - **☐ Kutucuk** (not penceresinin üstünde, yazılı düğme): notun satırları onay kutusuna döner, metin alanı gizlenir, liste tam boy. Tekrar dokun (≡ Metin) = maddeler metne döner (tamamlananlar "✓ " ile). İşaretlenen madde üstü çizili olarak alttaki **Tamamlananlar**'a iner.
