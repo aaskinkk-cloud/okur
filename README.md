@@ -7,6 +7,24 @@
 
 
 
+## 140 (03.12.2026) · Notlar: kâğıt kartlar, yapılacaklar, renkler, etiket menüsü · Hedef bölümleri · Alışveriş bağlantısı (Bütçe & Hedef 5.3)
+**Notlar**
+- **Defter çizgileri kesilmiyordu — kök neden [muhtemel]:** çizgiler yazı alanı boyunca tek parça dev bir degrade resim olarak çiziliyordu; telefonda bu resim ekran kartının doku sınırını aşınca belli satırdan sonra hiç çizilmiyordu. Artık çizgi tek satırlık küçük bir karo olarak tekrarlanır: içerik ne kadar uzarsa uzasın çizgi devam eder, metinle birlikte kayar, satır yüksekliğiyle hizalıdır (masaüstünde 700 satırla denendi; telefonda denenmedi).
+- **Arama:** büyük/küçük harf duyarsız, Türkçe doğru (İ/i, I/ı, Ş/ş, Ğ/ğ, Ç/ç, Ö/ö, Ü/ü — cihazın yerel ayarına güvenmeden elle eşlenir). Aksan duyarsızlığı yok: "s" yazınca "ş" bulunmaz. Etiket adlarında ve yapılacak maddelerinde de arar.
+- **Başlık:** kartta başlık ilk satırın ilk 3 kelimesi (en çok ~30 harf, fazlası "…"); satırın kalanı önizlemede devam eder. Düzenlerken 40 harften uzun ilk satır başlık alanına değil metne girer (başlık yerinde otomatik başlık soluk görünür). Kayıtlı metin değişmez.
+- **Yapılacaklar (not penceresi):** üst sağdaki ✓ düğmesi listeyi açar. Onay kutusu işaretlenince madde üstü çizili olarak aynı sayfanın altındaki **Tamamlananlar**'a iner, işaret kaldırılınca geri döner. Solundaki tutamaçtan tutup parmakla yukarı/aşağı taşınır. Kartta ilk 3 açık madde ve "☑ 2/5" görünür.
+- **Kâğıt kartlar (yeni ana görünüm):** her not ayrı çizgili kâğıt kart; Sabitlenenler / Diğer bölümleri korunur. Aa › **Tek sütun / İki sütun** (iki sütunda kartlar içerik kadar uzun, kısa sütuna dizilir). Eski **Kart** ve **Defter** görünümleri Aa menüsünde seçenek olarak duruyor.
+- **Kâğıt rengi:** not penceresi › Araçlar › Kâğıt: Sarı, Pembe, Mavi, Yeşil, Turuncu, Lila, Nane, Beyaz; **Çizgisiz** seçeneği; "Oto" = otomatik.
+- **Otomatik renk:** notun ilk etiketine, yoksa metindeki ilk #etikete, yoksa konusuna göre hafif toz (pastel) renk; aynı etiket hep aynı renk. Elle seçilen kâğıt rengi otomatiğe üstün gelir.
+- **Etiketler menüsü:** Notlar ana sayfasının üstünde etiket şeridi (sayılarıyla); dokununca o etiketin notları süzülür, "Tümü" ile kalkar. Etiket seçiliyken yazılan yeni nota o etiket verilir. Kâğıt kartın sağ üst köşesinde etiket rozeti (#ev, birden fazlaysa "+1").
+- Google ile giriş + Drive eşitleme (C9): **askıda**.
+
+**Bütçe & Hedef**
+- **Hedef sekmesi bölüm bölüm (yeni varsayılan görünüm):** Hedefler · Hedefteki · Yapılacaklar; her bölüm açılır-kapanır başlıklı, Düğün sekmesindeki gibi tablo (Ürün/İş · İşlem tarihi · Adet · Birim · Tutar · ✓ · ⋯), alınan/kalan toplamı. Eski "Liste" ve "Her hedef ayrı" görünümleri seçenek olarak duruyor.
+- **Taşıma:** Bütçe'deki adı "HEDEF…" (HEDEFLEDİKLERİM, Hedefteki…) ve "YAPILACAK…" olan bölümler, bütün aylardan bir kez Hedef sekmesine taşındı; aynı adlı kalemler birleştirildi (en son aydaki kalır), ödendi işareti ✓ olarak geçti. Taşınan bölümlerin aslı veride `hedefGocYedek` olarak saklanır (yedek dosyasına da girer). Bu bölümler genel toplama zaten dahil değildi (plan), bütçe toplamı değişmez.
+- **İşlem tarihi:** Hedef kayıtlarında yeni alan; yeni kayıtta bugün, tabloda düzenlenebilir sütun. Taşınan eski kayıtlarda boş (uydurma tarih yazılmadı).
+- **Alışveriş bölümünde bağlantı:** her kalemin adının yanında küçük 🔗 düğmesi; bölüm altında "Link ekle". Kompakt pencere: **Yapıştır** düğmesi, alan adı önizlemesi (simgesiyle), Kaydet / Kaldır. Bağlantılı kalemin altında küçük alan adı rozeti, dokununca açılır. Android uygulamasında ürün adı/fiyatı siteden okunabilirse boş alanlara yazılır.
+
 ## 139 (27.11.2026) · 138 düzeltmesi
 - 138'deki "yükseklik serbest" kuralı Okur'un kendi cümle arası boşluklarını (Cümle bitince yeni satır) da sıfırlıyordu; bu boşluk öğeleri (span.okb) kuraldan çıkarıldı, boşluklar eskisi gibi.
 - Üst üste binen satırlar: örnek kitaplarla (2 yazı tipi × 2 boyut × paragraf/girinti × cümle bölme açık/kapalı) yeniden üretilemedi; kullanıcının kitabıyla incelenecek.
