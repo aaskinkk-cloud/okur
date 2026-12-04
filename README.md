@@ -7,6 +7,11 @@
 
 
 
+## 149 (04.12.2026) · Tamamlananlar listenin altında ve mat (Bütçe & Hedef 5.11)
+- İşaretlenen kayıtlar (ödendi / alındı / yapıldı / tahsil) **listenin altına iner, gri ve soluk** görünür; yapılmayanlar üstte, canlı. İşaret kaldırılınca yukarı döner.
+- Geçerli yerler: **Bütçe** bölümlerindeki kalemler, **Fındık** kalemleri ve Teslim/Satış satırları, **Hedef**'in bütün görünümleri (Vitrin, Bölümler, Liste, Ayrı kart). Notlar'daki yapılacaklar zaten böyleydi.
+- Yalnız ekrandaki sıra değişir; kayıtlı sıra korunur (elle sürükleyip sıralayınca ekrandaki sıra kaydedilir). Yeni eklenen kalem yapılmayanların sonuna gelir ve odaklanır.
+
 ## 148 (04.12.2026) · Not sayfasında yazılan madde kaybolmaz (Bütçe & Hedef 5.10)
 - **Kök neden:** "Madde ekle" kutusuna yazıp Enter'a basmadan **Bitti / ×**'e dokununca madde eklenmiyordu; notun başka metni yoksa not boş sayılıp **siliniyordu** (ana sayfada hiçbir şey görünmüyordu). Düzenlenen maddenin son hali de pencere kapanırken kayboluyordu.
 - Artık kapanışta ve uygulama arka plana geçince bekleyen yazı maddeye eklenir, düzenlenen maddeler kaydedilir. Denendi: yeni not → kutucuk → "2 masa 1 koltuk geldi" yaz → Bitti → not ana sayfada.

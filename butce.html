@@ -1109,6 +1109,13 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.11: tamamlananlar mat (gri, soluk), yapılacaklar canlı */
+.kalem.odendi{opacity:.55;filter:grayscale(.85)}.kalem.odendi .ad,.kalem.odendi .tutar,.kalem.odendi .hc{opacity:1}
+.kalem.odendi .ad{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soluk) 60%,transparent)}
+.hb-tb tr.odendi td{background:none!important;opacity:.55;filter:grayscale(.85)}.hb-tb tr.odendi .ad{opacity:1}
+.c-gelir tr.tahsil td{opacity:.55;filter:grayscale(.85)}
+.hkart.alindi{opacity:.55;filter:grayscale(.85)}
+.hv-k.al,.hv-is.al{opacity:.55;filter:grayscale(.85)}
 /* 5.9: Tamamlananlar — gri (siyah-beyaz), daha küçük kutu; kalın renk çizgisi altta */
 html .nk.bitti{min-height:52px;padding:7px 10px;gap:10px;filter:grayscale(1);opacity:.82;border-top:1px solid #e6e0d4;border-bottom:4px solid var(--nr,#d9cdb2);box-shadow:0 1px 2px rgba(60,45,20,.05)}
 html.gr-kd .nk.bitti{border-top:1px solid rgba(255,255,255,.95);border-bottom:5px solid var(--nr,#d9cdb2)}
@@ -1206,7 +1213,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.10';
+const SURUM='5.11';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1473,9 +1480,12 @@ function bolumHtml(b){
     '<button onclick="A.hepsiIsaret(\''+b.id+'\')" title="Hepsini işaretle">✓ Hepsi</button><button onclick="A.isaretKaldir(\''+b.id+'\')" title="İşaretleri kaldır">☐ Kaldır</button>'+
     '<button class="sigma'+(plan?' dis':'')+'" onclick="A.bolPlan(\''+b.id+'\')" title="Genel toplama dahil mi?">'+(plan?'Σ dışı':'Σ dahil')+'</button>'+
     '<button onclick="A.bolMenu(\''+b.id+'\')" aria-label="Bölüm işlemleri">⋯</button></div>'+
-    (kal.map(k=>kalemHtml(b,k)).join('')||'<div class="bos">'+(b.kalemler.length?'Süzgece uyan kalem yok':'Kalem yok')+'</div>')+
+    (altaAl(kal,k=>k.odendi).map(k=>kalemHtml(b,k)).join('')||'<div class="bos">'+(b.kalemler.length?'Süzgece uyan kalem yok':'Kalem yok')+'</div>')+
     (alisMi(b)?'<div class="hk-ekler"><button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button><button class="ekle ul-ekle" onclick="A.kLink(\''+b.id+'\')"><svg class="ic"><use href="#i-link"/></svg>Link ekle</button></div>':'<button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button>')+'</div></section>';
 }
+/* 5.11: tamamlananlar (ödendi / alındı / yapıldı / tahsil) listenin altına iner ve mat görünür; yapılmayanlar üstte, canlı.
+   Yalnız gösterim sırası: kayıtlı sıra değişmez (elle sıralama yapılınca ekrandaki sıra kaydedilir). */
+const altaAl=(l,f)=>l.filter(x=>!f(x)).concat(l.filter(f));
 function kalemHtml(b,k){
   return '<div class="kalem kb'+(k.odendi?' odendi':'')+(k.yesil?' yesil':'')+'" id="k-'+k.id+'" data-kid="'+k.id+'"><button class="tut" data-bid="'+b.id+'" data-kid="'+k.id+'" aria-label="Taşı: sürükle ya da dokun">⋮⋮</button>'+
     (alisMi(b)?'<span class="kad"><span class="kad-s">'+(k.link&&k.gorsel?'<a class="kimg" href="'+esc(k.link)+'" target="_blank" rel="noopener" aria-label="Ürün sayfasını aç"><img src="'+esc(k.gorsel)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>':'')+'<input class="hc ad" value="'+esc(k.ad)+'" placeholder="Kalem adı" onchange="A.kalemYaz(\''+b.id+'\',\''+k.id+'\',\'ad\',this.value)"><button class="klb'+(k.link?' on':'')+'" onclick="A.kLink(\''+b.id+'\',\''+k.id+'\')" aria-label="Bağlantı" title="Bağlantı"><svg class="ic"><use href="#i-link"/></svg></button></span>'+(k.link?'<a class="klnk" href="'+esc(k.link)+'" target="_blank" rel="noopener">'+esc(ulSite(k.link)||'bağlantı')+' ↗</a>':'')+'</span>':
@@ -1522,8 +1532,8 @@ function findikHtml(){
   const ab=U.fAB!=null?U.fAB:s.kalemler.some(k=>(k.adet!==''&&k.adet!=null)||(k.birim!==''&&k.birim!=null));const G=ab?'fgrid':'f2grid';
   h+='<div class="bol-arac"><button class="'+(ab?'on':'')+'" onclick="A.fAB('+(!ab)+')">Adet × Fiyat sütunları: '+(ab?'açık':'kapalı')+'</button></div>';
   h+='<div class="th '+G+'"><span>Kalem</span>'+(ab?'<span>Adet</span><span>Birim</span>':'')+'<span>Tutar</span><span>✓</span><span></span></div>';
-  h+=s.kalemler.map(k=>{const oto=k.adet!==''&&k.birim!==''&&k.adet!=null&&k.birim!=null;
-    return '<div class="kalem '+G+(k.odendi?' odendi':'')+'">'+
+  h+=altaAl(s.kalemler,k=>k.odendi).map(k=>{const oto=k.adet!==''&&k.birim!==''&&k.adet!=null&&k.birim!=null;
+    return '<div class="kalem '+G+(k.odendi?' odendi':'')+'" data-fid="'+k.id+'">'+
       '<input class="hc ad" value="'+esc(k.ad)+'" placeholder="Kalem" onchange="A.fYaz(\''+k.id+'\',\'ad\',this.value)">'+
       (ab?'<input class="hc sag" inputmode="decimal" value="'+esc(tl(k.adet))+'" placeholder="–" onchange="A.fYaz(\''+k.id+'\',\'adet\',this.value)">'+
       '<input class="hc sag" inputmode="decimal" value="'+esc(tl(k.birim))+'" placeholder="–" onchange="A.fYaz(\''+k.id+'\',\'birim\',this.value)">':'')+
@@ -1533,8 +1543,8 @@ function findikHtml(){
   h+='<button class="ekle" onclick="A.fEkle()">+ Kalem ekle</button></section>';
   h+='<section class="bol c-gelir"><div class="bol-bas"><b class="bol-ad"><svg class="ic"><use href="#i-gelir"/></svg>TESLİM / SATIŞ (GELİR)</b><span class="bol-top"><b>'+T0(r.gel)+'</b><i>'+T0(r.kg)+' kg</i></span></div>';
   h+='<div class="kaydir"><table class="tb"><thead><tr><th style="width:132px">Tarih</th><th>Açıklama</th><th style="width:70px">Kg</th><th style="width:76px">Fiyat</th><th style="width:96px">Tutar</th><th style="width:44px">Tahsil</th><th style="width:30px"></th></tr></thead><tbody>'+
-    (s.gelir.map(g=>{const oto=g.kg!==''&&g.fiyat!==''&&g.kg!=null&&g.fiyat!=null;
-      return '<tr><td><input class="hc" type="date" value="'+esc(g.tarih)+'" onchange="A.gYaz(\''+g.id+'\',\'tarih\',this.value)"></td>'+
+    (altaAl(s.gelir,g=>g.tahsil).map(g=>{const oto=g.kg!==''&&g.fiyat!==''&&g.kg!=null&&g.fiyat!=null;
+      return '<tr class="'+(g.tahsil?'tahsil':'')+'" data-gid="'+g.id+'"><td><input class="hc" type="date" value="'+esc(g.tarih)+'" onchange="A.gYaz(\''+g.id+'\',\'tarih\',this.value)"></td>'+
       '<td><input class="hc" value="'+esc(g.aciklama)+'" placeholder="Alıcı, çuval…" onchange="A.gYaz(\''+g.id+'\',\'aciklama\',this.value)"></td>'+
       '<td><input class="hc sag" inputmode="decimal" value="'+esc(tl(g.kg))+'" onchange="A.gYaz(\''+g.id+'\',\'kg\',this.value)"></td>'+
       '<td><input class="hc sag" inputmode="decimal" value="'+esc(tl(g.fiyat))+'" onchange="A.gYaz(\''+g.id+'\',\'fiyat\',this.value)"></td>'+
@@ -1691,7 +1701,7 @@ function hedefGoc(d){d.meta=d.meta||{};if(d.meta.hedefGoc53)return;const yedek=[
   if(yedek.length)d.hedefGocYedek={tarih:Date.now(),bolumler:yedek};d.meta.hedefGoc53=1}
 function hTabloHtml(l,g){
   return '<div class="kaydir"><table class="tb hb-tb"><thead><tr><th class="hb-ad">'+(g==='yapilacak'?'İş':'Ürün / hedef')+'</th><th class="hb-tr">İşlem tarihi</th><th class="hb-n">Adet</th><th class="hb-n">Birim</th><th class="hb-n">Tutar</th><th class="hb-ck">✓</th><th class="hb-x"></th></tr></thead><tbody>'+
-    (l.map(k=>{const id=k.id;return '<tr class="'+(k.alindi?'odendi':'')+'" data-id="'+id+'">'+
+    (altaAl(l,k=>k.alindi).map(k=>{const id=k.id;return '<tr class="'+(k.alindi?'odendi':'')+'" data-id="'+id+'">'+
       '<td><span class="hb-adk"><input class="hc ad" value="'+esc(k.ad)+'" placeholder="'+(g==='yapilacak'?'Yapılacak iş':'Ürün / hedef')+'" onchange="A.hYaz(\''+id+'\',\'ad\',this.value)">'+(k.link?'<a class="lnk" href="'+esc(k.link)+'" target="_blank" rel="noopener" aria-label="Bağlantıyı aç" title="'+esc(ulSite(k.link))+'">↗</a>':'')+'</span></td>'+
       '<td><input class="hc" type="date" value="'+esc(k.tarih||'')+'" aria-label="İşlem tarihi" onchange="A.hYaz(\''+id+'\',\'tarih\',this.value)"></td>'+
       '<td>'+hSayiIn(k,'adet','1','a-adet')+'</td><td>'+hSayiIn(k,'birim','0','a-birim')+'</td><td>'+hSayiIn(k,'tutar','0','tutar a-tutar')+'</td>'+
@@ -1797,11 +1807,11 @@ function hedefHtml(){
   if(!kart){
     h+='<section class="bol c-hedef"><div class="bol-bas"><b class="bol-ad"><svg class="ic"><use href="#i-hedef"/></svg>HEDEFLER</b><span class="bol-top" data-hg="*"><b>'+T0(r.al)+'</b><i>tümü '+T0(r.top)+'</i></span></div>'+suz+
       '<div class="th hk"><span class="a-ad">Ürün</span><span class="a-adet">Adet</span><span class="a-birim">Birim fiyatı</span><span class="a-tutar">Tutar</span><span class="a-ck">✓</span><span class="a-x"></span></div>'+
-      (l.map(hSatir).join('')||'<div class="bos">Kayıt yok</div>')+
+      (altaAl(l,k=>k.alindi).map(hSatir).join('')||'<div class="bos">Kayıt yok</div>')+
       '<div class="alt-top" data-hg="*">'+hAltIc(r)+'</div><div class="hk-ekler"><button class="ekle" onclick="A.hEkle()">+ Hedef ekle</button><button class="ekle ul-ekle" onclick="A.ulAc()"><svg class="ic"><use href="#i-link"/></svg>Ürün linki ekle</button></div></section>';
     return h}
   h+='<div class="hk-suz">'+suz+'</div>';
-  h+=l.map(k=>hKart(k,D.hedefler.indexOf(k))).join('')||'<div class="kart bos">Kayıt yok</div>';
+  h+=altaAl(l,k=>k.alindi).map(k=>hKart(k,D.hedefler.indexOf(k))).join('')||'<div class="kart bos">Kayıt yok</div>';
   h+='<div class="hk-toplam alt-top" data-hg="*">'+hAltIc(r)+'</div><div class="hk-ekler kart"><button class="btn ana hk-yeni" onclick="A.hEkle()"><svg class="ic"><use href="#i-arti"/></svg>Hedef ekle</button><button class="btn hk-yeni ul-ekle" onclick="A.ulAc()"><svg class="ic"><use href="#i-link"/></svg>Ürün linki ekle</button></div>';
   return h}
 /* ==================== DÜĞÜNLER ==================== */
@@ -2277,8 +2287,7 @@ const A={
   hepsiIsaret:id=>{bol(id).kalemler.forEach(k=>{if(k.ad||k.tutar!==''){k.odendi=true;k.yesil=false}});kaydet();ciz()},
   isaretKaldir:id=>{let n=0;bol(id).kalemler.forEach(k=>{if(k.odendi){k.odendi=false;k.yesil=true;n++}});kaydet();ciz();toast(n?n+' kalemin işareti kaldırıldı (yeşil zeminli)':'İşaretli kalem yok')},
   isaret:(bid,kid,v)=>{const k=bol(bid).kalemler.find(x=>x.id===kid);k.odendi=v;if(v)k.yesil=false;kaydet();
-    const el=document.getElementById('k-'+kid);if(el){el.classList.toggle('odendi',v);if(v)el.classList.remove('yesil')}
-    if((U.suz[bid]||'hepsi')!=='hepsi')ciz();else toplamTazele()},
+    const y=window.scrollY;ciz();window.scrollTo(0,y)},
   kalemYaz:(bid,kid,f,v,el)=>{const k=bol(bid).kalemler.find(x=>x.id===kid);if(f==='tutar'){k.tutar=sayi(v);if(el)el.value=tl(k.tutar)}else k.ad=v.trim();kaydet();toplamTazele()},
   kalemEkle:bid=>{const b=bol(bid);const k={id:yid('K'),ad:'',tutar:'',odendi:false,yesil:false};b.kalemler.push(k);b.kapali=false;delete b.suz;kaydet();ciz();
     const el=document.querySelector('#k-'+k.id+' .ad');if(el){el.focus();el.scrollIntoView({block:'center'})}},
@@ -2338,14 +2347,14 @@ const A={
     else if(f==='tutar'){k.tutar=sayi(v);k.adet='';k.birim=''}
     else{k[f]=sayi(v);if(k.adet!==''&&k.birim!=='')k.tutar=Math.round(k.adet*k.birim*100)/100}
     kaydet();if(f==='ad')return;const y=window.scrollY;ciz();window.scrollTo(0,y)},
-  fEkle:()=>{const k={id:yid('F'),ad:'',adet:'',birim:'',tutar:'',odendi:false};sezon().kalemler.push(k);kaydet();ciz();const l=document.querySelectorAll('.c-findik .kalem .ad');const el=l[l.length-1];if(el){el.focus();el.scrollIntoView({block:'center'})}},
+  fEkle:()=>{const k={id:yid('F'),ad:'',adet:'',birim:'',tutar:'',odendi:false};sezon().kalemler.push(k);kaydet();ciz();const el=document.querySelector('[data-fid="'+k.id+'"] .ad');if(el){el.focus();el.scrollIntoView({block:'center'})}},
   fSil:id=>{const k=sezon().kalemler.find(x=>x.id===id);anlik();sezon().kalemler=sezon().kalemler.filter(x=>x.id!==id);kaydet();const y=window.scrollY;ciz();window.scrollTo(0,y);geriAlToast('"'+(k.ad||'Kalem')+'" silindi')},
   gYaz:(id,f,v)=>{const g=sezon().gelir.find(x=>x.id===id);
     if(f==='tahsil'||f==='aciklama'||f==='tarih')g[f]=f==='aciklama'?v.trim():v;
     else if(f==='tutar'){g.tutar=sayi(v);g.fiyat=''}
     else{g[f]=sayi(v);if(g.kg!==''&&g.fiyat!=='')g.tutar=Math.round(g.kg*g.fiyat*100)/100}
     kaydet();if(f==='aciklama')return;const y=window.scrollY;ciz();window.scrollTo(0,y)},
-  gEkle:()=>{sezon().gelir.push({id:yid('G'),tarih:bugunISO(),aciklama:'',kg:'',fiyat:'',tutar:'',tahsil:false});kaydet();ciz();const l=document.querySelectorAll('.c-gelir tbody tr td:nth-child(2) input');const el=l[l.length-1];if(el){el.focus();el.scrollIntoView({block:'center'})}},
+  gEkle:()=>{const gid=yid('G');sezon().gelir.push({id:gid,tarih:bugunISO(),aciklama:'',kg:'',fiyat:'',tutar:'',tahsil:false});kaydet();ciz();const el=document.querySelector('[data-gid="'+gid+'"] td:nth-child(2) input');if(el){el.focus();el.scrollIntoView({block:'center'})}},
   gSil:id=>{anlik();sezon().gelir=sezon().gelir.filter(x=>x.id!==id);kaydet();const y=window.scrollY;ciz();window.scrollTo(0,y);geriAlToast('Gelir kaydı silindi')},
   fNot:v=>{sezon().notlar=v;kaydet()},
   fAB:v=>{U.fAB=v;const y=window.scrollY;ciz();window.scrollTo(0,y)},
