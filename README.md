@@ -7,6 +7,10 @@
 
 
 
+## 147 (04.12.2026) · Menüde seçim yapınca başa atlamaz · Tamamlananlar gri ve küçük (Bütçe & Hedef 5.9)
+- **Kök neden — Araçlar'da renk seçince panel başa dönüyordu:** her seçimde panel baştan çiziliyor, kaydırma yeri sıfırlanıyordu. Artık seçimden sonra panel aynı yerde kalır (kâğıt rengi, renk, konu, etiket). Aynı kural ortak pencerelere de uygulandı: aynı pencere yeniden çizilince kaydırma yeri korunur, başka bir pencereye geçilince baştan açılır.
+- **Tamamlananlar (ana sayfanın altı):** gri (siyah-beyaz), daha küçük kutu; kalın renk çizgisi kutunun altında. Etiket rozetleri gizli. Kâğıt kartlarda da gri ve kısa.
+
 ## 146 (04.12.2026) · Notlar ana sayfası 144'e döndü · Not sayfasında renk uyumu (Bütçe & Hedef 5.8)
 - **145 geri alındı:** ana sayfa (kartlar, etiketler, renkler) 144'teki haline döndü; "Yumuşak / Canlı renkler" seçeneği kaldırıldı.
 - **Not sayfası (nota dokununca açılan tam sayfa):** yazı, başlık, tarih, çizgiler, Yapılacaklar, alt çubuk (Araçlar), Bitti ve üst düğmeler artık **kâğıdın kendi renk tonundan** türetiliyor: mavi kâğıtta lacivert-gri yazı ve mavi tonlu alt çubuk, pembe kâğıtta gül kurusu, sarı kâğıtta zeytin-kahve… Eskiden her kâğıtta kahverengi yazı, sarı alt çubuk ve turkuaz Bitti vardı.
