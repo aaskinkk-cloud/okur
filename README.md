@@ -7,6 +7,29 @@
 
 
 
+## 143 (04.12.2026) · Hedef Vitrin görünümü · Kaydırma titremesi giderildi · Linkler kendi uygulamasında · Ürün görseli ve fiyatı (Bütçe & Hedef 5.6 · Android 1.13)
+**Kaydırma**
+- **Kök neden — yavaş kaydırınca ekran titriyor, kaymıyordu (Hedef › Liste ve özet kartı olan bütün sekmeler):** üstteki yapışkan özet 90 px'ten sonra küçülüyor, sayfanın akıştaki yüksekliği ~30 px azalıyordu; tarayıcının kaydırma sabitlemesi sayfayı aynı miktar geri çekiyor, parmak yavaş ilerledikçe sayfa yerinde gidip geliyordu (yalnız hızlı kaydırmada eşik aşılabiliyordu). Artık küçülen yükseklik alt boşlukla telafi ediliyor (akış yüksekliği sabit) ve eşik histerezisli (90 px'te küçülür, 40 px altında büyür). Denendi: 3 px adımlarla aşağı-yukarı kaydırmada sapma 0.
+
+**Hedef › Vitrin (yeni varsayılan görünüm)** — alışveriş uygulamalarındaki istek listesi düzeni
+- Üstte ilerleme kartı: **Kalan**, Alınan / Toplam, yüzde çubuğu.
+- Bölüm sekmeleri: Hedefler · Hedefteki · Yapılacaklar (bekleyen sayılarıyla).
+- **+ Hedef ekle** ve **Linkten ekle** aynı satırda. Ürün kartı: görsel (yoksa baş harfli toz renk kutu), ad, site · adet · tarih, tutar, 🔗 (ürün sayfası) ve yuvarlak ✓.
+- Karta dokununca **düzenleme penceresi**: ad, bölüm, Adet × Birim = Tutar (canlı hesap), işlem tarihi, Alındı + tarih, ürün linki/bilgileri, sil, ⋯ (taşı, bütçeye ekle, fiyat geçmişi). Satır içi giriş kutusu yok.
+- Alınanlar altta açılır-kapanır **Alınanlar** bölümünde; ✓ sonrası "Geri al".
+- Eski görünümler seçenek: **Bölümler · Liste · Ayrı kart**. Veri aynı, yeni alan yok.
+
+**Notlar**
+- **Çizgili/Çizgisiz** düğmesi üst simgelerin yanına taşındı (sayfa simgesi; çizgisizde üstü çizili).
+- Ana sayfadaki **etiket şeridi gizlendi**; arama/filtre (🔍) açılınca görünür.
+- **Kart görünümü:** sol kalın renk çizgisi kaldırıldı; her kart kendi **toz pastel** renginde hafif boyalı. Etiketsiz notlar da (not kimliğinden) kendi rengini alır, art arda iki kart aynı renk olmaz. Kâğıt kartlar ve not penceresi de aynı renkleri kullanır; elle seçilen kâğıt rengi önceliklidir. Toz renk paleti daha ayırt edilir 12 renk.
+
+**Bağlantılar ve ürün bilgisi**
+- **Kök neden — link uygulamanın içinde açılıyordu:** APK'nın WebView'i yeni sekme (target=_blank) bağlantısını aynı pencereye yüklüyordu. Artık bütün dış bağlantılar Android'e verilir: ürün sitesinin uygulaması kuruluysa (Trendyol, Hepsiburada, LCW, Decathlon…) **o uygulamada**, yoksa tarayıcıda açılır. Yeni APK (1.13) gerekir; eski APK'da Chrome'da açılır.
+- **Alışveriş bölümü:** link kaydedilince ürün adı, **küçük görseli** ve fiyatı (tutar boşsa) siteden alınır; görsel kalemin solunda görünür, sonuç bildirilir.
+- Ürün sayfası önce doğrudan okunur; site engellerse ya da fiyat sayfada sonradan yükleniyorsa **gizli tarayıcıda açılıp** okunur (Android 1.13). Hedef › Ürün linki de aynı yolu kullanır.
+- Telefonda denenmedi; siteler zaman zaman bot korumasıyla okumayı engelleyebilir — o durumda bilgiler elle yazılır.
+
 ## 142 (04.12.2026) · Kutucuk ve çizgi simgeleri, paragraf maddeler (Bütçe & Hedef 5.5)
 - Not penceresinin üstünde yazılı düğme yerine iki simge: **☑ onay kutuları** ve **≡ çizgili / çizgisiz** (bütün notlar; ana sayfadaki düğmeyle aynı ayar). Açıkken koyu zeminli.
 - Kutucuk maddesi artık **paragrafın tamamını** gösterir (tek satıra kesilmez; madde yüksekliği yazıya göre büyür).

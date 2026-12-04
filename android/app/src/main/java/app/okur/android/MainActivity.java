@@ -108,6 +108,18 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Kopru(), "OkurAndroid");
 
         web.setWebViewClient(new WebViewClient() {
+            /* 1.13: dış bağlantı (Trendyol, Hepsiburada, LCW, Decathlon…) uygulamanın içinde açılmasın: ana çerçevede başka siteye geçiş
+               sisteme verilir; Android ürünü kendi uygulamasında (yoksa tarayıcıda) açar. Uygulamanın kendi adresleri ve Google girişleri içerde kalır. */
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl(); String sc = u.getScheme(), h = u.getHost() == null ? "" : u.getHost().toLowerCase();
+                if (!r.isForMainFrame()) return false;
+                if ("http".equals(sc) || "https".equals(sc)) {
+                    if (icAdres(h)) return false;
+                    uygulamadaAc(u.toString()); return true;
+                }
+                if ("about".equals(sc) || "data".equals(sc) || "blob".equals(sc) || "javascript".equals(sc)) return false;
+                uygulamadaAc(u.toString()); return true;
+            }
             @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap fav) { if (url != null && url.startsWith("http")) sayfaHata = false; }
             @Override public void onPageFinished(WebView v, String url) {
                 if (url != null && url.startsWith("http") && !sayfaHata) { deneme = 0; otoDeneme = 0; v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -349,8 +361,63 @@ public class MainActivity extends Activity {
         } catch (Exception e) { }
     }
 
+    private static boolean icAdres(String h) {
+        return h.endsWith("github.io") || h.endsWith("pages.dev") || h.endsWith("githubusercontent.com") || h.equals("google.com") || h.endsWith(".google.com")
+            || h.endsWith("googleusercontent.com") || h.endsWith("gstatic.com") || h.equals("localhost");
+    }
+    /** Bağlantıyı Android'e verir: ürün sitesinin uygulaması kuruluysa o açılır (App Links), değilse varsayılan tarayıcı. intent:// adreslerini de çözer. */
+    private void uygulamadaAc(String url) {
+        try {
+            Intent i;
+            if (url.startsWith("intent:")) {
+                i = Intent.parseUri(url, Intent.URI_INTENT_SCHEME); i.addCategory(Intent.CATEGORY_BROWSABLE); i.setComponent(null); i.setSelector(null);
+                try { startActivity(i); return; } catch (Exception e) { String y = i.getStringExtra("browser_fallback_url"); if (y == null) return; i = new Intent(Intent.ACTION_VIEW, Uri.parse(y)); }
+            } else i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addCategory(Intent.CATEGORY_BROWSABLE); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Exception e) { ileti("Bağlantı açılamadı"); }
+    }
+
+    /* 1.13: ürün sayfasını gizli bir tarayıcıda açıp okur (bot korumalı ya da fiyatı JS ile yükleyen siteler için: Hepsiburada, LCW…).
+       Sayfa yüklendikten 2,5 sn sonra HTML alınır; en çok 25 sn beklenir. Sonuç urunSonuc ile aynı biçimde döner. */
+    private void gizliOku(final String no, final String url) {
+        final WebView g = new WebView(this);
+        WebSettings gs = g.getSettings(); gs.setJavaScriptEnabled(true); gs.setDomStorageEnabled(true); gs.setLoadsImagesAutomatically(false);
+        try { gs.setUserAgentString(gs.getUserAgentString().replace("; wv", "").replaceAll(" Version/[0-9.]+", "")); } catch (Exception e) { }
+        try { CookieManager.getInstance().setAcceptThirdPartyCookies(g, true); } catch (Exception e) { }
+        g.setAlpha(0f); g.setTranslationX(-20000f);
+        kap.addView(g, new android.widget.FrameLayout.LayoutParams(dp(360), dp(720)));
+        final boolean[] bitti = { false };
+        final Runnable al = new Runnable() { @Override public void run() {
+            if (bitti[0]) return; bitti[0] = true;
+            g.evaluateJavascript("(function(){return document.documentElement.outerHTML})()", s -> {
+                JSONObject j = new JSONObject();
+                try { String html = s == null || "null".equals(s) ? "" : new org.json.JSONArray("[" + s + "]").getString(0);
+                    j.put("ok", html.length() > 0); j.put("kod", 200); j.put("url", g.getUrl() == null ? url : g.getUrl()); j.put("html", html);
+                } catch (Exception e) { try { j.put("ok", false); j.put("hata", "okunamadı"); } catch (Exception e2) { } }
+                urunIsler.put(no, j.toString());
+                try { kap.removeView(g); g.destroy(); } catch (Exception e) { }
+            });
+        } };
+        g.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { String sc = r.getUrl().getScheme(); return !("http".equals(sc) || "https".equals(sc)); }
+            @Override public void onPageFinished(WebView v, String u) { v.removeCallbacks(al); v.postDelayed(al, 2500); }
+        });
+        g.postDelayed(al, 25000);
+        g.loadUrl(url);
+    }
+
     /** Sayfadan gelen dosyaları (yedek, dışa aktarım) İndirilenler klasörüne yazar. */
     class Kopru {
+        /** 1.13: bağlantıyı ilgili uygulamada (Trendyol vb.) ya da tarayıcıda açar */
+        @JavascriptInterface public void uygAc(String url) { runOnUiThread(() -> uygulamadaAc(url)); }
+        /** 1.13: ürün sayfasını gizli tarayıcıda okur (urunSonuc ile sorulur) */
+        @JavascriptInterface public String urunBaslaW(String url) {
+            final String no = "w" + Long.toString(System.nanoTime(), 36);
+            urunIsler.put(no, "");
+            runOnUiThread(() -> { try { gizliOku(no, url); } catch (Exception e) { urunIsler.put(no, "{\"ok\":false,\"hata\":\"gizli tarayıcı açılamadı\"}"); } });
+            return no;
+        }
         @JavascriptInterface public void tarayici(String url) { runOnUiThread(() -> tarayiciAc(url)); }
         /** 1.10: siteyi Chrome'da açar (uygulama içi tarayıcıyı reddeden siteler için) */
         @JavascriptInterface public void disAc(String url) { runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
