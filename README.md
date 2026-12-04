@@ -7,6 +7,11 @@
 
 
 
+## 148 (04.12.2026) · Not sayfasında yazılan madde kaybolmaz (Bütçe & Hedef 5.10)
+- **Kök neden:** "Madde ekle" kutusuna yazıp Enter'a basmadan **Bitti / ×**'e dokununca madde eklenmiyordu; notun başka metni yoksa not boş sayılıp **siliniyordu** (ana sayfada hiçbir şey görünmüyordu). Düzenlenen maddenin son hali de pencere kapanırken kayboluyordu.
+- Artık kapanışta ve uygulama arka plana geçince bekleyen yazı maddeye eklenir, düzenlenen maddeler kaydedilir. Denendi: yeni not → kutucuk → "2 masa 1 koltuk geldi" yaz → Bitti → not ana sayfada.
+- Metni olmayan, yalnız maddeli notun kart başlığı artık "Boş not" değil, ilk madde.
+
 ## 147 (04.12.2026) · Menüde seçim yapınca başa atlamaz · Tamamlananlar gri ve küçük (Bütçe & Hedef 5.9)
 - **Kök neden — Araçlar'da renk seçince panel başa dönüyordu:** her seçimde panel baştan çiziliyor, kaydırma yeri sıfırlanıyordu. Artık seçimden sonra panel aynı yerde kalır (kâğıt rengi, renk, konu, etiket). Aynı kural ortak pencerelere de uygulandı: aynı pencere yeniden çizilince kaydırma yeri korunur, başka bir pencereye geçilince baştan açılır.
 - **Tamamlananlar (ana sayfanın altı):** gri (siyah-beyaz), daha küçük kutu; kalın renk çizgisi kutunun altında. Etiket rozetleri gizli. Kâğıt kartlarda da gri ve kısa.

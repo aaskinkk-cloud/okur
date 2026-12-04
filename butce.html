@@ -1206,7 +1206,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.9';
+const SURUM='5.10';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2689,7 +2689,7 @@ function nkEtkRenk(ad){const l=D.notEtiketler||[],i=l.findIndex(x=>x.toLocaleLow
 const nkEtkCip=(ad,ek)=>{const r=nkEtkRenk(ad);return '<span class="nk-cip" style="--pb:'+r[0]+';--pf:'+r[1]+'"'+(ek||'')+'>#'+esc(ad)+'</span>'};
 const nkKatCip=n=>{if(!n.kat)return '';const k=nkKat(n);return '<span class="nk-cip kat" style="--r:'+k[2]+'">'+nkSvg(NK_IC[k[0]])+esc(k[1])+'</span>'};
 const nkCipler=n=>{const e=(n.etk||[]),y=n.yap||[];const h=nkKatCip(n)+e.map(x=>nkEtkCip(x)).join('')+(y.length?'<span class="nk-cip">☑ '+y.filter(x=>x.ok).length+'/'+y.length+'</span>':'');return h?'<span class="nk-cipler">'+h+'</span>':''};
-function nkKart(n){const L0=nkSat(n.metin),B=ntBas(L0[0]),L=[B.t].concat(B.k?['…'+B.k]:[],L0.slice(1)),k=nkKat(n),uzun=ntIki(),alt=uzun?L.slice(1,4).join('\n'):(L[1]||''),id=n.id;
+function nkKart(n){const L0=ntGorSat(n),B=ntBas(L0[0]),L=[B.t].concat(B.k?['…'+B.k]:[],L0.slice(1)),k=nkKat(n),uzun=ntIki(),alt=uzun?L.slice(1,4).join('\n'):(L[1]||''),id=n.id;
   return '<div class="nk'+(n.bitti?' bitti':'')+(uzun?' nk-uzun':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--nr:'+nkRenk(n)+(ntKartToz()?';--nkz:'+ntKagitRenk(n,1)[0]:'')+'" onclick="A.ntKart(\''+id+'\')">'+
     '<span class="nk-ic">'+nkSvg(NK_IC[k[0]])+'</span>'+
     '<span class="nk-orta"><b class="nk-t"><i class="nk-mi" aria-hidden="true"></i>'+(esc(L[0]||'')||'<i>Boş not</i>')+'</b>'+((alt||!n.kat&&!(n.etk||[]).length)?'<small class="nk-a">'+esc(alt||k[1])+'</small>':'')+nkCipler(n)+'</span>'+
@@ -2698,6 +2698,7 @@ function nkKart(n){const L0=nkSat(n.metin),B=ntBas(L0[0]),L=[B.t].concat(B.k?['�
     '<span class="nk-dg"><button class="nk-ok'+(n.bitti?' on':'')+'" onclick="event.stopPropagation();A.ntTamam(\''+id+'\')" aria-label="Tamamlandı" aria-pressed="'+!!n.bitti+'">'+nkSvg(NKI.ok)+'</button>'+
     '<button class="nk-fav'+(n.fav?' on':'')+'" onclick="event.stopPropagation();A.ntFav(\''+id+'\')" aria-label="Favori" aria-pressed="'+!!n.fav+'">'+nkYildiz(n.fav)+'</button></span>')+
     '</span></div>'}
+const ntGorSat=n=>{const y=n.yap||[];return !String(n.metin||'').trim()&&y.length?y.filter(x=>!x.ok).concat(y.filter(x=>x.ok)).map(x=>String(x.m||'').replace(/\s+/g,' ').trim()).filter(Boolean):nkSat(n.metin)};
 const ntDefter=()=>ntGrn()==='defter';
 /* 5.0: Defter görünümü (ilk sarı çizgili kâğıt) — aynı veri, aynı filtreler; satıra dokununca düzenleme açılır */
 const nkSatir=n=>'<div class="nt-sat2'+(n.bitti?' nk-cizik':'')+'" role="button" tabindex="0" data-id="'+n.id+'" onclick="A.ntKart(\''+n.id+'\')"><span class="nt-mi" aria-hidden="true">•</span>'+(ntPin(n)?'<span class="nk-dpin">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+(n.fav?'<span class="nk-dfav">★</span>':'')+'<span class="nt-sm">'+ntSatHtml(n)+'</span>'+nkNoktalar(n)+'</div>';
@@ -2732,7 +2733,7 @@ const ntKartToz=()=>{try{return localStorage.getItem('nt.kartRenk')==='toz'}catc
 const ntSutun2=()=>{try{return localStorage.getItem('nt.sutun')==='2'}catch(e){return false}};
 function nkYapOzet(n){const y=n.yap||[];if(!y.length)return '';const ok=y.filter(x=>x.ok).length,ak=y.filter(x=>!x.ok).slice(0,3);
   return '<span class="nkg-yap">'+ak.map(x=>'<span class="nkg-ym"><i></i>'+esc(x.m||'')+'</span>').join('')+'<small>☑ '+ok+'/'+y.length+'</small></span>'}
-function nkKagit(n){const L0=nkSat(n.metin),B=ntBas(L0[0]),r=ntKagitRenk(n,1),e=n.etk||[],id=n.id;
+function nkKagit(n){const L0=ntGorSat(n),B=ntBas(L0[0]),r=ntKagitRenk(n,1),e=n.etk||[],id=n.id;
   const rest=(B.k?['…'+B.k]:[]).concat(L0.slice(1)).slice(0,ntIki()?8:5);
   const roz=e.length?(()=>{const c=nkEtkRenk(e[0]);return '<span class="nkg-roz" style="--pb:'+c[0]+';--pf:'+c[1]+'">#'+esc(e[0])+(e.length>1?' +'+(e.length-1):'')+'</span>'})():'';
   return '<div class="nkg'+(n.bitti?' bitti':'')+(n.cizgisiz?' duz':'')+(roz?' r':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--kz:'+r[0]+';--kc:'+r[1]+'" onclick="A.ntKart(\''+id+'\')">'+roz+
@@ -2765,6 +2766,13 @@ function ntYapCiz(){const n=ntBul(NOT.duz),el=$('#ntYap');if(!n||!el)return;cons
     (tm.length?'<div class="ny-tb">Tamamlananlar <small>'+tm.length+'</small></div><div class="ny-l tam">'+tm.map(sat).join('')+'</div>':'');
   el.querySelectorAll('textarea.ny-m').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});
   ntYapSurukle(el)}
+/* 5.10: kök neden — "Madde ekle" kutusuna yazılıp Enter'a basılmadan Bitti/kapat'a dokunulunca madde eklenmiyordu; not başka metni yoksa boş sayılıp siliniyordu.
+   Ayrıca düzenlenen maddenin son hali (değişiklik olayı gelmeden pencere kapanınca) kayboluyordu. Kapanışta ve uygulama arka plana geçince bekleyen yazılar kaydedilir. */
+function ntYapAktar(){const n=ntBul(NOT.duz);if(!n)return;let d=0;const y=n.yap||[];
+  document.querySelectorAll('#ntYap .ny[data-y]').forEach(r=>{const t=r.querySelector('textarea.ny-m'),x=y.find(z=>z.id===r.dataset.y);if(t&&x&&t.value!==x.m){x.m=t.value;d=1}});
+  const i=$('#nyYeni'),v=i?i.value.trim():'';if(v){n.yap=y.filter(x=>!x.ok).concat([{id:yid('Y'),m:v,ok:false}],y.filter(x=>x.ok));i.value='';d=1}
+  if(d)ntYapKaydet(n)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&NOT.duz){try{ntYapAktar();ntYazKaydet()}catch(e){}}});
 function ntYapKaydet(n){n.duzenleme=Date.now();kaydet(true);const d=$('#ntDurum');if(d)d.textContent='Kaydedildi · '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
 /* parmakla sıralama: tutamaçtan tut, yukarı/aşağı sürükle */
 function ntYapSurukle(el){const L=el.querySelector('#nyL');if(!L)return;
@@ -2968,7 +2976,7 @@ const NTA={
     dosyaKaydet(ad,'\ufeff'+m.replace(/\r?\n/g,'\r\n'),'text/plain;charset=utf-8')},
   ntGor,ntDuzen,
   ntKapat:()=>{if(NOT.duz){A.ntBitti();return}ntKapat()},
-  ntBitti:()=>{const id=NOT.duz;ntYazKaydet();const n=ntBul(id);if(n&&!String(n.metin||'').trim()&&!(n.baglar||[]).length&&!(n.yap||[]).length){D.notlar=D.notlar.filter(x=>x.id!==id);kaydet(true);ntKapat();ciz();return}ntKapat();ciz()},
+  ntBitti:()=>{const id=NOT.duz;ntYapAktar();ntYazKaydet();const n=ntBul(id);if(n&&!String(n.metin||'').trim()&&!(n.baglar||[]).length&&!(n.yap||[]).length){D.notlar=D.notlar.filter(x=>x.id!==id);kaydet(true);ntKapat();ciz();return}ntKapat();ciz()},
   ntSil:id=>{if(!confirm('Bu not silinsin mi?'))return;anlik();D.notlar=D.notlar.filter(x=>x.id!==id);D.notlar.forEach(n=>{n.baglar=(n.baglar||[]).filter(b=>b.h!=='n:'+id)});kaydet(true);ntKapat();ciz();geriAlToast('Not silindi')},
   ntKopya:id=>{const n=ntBul(id);if(n)kopyala(n.metin||'')},
   ntBagla:()=>{const ta=document.activeElement&&/^(ntYaz|ntBaslik)$/.test(document.activeElement.id)?document.activeElement:($('#'+(NOT.selEl||'ntYaz'))||$('#ntYaz'));if(!ta)return;let [a,b]=[ta.selectionStart,ta.selectionEnd];if(a===b){[a,b]=NOT.sel}
