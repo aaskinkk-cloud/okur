@@ -7,6 +7,11 @@
 
 
 
+## 145 (04.12.2026) · Notlar: yumuşak renk uyumu (Bütçe & Hedef 5.8)
+- Mavi/mor gibi kahverengi yazıyla çatışan canlı renkler yerine **5 yumuşak toprak tonu**: kil, hardal, adaçayı, gri-yeşil, gül kurusu. Etiket rozetleri, konu simgeleri ve renk çizgileri, kâğıt ve not penceresi renkleri bu tonlarda; kâğıt renkleri Krem, Gül kurusu, Kül, Adaçayı, Kil, Leylak kurusu, Zeytin, Beyaz.
+- Vurgu rengi (seçili düğme, + düğmesi, Bitti, işaretler) turkuaz yerine sıcak kakao; turuncu rozet ve sarı yıldız yumuşatıldı.
+- Eski canlı renkler seçenek: Notlar › 🔍 › Aa › **Yumuşak renkler / Canlı renkler** (seçince sayfa bir kez yenilenir, Aa açık kalır). Kayıtlı veri değişmez. Karadeniz temasının yeşili aynen kalır.
+
 ## 144 (04.12.2026) · Notlar: klasik kart geri geldi, renk çizgisi üstte (Bütçe & Hedef 5.7)
 - **Kart görünümü varsayılan olarak yine klasik:** beyaz kart, renkli simge kutusu (pembe, sarı, turkuaz…). 143'teki **Toz pastel** boyalı kartlar seçenek olarak duruyor: Notlar › 🔍 › Aa › Kart › **Klasik kart / Toz pastel** (tercih hatırlanır, `nt.kartRenk`).
 - **Kalın renk çizgisi soldan kartın üst kenarına alındı** (iki seçenekte de; Karadeniz temasında da). "Yeni not yaz…" kartında sarı.
