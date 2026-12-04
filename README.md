@@ -7,6 +7,10 @@
 
 
 
+## 150 (04.12.2026) · Not sayfası yapılacaklar kâğıt tonunda, ince satır çizgileri (Bütçe & Hedef 5.12)
+- Yapılacaklar listesinde **sil (×), taşıma tutamacı, kutucuk, "+ Madde ekle"** ve madde yazısı kâğıdın renk tonunda. Kutucuk artık beyaz kare değil: kâğıt tonunda ince çerçeve, işaretlenince koyu ton dolgu + beyaz tik. Araçlar çubuğundaki alt yazı da aynı tonda.
+- **Çizgili açıkken** her maddenin altında ince (1 px), kâğıt tonunda satır çizgisi; çizgisizde çizgi yok.
+
 ## 149 (04.12.2026) · Tamamlananlar listenin altında ve mat (Bütçe & Hedef 5.11)
 - İşaretlenen kayıtlar (ödendi / alındı / yapıldı / tahsil) **listenin altına iner, gri ve soluk** görünür; yapılmayanlar üstte, canlı. İşaret kaldırılınca yukarı döner.
 - Geçerli yerler: **Bütçe** bölümlerindeki kalemler, **Fındık** kalemleri ve Teslim/Satış satırları, **Hedef**'in bütün görünümleri (Vitrin, Bölümler, Liste, Ayrı kart). Notlar'daki yapılacaklar zaten böyleydi.

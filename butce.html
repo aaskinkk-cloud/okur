@@ -1147,6 +1147,18 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 .nt-kat.yazim[style*="--pz"] .nk-etb.on{background:var(--pa);color:#fff;border-color:var(--pa)}
 .nt-kat.yazim[style*="--pz"] .nk-etyeni{border-color:var(--pbd)}.nt-kat.yazim[style*="--pz"] .nk-etyeni input{color:var(--py)}
 .nt-kat.yazim[style*="--pz"] .nk-rs button.on{box-shadow:0 0 0 2px var(--pa)}
+/* 5.12: not sayfası yapılacaklar — sil ×, taşıma tutamacı, kutucuk, "Madde ekle" kâğıt tonunda; çizgili açıkken her maddenin altında ince satır çizgisi */
+.nt-kat.yazim[style*="--pz"] .ny-tut,.nt-kat.yazim[style*="--pz"] .ny-x,.nt-kat.yazim[style*="--pz"] .ny-yeni{color:var(--pm)}
+.nt-kat.yazim[style*="--pz"] .ny-tut{opacity:.7}.nt-kat.yazim[style*="--pz"] .ny-x{opacity:.75}
+.nt-kat.yazim[style*="--pz"] .ny-yeni input{color:var(--py)}.nt-kat.yazim[style*="--pz"] .ny-yeni input::placeholder{color:var(--pm);opacity:.75}
+.nt-kat.yazim[style*="--pz"] .ny-m{color:var(--py)}
+.nt-kat.yazim[style*="--pz"] .ny-ck{-webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:6px;border:1.8px solid var(--pm);background:rgba(255,255,255,.4);display:grid;place-items:center;cursor:pointer;flex:none}
+.nt-kat.yazim[style*="--pz"] .ny-ck:checked{background:var(--pa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.4'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .ny-ck:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.nt-kat.yazim[style*="--pz"] .ny.tasi{background:color-mix(in srgb,var(--pz) 70%,#fff)}
+.nt-kat.yazim .ny{border-bottom:1px solid var(--kc,transparent)}.nt-kat.yazim .ny{border-radius:0}
+.nt-kat.yazim .ny.tasi{border-radius:8px}
+.nt-kat.yazim[style*="--pz"] .nk-artg-y small{color:var(--pm)}.nt-kat.yazim[style*="--pz"] .nk-artg-y b{color:var(--py)}
 .nt-kat.yazim[style*="--pz"] .nk-arbd{color:var(--pa)}.nt-kat.yazim[style*="--pz"] .nk-arbd.on{background:var(--pa);color:#fff}
 /* 5.6: Hedef › Vitrin */
 .hv-oz{background:linear-gradient(135deg,color-mix(in srgb,var(--ana) 12%,var(--kart)),var(--kart));border:1px solid var(--kenar);border-radius:18px;padding:12px 14px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;box-shadow:var(--golge)}
@@ -1213,7 +1225,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.11';
+const SURUM='5.12';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
