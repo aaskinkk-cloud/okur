@@ -656,7 +656,7 @@ html.nt-sekme .surum{color:#a08a62}
 .nkg-ym i{flex:none;width:12px;height:12px;border:1.6px solid currentColor;border-radius:3px;opacity:.55}
 .nkg-yap small{font-weight:700;opacity:.65;line-height:var(--sat)}
 .nkg-alt{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:var(--sat);margin-top:auto}
-.nkg-alt small{display:flex;align-items:center;gap:4px;font:600 11.5px system-ui,sans-serif;opacity:.6}.nkg-alt small svg{width:13px;height:13px}
+.nkg-alt small{display:flex;align-items:center;gap:4px;font:600 11.5px system-ui,sans-serif;opacity:.6;min-width:0}.nkg-alt small>span{flex:none}.nkg-alt small i{font-style:normal;flex:none}.nkg-alt small .nkg-etk{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nkg-alt small svg{width:13px;height:13px}
 .nkg-fav{width:30px;height:24px;border:0;background:none;color:#b8a27a;padding:0;display:grid;place-items:center}.nkg-fav svg{width:17px;height:17px}.nkg-fav.on{color:#e2a21b}
 .nkg-yeni{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:10px;padding:0 16px;border-radius:12px;border:1.5px dashed #d9c79b;color:#9a7f4f;font:600 15px system-ui,sans-serif;background:rgba(253,243,196,.45);cursor:pointer}
 .nkg-yeni svg{width:20px;height:20px}
@@ -1225,7 +1225,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.12';
+const SURUM='5.13';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2756,11 +2756,12 @@ function nkYapOzet(n){const y=n.yap||[];if(!y.length)return '';const ok=y.filter
   return '<span class="nkg-yap">'+ak.map(x=>'<span class="nkg-ym"><i></i>'+esc(x.m||'')+'</span>').join('')+'<small>☑ '+ok+'/'+y.length+'</small></span>'}
 function nkKagit(n){const L0=ntGorSat(n),B=ntBas(L0[0]),r=ntKagitRenk(n,1),e=n.etk||[],id=n.id;
   const rest=(B.k?['…'+B.k]:[]).concat(L0.slice(1)).slice(0,ntIki()?8:5);
-  const roz=e.length?(()=>{const c=nkEtkRenk(e[0]);return '<span class="nkg-roz" style="--pb:'+c[0]+';--pf:'+c[1]+'">#'+esc(e[0])+(e.length>1?' +'+(e.length-1):'')+'</span>'})():'';
+  /* 5.13: etiket köşe rozeti yerine kartın altında, tarih satırında sade yazı */
+  const roz='',etk=e.length?'<span class="nkg-etk">'+e.map(x=>'#'+esc(x)).join(' ')+'</span>':'';
   return '<div class="nkg'+(n.bitti?' bitti':'')+(n.cizgisiz?' duz':'')+(roz?' r':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--kz:'+r[0]+';--kc:'+r[1]+'" onclick="A.ntKart(\''+id+'\')">'+roz+
     '<b class="nkg-t">'+(ntPin(n)?'<span class="nkg-pin">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+(esc(B.t)||'<i>Boş not</i>')+'</b>'+
     (rest.length?'<span class="nkg-m">'+esc(rest.join('\n'))+'</span>':'')+nkYapOzet(n)+
-    '<span class="nkg-alt"><small>'+((n.baglar||[]).length?nkSvg(NKI.link):'')+nkTar(ntZ(n))+'</small>'+
+    '<span class="nkg-alt"><small>'+((n.baglar||[]).length?nkSvg(NKI.link):'')+'<span>'+nkTar(ntZ(n))+'</span>'+(etk?'<i aria-hidden="true">·</i>'+etk:'')+'</small>'+
     (n.arsiv?'<button class="nk-geri" onclick="event.stopPropagation();A.ntArsiv(\''+id+'\')">Geri yükle</button>':'<span class="nkg-dg"><button class="nkg-ok'+(n.bitti?' on':'')+'" onclick="event.stopPropagation();A.ntTamam(\''+id+'\')" aria-label="Tamamlandı" aria-pressed="'+!!n.bitti+'">'+nkSvg(NKI.ok)+'</button><button class="nkg-fav'+(n.fav?' on':'')+'" onclick="event.stopPropagation();A.ntFav(\''+id+'\')" aria-label="Favori" aria-pressed="'+!!n.fav+'">'+nkYildiz(n.fav)+'</button></span>')+'</span></div>'}
 /* iki sütun: kartlar tahmini yüksekliğe göre kısa sütuna eklenir (Keep gibi); sıra soldan sağa korunur */
 function nkgBlok(l){if(!ntSutun2())return '<div class="nkg-k1">'+l.map(nkKagit).join('')+'</div>';
@@ -2828,7 +2829,7 @@ function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';NT_TS.i=-1;
   }
   if(NOT.arac&&kullE.length)h+='<div class="nk-renkler nk-etkf"><button class="'+(!NOT.etkF?'on':'')+'" onclick="A.ntEtkF(\'\')">Tüm etiketler</button>'+kullE.map(e=>{const r=nkEtkRenk(e);return '<button class="pc'+(NOT.etkF===e?' on':'')+'" style="--pb:'+r[0]+';--pf:'+r[1]+'" onclick="A.ntEtkF(this.dataset.e)" data-e="'+esc(e)+'">#'+esc(e)+'</button>'}).join('')+'</div>';
   if(NOT.arac&&kullR.length)h+='<div class="nk-renkler"><button class="'+(!NOT.renk?'on':'')+'" onclick="A.ntRenkF(\'\')">Tüm renkler</button>'+kullR.map(r=>'<button class="dot'+(NOT.renk===r[0]?' on':'')+'" style="--r:'+r[1]+'" onclick="A.ntRenkF(\''+r[0]+'\')" aria-label="'+r[2]+'" title="'+r[2]+'"></button>').join('')+'</div>';
-  if(NOT.arac&&F!=='etiket')h+=ntEtkMenu();  /* 5.6: etiket şeridi yalnız arama/filtre açıkken */
+  /* 5.13: üstteki etiket şeridi gizli; etikete göre süzme 🔍 › Etiketler sekmesinde */
   let g='';const DF=ntDefter(),KG=ntGrn()==='kagit',kart=DF?nkSatir:KG?nkKagit:nkKart,blok=d=>KG?nkgBlok(d):d.map(kart).join('');
   if(F==='tum'&&!q)g+=KG?'<div class="nkg-yeni" role="button" tabindex="0" onclick="A.ntYeni()">'+nkSvg(NKI.arti)+'<span>Yeni not yaz…</span></div>':DF?'<div class="nt-sat2 nt-yeni-sat" role="button" tabindex="0" onclick="A.ntYerinde(\'\',this)">Yeni not yaz…</div>':'<div class="nk nk-yeni" role="button" tabindex="0" onclick="A.ntYerinde(\'\',this)">'+nkYeniIc()+'</div>';
   const grup=(anah,ad,dizi)=>{const k=F+':'+anah,kp=NOT.kap.has(k);

@@ -7,6 +7,10 @@
 
 
 
+## 151 (04.12.2026) · Kâğıt kartlarda etiket altta, üst etiket şeridi gizli (Bütçe & Hedef 5.13)
+- Kâğıt kartın sağ üst köşesindeki renkli etiket rozeti kaldırıldı; etiketler kartın **altında, tarihin yanında** sade ve soluk yazıyla (Bugün · #Notlar #Okur). Uzunsa "…" ile kısalır; başlık artık tam genişlikte.
+- Arama açıkken görünen **üstteki etiket şeridi gizlendi**. Etikete göre süzmek için: 🔍 › **Etiketler** sekmesi.
+
 ## 150 (04.12.2026) · Not sayfası yapılacaklar kâğıt tonunda, ince satır çizgileri (Bütçe & Hedef 5.12)
 - Yapılacaklar listesinde **sil (×), taşıma tutamacı, kutucuk, "+ Madde ekle"** ve madde yazısı kâğıdın renk tonunda. Kutucuk artık beyaz kare değil: kâğıt tonunda ince çerçeve, işaretlenince koyu ton dolgu + beyaz tik. Araçlar çubuğundaki alt yazı da aynı tonda.
 - **Çizgili açıkken** her maddenin altında ince (1 px), kâğıt tonunda satır çizgisi; çizgisizde çizgi yok.
