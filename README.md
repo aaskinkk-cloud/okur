@@ -7,6 +7,11 @@
 
 
 
+## 146 (04.12.2026) · Notlar ana sayfası 144'e döndü · Not sayfasında renk uyumu (Bütçe & Hedef 5.8)
+- **145 geri alındı:** ana sayfa (kartlar, etiketler, renkler) 144'teki haline döndü; "Yumuşak / Canlı renkler" seçeneği kaldırıldı.
+- **Not sayfası (nota dokununca açılan tam sayfa):** yazı, başlık, tarih, çizgiler, Yapılacaklar, alt çubuk (Araçlar), Bitti ve üst düğmeler artık **kâğıdın kendi renk tonundan** türetiliyor: mavi kâğıtta lacivert-gri yazı ve mavi tonlu alt çubuk, pembe kâğıtta gül kurusu, sarı kâğıtta zeytin-kahve… Eskiden her kâğıtta kahverengi yazı, sarı alt çubuk ve turkuaz Bitti vardı.
+- Araçlar panelinde konu simgeleri, etiket düğmeleri, + ve seçili kâğıt halkası da aynı tonda (tek renk ailesi). Kayıtlı veri değişmez.
+
 ## 145 (04.12.2026) · Notlar: yumuşak renk uyumu (Bütçe & Hedef 5.8)
 - Mavi/mor gibi kahverengi yazıyla çatışan canlı renkler yerine **5 yumuşak toprak tonu**: kil, hardal, adaçayı, gri-yeşil, gül kurusu. Etiket rozetleri, konu simgeleri ve renk çizgileri, kâğıt ve not penceresi renkleri bu tonlarda; kâğıt renkleri Krem, Gül kurusu, Kül, Adaçayı, Kil, Leylak kurusu, Zeytin, Beyaz.
 - Vurgu rengi (seçili düğme, + düğmesi, Bitti, işaretler) turkuaz yerine sıcak kakao; turuncu rozet ve sarı yıldız yumuşatıldı.

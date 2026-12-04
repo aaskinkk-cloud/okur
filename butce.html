@@ -1109,22 +1109,31 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
-/* 5.8: Notlar — yumuşak renk uyumu (varsayılan): vurgu rengi turkuaz yerine sıcak kakao; turuncu/sarı rozetler kil ve hardal tonunda */
-html.nt-sekme:not(.nt-canli):not(.gr-kd){--tq:#8a6a4c;--tq2:#f1e7d9}
-html.nt-sekme:not(.nt-canli) .nk-fab{box-shadow:0 10px 24px -8px rgba(110,80,50,.55),0 2px 6px rgba(0,0,0,.12)}
-html.nt-sekme:not(.nt-canli) .nt-ara-b i,html.nt-sekme:not(.nt-canli) .nk-fil i{background:#b97c62}
-html.nt-sekme:not(.nt-canli) .nk-dg .nk-fav.on,html.nt-sekme:not(.nt-canli) .nkg-fav.on{color:#c99a45}
-html.nt-sekme:not(.nt-canli) .nk-yeni,html.gr-kd.nt-sekme:not(.nt-canli) .nk.nk-yeni{border-top-color:#d9b979}
-html.nt-sekme:not(.nt-canli) .nk-yeni .nk-ic{background:#f6ecd6;color:#b8913f}
-html.nt-sekme:not(.nt-canli) .nk-pin{color:#b08a4a}
-html.nt-sekme:not(.nt-canli) .nk-sira button.ana{background:var(--tq);border-color:var(--tq)}
-html.nt-sekme:not(.nt-canli) .nk-sira button.on{border-color:color-mix(in srgb,var(--tq) 35%,transparent)}
-html.nt-sekme:not(.nt-canli) .nk-rs button.on{box-shadow:0 0 0 2px var(--tq)}
-html.nt-sekme:not(.nt-canli) .ny-ck{accent-color:var(--tq)}
-html.nt-sekme:not(.nt-canli) .nkg-ok.on{color:var(--tq)}
-html.nt-sekme:not(.nt-canli) .nk-cip.kat{background:color-mix(in srgb,var(--r) 16%,#fffaf2);color:color-mix(in srgb,var(--r) 70%,#3b2a1a)}
-html.nt-sekme:not(.nt-canli) .nk-ic{background:color-mix(in srgb,var(--nr,#d9cdb2) 16%,#fffaf2)}
-html.nt-sekme:not(.nt-canli) .nk{border-top-color:color-mix(in srgb,var(--nr,#d9cdb2) 75%,#fffaf0)}
+/* 5.8: not sayfası — kâğıt tonundan türeyen uyumlu renkler (--pz zemin, --py yazı, --pt başlık, --pm tarih/ikincil, --pa vurgu, --pbd kenar, --pbar alt çubuk) */
+.nt-kat.yazim[style*="--pz"] .nt-pen{background:var(--pz)}
+.nt-kat.yazim[style*="--pz"] .nt-bas{color:var(--pm)}
+.nt-kat.yazim[style*="--pz"] .nt-x{background:var(--pbt);color:var(--py)}
+.nt-kat.yazim[style*="--pz"] .nt-ikb.on{background:var(--pa);color:#fff}
+.nt-kat.yazim[style*="--pz"] .nt-bsl{color:var(--pt);border-bottom-color:var(--pbd)}
+.nt-kat.yazim[style*="--pz"] .nt-bsl::placeholder,.nt-kat.yazim[style*="--pz"] #ntYaz::placeholder{color:var(--pm);opacity:.6}
+.nt-kat.yazim[style*="--pz"] #ntYaz{color:var(--py);caret-color:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nt-yap{color:var(--py);border-top-color:var(--pbd)}
+.nt-kat.yazim[style*="--pz"] .ny-bas,.nt-kat.yazim[style*="--pz"] .ny-tb,.nt-kat.yazim[style*="--pz"] .nk-arb{color:var(--pm)}
+.nt-kat.yazim[style*="--pz"] .ny-tb{border-top-color:var(--pbd)}
+.nt-kat.yazim[style*="--pz"] .ny-ck{accent-color:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-alt{background:var(--pbar);border-top-color:var(--pbd)}
+.nt-kat.yazim[style*="--pz"] .nk-artg{border-color:var(--pbd);background:rgba(255,255,255,.62);color:var(--py)}
+.nt-kat.yazim[style*="--pz"] .nk-bitti{background:var(--pa);box-shadow:0 6px 16px -8px var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-kats button{border-color:var(--pbd);background:rgba(255,255,255,.45);color:var(--py)}
+.nt-kat.yazim[style*="--pz"] .nk-kats button svg,.nt-kat.yazim[style*="--pz"] .nk-artg-ic{color:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-artg-ic{background:var(--pbt)}
+.nt-kat.yazim[style*="--pz"] .nk-kats button.on{border-color:var(--pa);background:var(--pbt);box-shadow:inset 0 0 0 1px var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-etyeni button{background:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-etb{background:rgba(255,255,255,.6);color:var(--py);border-color:var(--pbd)}
+.nt-kat.yazim[style*="--pz"] .nk-etb.on{background:var(--pa);color:#fff;border-color:var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-etyeni{border-color:var(--pbd)}.nt-kat.yazim[style*="--pz"] .nk-etyeni input{color:var(--py)}
+.nt-kat.yazim[style*="--pz"] .nk-rs button.on{box-shadow:0 0 0 2px var(--pa)}
+.nt-kat.yazim[style*="--pz"] .nk-arbd{color:var(--pa)}.nt-kat.yazim[style*="--pz"] .nk-arbd.on{background:var(--pa);color:#fff}
 /* 5.6: Hedef › Vitrin */
 .hv-oz{background:linear-gradient(135deg,color-mix(in srgb,var(--ana) 12%,var(--kart)),var(--kart));border:1px solid var(--kenar);border-radius:18px;padding:12px 14px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;box-shadow:var(--golge)}
 .hv-oz-s span{display:block;font-size:12px;font-weight:600;color:var(--soluk)}
@@ -2587,8 +2596,7 @@ function anaDugme(){const b=$('#anaBtn');if(b)b.hidden=false}
 /* ---------- 4.1: Notlar — sarı not kâğıdı ----------
    D.notlar=[{id,metin,olusturma,duzenleme,baglar:[{m:'ifade',h:'q:ALINTI|n:NOT|k:KİTAP|z:ZİKİR'}]}] — Bütçe yedeğine dahildir.
    Bağlantı metne işaret konmadan ayrı tutulur: not metni temiz kalır, ifadenin metindeki ilk geçtiği yer tıklanabilir olur. */
-const NOT={ara:'',acik:null,duz:null,sel:[0,0],selEl:'ntYaz',t:0,f:'tum',renk:'',etkF:'',etkDuz:false,kap:new Set(),ayar:false,etk:false,arac:false};
-try{if(sessionStorage.getItem('nt.ayarAc')){sessionStorage.removeItem('nt.ayarAc');NOT.ayar=true;NOT.arac=true}}catch(e){} /* 5.1: arama + filtreler varsayılan kapalı */
+const NOT={ara:'',acik:null,duz:null,sel:[0,0],selEl:'ntYaz',t:0,f:'tum',renk:'',etkF:'',etkDuz:false,kap:new Set(),ayar:false,etk:false,arac:false}; /* 5.1: arama + filtreler varsayılan kapalı */
 /* C2 (5.3): Türkçe büyük/küçük harf duyarsız arama — İ/i, I/ı elle eşlenir (cihazın yerel ayarına güvenilmez); aksan duyarsızlığı YOK (s ≠ ş) */
 const trK=x=>String(x==null?'':x).normalize('NFC').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/i\u0307/g,'i');
 const ntTarih=t=>t?new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'';
@@ -2630,14 +2638,8 @@ const NK_IC={
   muzik:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   onemli:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   uyg:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/>'};
-/* 5.8: Notlar renk uyumu — varsayılan "Yumuşak": kahverengi yazıyla uyumlu 5 toprak tonu (kil, hardal, adaçayı, gri-yeşil, gül kurusu); mavi yok.
-   Eski canlı renkler Aa › Renkler › Canlı ile seçilir (nt.palet=canli). Kayıtlı veri değişmez; yalnız gösterim rengi. */
-const NT_CANLI=(()=>{try{return localStorage.getItem('nt.palet')==='canli'}catch(e){return false}})();
-try{document.documentElement.classList.toggle('nt-canli',NT_CANLI)}catch(e){}
-const NK_KAT=NT_CANLI?[['not','Not','#8a7d68'],['is','İş','#3d7fd6'],['plan','Plan','#7b61c4'],['fikir','Fikir','#e2a21b'],['liste','Liste','#e0742b'],['kitap','Kitap','#2e9a83'],['muzik','Müzik','#3a9d5a'],['onemli','Önemli','#d4534b'],['uyg','Uygulamalarım','#5b6fd6']]:
-  [['not','Not','#a3937a'],['is','İş','#7f8f86'],['plan','Plan','#a98089'],['fikir','Fikir','#bf9a4e'],['liste','Liste','#b97c62'],['kitap','Kitap','#879a72'],['muzik','Müzik','#879a72'],['onemli','Önemli','#b4664f'],['uyg','Uygulamalarım','#7f8f86']];
-const NK_RENK=NT_CANLI?[['tq','#1f8f8a','Turkuaz'],['mavi','#3d7fd6','Mavi'],['mor','#8a63c9','Mor'],['yesil','#3a9d5a','Yeşil'],['sari','#e2b23a','Sarı'],['turuncu','#e8892b','Turuncu'],['kirmizi','#d4534b','Kırmızı']]:
-  [['tq','#7f8f86','Gri-yeşil'],['mavi','#8e9a9c','Kül'],['mor','#a98089','Gül kurusu'],['yesil','#879a72','Adaçayı'],['sari','#bf9a4e','Hardal'],['turuncu','#b97c62','Kil'],['kirmizi','#b4664f','Kiremit']];
+const NK_KAT=[['not','Not','#8a7d68'],['is','İş','#3d7fd6'],['plan','Plan','#7b61c4'],['fikir','Fikir','#e2a21b'],['liste','Liste','#e0742b'],['kitap','Kitap','#2e9a83'],['muzik','Müzik','#3a9d5a'],['onemli','Önemli','#d4534b'],['uyg','Uygulamalarım','#5b6fd6']];
+const NK_RENK=[['tq','#1f8f8a','Turkuaz'],['mavi','#3d7fd6','Mavi'],['mor','#8a63c9','Mor'],['yesil','#3a9d5a','Yeşil'],['sari','#e2b23a','Sarı'],['turuncu','#e8892b','Turuncu'],['kirmizi','#d4534b','Kırmızı']];
 const NKI={ara:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   tum:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
   yildiz:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
@@ -2670,8 +2672,7 @@ const ntZ=n=>Math.max(n.duzenleme||0,n.olusturma||0);
 const ntPin=n=>n.bas?2:n.sabit?1:0;
 function ntSirala(l){return l.sort((a,b)=>{const x=ntPin(a),y=ntPin(b);if(x!==y)return y-x;if(x===2)return (b.bas||0)-(a.bas||0);if(x===1)return (b.sabit||0)-(a.sabit||0);return ntZ(b)-ntZ(a)})}
 /* pastel etiket renkleri: listedeki sıraya göre dağıtılır (yan yana iki etiket aynı renk olmaz) */
-const NK_PAS=NT_CANLI?[['#fde2e4','#9b3550'],['#dcebfb','#1f5a91'],['#d8f3e3','#1f6b45'],['#fff1c2','#7d5d00'],['#e6e1fa','#4d3d99'],['#ffe5d0','#9a4a17'],['#d4f1ef','#16615c'],['#f1defa','#7a2f8f'],['#eef6c8','#566812'],['#fadde8','#8f2d5a'],['#e1e7ee','#3e5064'],['#efe6d8','#6b5333']]:
-  [['#f2e1d6','#85503a'],['#efe5cc','#76592a'],['#e3e8d8','#55663f'],['#e4e7e2','#4f5d57'],['#eedfe0','#7b4c55']];
+const NK_PAS=[['#fde2e4','#9b3550'],['#dcebfb','#1f5a91'],['#d8f3e3','#1f6b45'],['#fff1c2','#7d5d00'],['#e6e1fa','#4d3d99'],['#ffe5d0','#9a4a17'],['#d4f1ef','#16615c'],['#f1defa','#7a2f8f'],['#eef6c8','#566812'],['#fadde8','#8f2d5a'],['#e1e7ee','#3e5064'],['#efe6d8','#6b5333']];
 function nkEtkRenk(ad){const l=D.notEtiketler||[],i=l.findIndex(x=>x.toLocaleLowerCase('tr')===String(ad).toLocaleLowerCase('tr'));let k=i;
   if(k<0){k=0;for(const c of String(ad))k=(k*31+c.charCodeAt(0))>>>0}return NK_PAS[k%NK_PAS.length]}
 const nkEtkCip=(ad,ek)=>{const r=nkEtkRenk(ad);return '<span class="nk-cip" style="--pb:'+r[0]+';--pf:'+r[1]+'"'+(ek||'')+'>#'+esc(ad)+'</span>'};
@@ -2693,23 +2694,28 @@ const nkNoktalar=n=>{const e=(n.kat?[nkKat(n)[2]]:[]).map(c=>'<i style="backgrou
 const nkYeniIc=()=>'<span class="nk-ic">'+nkYildiz(false)+'</span><span class="nk-orta"><b class="nk-t">Yeni not yaz…</b><small class="nk-a">Düşüncelerini buraya not al</small></span>';
 /* ===== 5.3: Kâğıt kartlar (C5) · kâğıt rengi / çizgisiz (C6) · otomatik toz renk (C8) · etiket menüsü + köşe rozeti (C7) · yapılacaklar (C4) =====
    Yeni alanlar isteğe bağlı: n.kagit (renk anahtarı), n.cizgisiz, n.yap=[{id,m,ok}]. Eski notlar/yedekler aynen okunur. */
-const NT_KAGIT=NT_CANLI?[['sari','Sarı','#fdf3c4','rgba(160,120,50,.24)'],['pembe','Pembe','#fbdde4','rgba(170,80,100,.20)'],['mavi','Mavi','#d9eafa','rgba(60,100,160,.20)'],
+const NT_KAGIT=[['sari','Sarı','#fdf3c4','rgba(160,120,50,.24)'],['pembe','Pembe','#fbdde4','rgba(170,80,100,.20)'],['mavi','Mavi','#d9eafa','rgba(60,100,160,.20)'],
   ['yesil','Yeşil','#dcf0d6','rgba(70,130,70,.22)'],['turuncu','Turuncu','#ffe2c4','rgba(180,110,40,.22)'],['lila','Lila','#e7defa','rgba(110,80,170,.20)'],
-  ['nane','Nane','#d3f0ea','rgba(40,130,115,.20)'],['beyaz','Beyaz','#fbfaf6','rgba(120,110,90,.18)']]:
-  [['sari','Krem','#f7eecf','rgba(150,115,55,.22)'],['pembe','Gül kurusu','#f3e3e2','rgba(140,85,90,.18)'],['mavi','Kül','#e6e9e7','rgba(90,100,95,.18)'],
-  ['yesil','Adaçayı','#e6ecdd','rgba(85,105,65,.20)'],['turuncu','Kil','#f4e4d6','rgba(150,95,60,.20)'],['lila','Leylak kurusu','#ece4e9','rgba(115,85,105,.18)'],
-  ['nane','Zeytin','#e9e9d6','rgba(105,105,60,.20)'],['beyaz','Beyaz','#fbf8f2','rgba(120,110,90,.18)']];
+  ['nane','Nane','#d3f0ea','rgba(40,130,115,.20)'],['beyaz','Beyaz','#fbfaf6','rgba(120,110,90,.18)']];
 /* 5.6: toz pasteller daha ayırt edilir; etiketi/konusu olmayan not da kendi rengini alır (not kimliğinden), art arda iki kart aynı renk olmaz */
-const NT_TOZ=NT_CANLI?['#f2dfe2','#dde7f1','#e1ebd9','#e8e1f0','#f2e6d1','#d8ece6','#f4e1d2','#efe9cc','#e9dfe8','#d9e8ee','#ece2d6','#dfe9e3']:['#f4e7dd','#f1e9d4','#e7ecdf','#e9eae5','#f1e4e4','#eee7dc'];
+const NT_TOZ=['#f2dfe2','#dde7f1','#e1ebd9','#e8e1f0','#f2e6d1','#d8ece6','#f4e1d2','#efe9cc','#e9dfe8','#d9e8ee','#ece2d6','#dfe9e3'];
 const NT_TS={i:-1};
 const ntHash=s=>{let k=0;for(const c of trK(s))k=(k*31+c.codePointAt(0))>>>0;return k};
 function ntOtoAnah(n){const e=(n.etk||[])[0];if(e)return '#'+trK(e);const m=/(^|\s)#([\p{L}\d_]{2,24})/u.exec(String(n.metin||''));if(m)return '#'+trK(m[2]);return n.kat&&n.kat!=='not'?'k:'+n.kat:''}
 /* [zemin, çizgi rengi, elle mi] — elle seçilen renk otomatiğe üstün gelir; ikisi de yoksa klasik sarı */
 function ntTozI(n){const a=ntOtoAnah(n);let i=ntHash(a||('id:'+n.id))%NT_TOZ.length;if(!a&&i===NT_TS.i)i=(i+1)%NT_TOZ.length;return i}
 function ntKagitRenk(n,ciz){const k=NT_KAGIT.find(x=>x[0]===n.kagit);if(k){if(ciz)NT_TS.i=-1;return [k[2],k[3],1]}const i=ntTozI(n);if(ciz)NT_TS.i=i;return [NT_TOZ[i],'rgba(90,80,60,.17)',0]}
+/* 5.8: not sayfası (tam sayfa pencere) renk uyumu — yazı, başlık, tarih, çizgi, alt çubuk ve düğmeler kâğıdın kendi renk tonundan türetilir.
+   Mavi kâğıtta lacivert-gri yazı, pembe kâğıtta gül kurusu yazı…; kahverengi yazı / sarı alt çubuk / turkuaz düğme karışımı kalmaz. */
+function ntHsl(hex){const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex||'');if(!m)return [40,40,85];const [r,g,b]=[m[1],m[2],m[3]].map(x=>parseInt(x,16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}return [h,Math.round(s*100),Math.round(l*100)]}
+function ntPopVar(n){const r=ntKagitRenk(n),[h,s0]=ntHsl(r[0]),s=Math.min(Math.max(s0*.45,14),38),c=(sa,l,a)=>'hsl'+(a!=null?'a':'')+'('+h+','+Math.round(s*sa)+'%,'+l+'%'+(a!=null?','+a:'')+')';
+  return '--pz:'+r[0]+';--py:'+c(1,23)+';--pt:'+c(1.1,18)+';--pm:'+c(.8,42)+';--pa:'+c(1.15,33)+';--pbd:'+c(1,35,.24)+';--pbt:'+c(1,30,.09)+
+    ';--pbar:linear-gradient(180deg,'+c(1.4,88)+','+c(1.4,84)+');--pkc:'+c(1.2,38,.2)+';'}
 function ntKagitStil(n){let st='';
-  {const r=ntKagitRenk(n);st='background:'+r[0]+' linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);--kc:'+r[1]+';'}
+  {const r=ntKagitRenk(n);st='background:'+r[0]+' linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);--kc:'+(r[2]?r[1]:'var(--pkc)')+';'+ntPopVar(n)}
   if(n.cizgisiz)st+='--kc:transparent;';return st}
+function ntPopUygula(n){const k=$('#ntKat');if(k&&n)k.setAttribute('style',ntPopVar(n))}
 const ntGrn=()=>{try{if(!localStorage.getItem('nt.g53')){localStorage.setItem('nt.g53','1');localStorage.setItem('nt.gorunum','kagit')}const v=localStorage.getItem('nt.gorunum');return v==='defter'||v==='kart'?v:'kagit'}catch(e){return 'kagit'}};
 const ntKartToz=()=>{try{return localStorage.getItem('nt.kartRenk')==='toz'}catch(e){return false}};
 const ntSutun2=()=>{try{return localStorage.getItem('nt.sutun')==='2'}catch(e){return false}};
@@ -2776,7 +2782,6 @@ function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';NT_TS.i=-1;
   else{h+='<div class="nk-ust"><label class="nk-ara">'+nkSvg(NKI.ara)+'<input class="nk-q" type="search" placeholder="Notlarda ara" value="'+esc(NOT.ara)+'" oninput="A.ntAra(this.value)" aria-label="Notlarda ara"></label>'+
     '<button class="nk-ib" onclick="A.ntAyar()" aria-pressed="'+!!NOT.ayar+'" aria-label="Görünüm" title="Görünüm">Aa</button></div>';
   if(NOT.ayar)h+='<div class="nk-gsec" role="group" aria-label="Görünüm">'+[['kagit','Kâğıt kartlar'],['kart','Kart'],['defter','Defter']].map(x=>'<button class="'+(ntGrn()===x[0]?'on':'')+'" onclick="A.ntGorSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>'+(ntGrn()==='kagit'?'<div class="nk-gsec" role="group" aria-label="Sütun">'+[['1','Tek sütun'],['2','İki sütun']].map(x=>'<button class="'+((ntSutun2()?'2':'1')===x[0]?'on':'')+'" onclick="A.ntSutunSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>':ntGrn()==='kart'?'<div class="nk-gsec" role="group" aria-label="Kart rengi">'+[['klasik','Klasik kart'],['toz','Toz pastel']].map(x=>'<button class="'+((ntKartToz()?'toz':'klasik')===x[0]?'on':'')+'" onclick="A.ntKartRenk(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>':'');
-  if(NOT.ayar)h+='<div class="nk-gsec" role="group" aria-label="Renkler">'+[['yumusak','Yumuşak renkler'],['canli','Canlı renkler']].map(x=>'<button class="'+((NT_CANLI?'canli':'yumusak')===x[0]?'on':'')+'" onclick="A.ntPalet(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
   if(NOT.ayar)h+='<div class="nk-ayar" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button onclick="A.ntYatik()">'+(ntYatik()?'<i>Yatık</i>':'Düz yazı')+'</button><button onclick="A.ntSatir()">'+(ntIki()?'Uzun önizleme':'Kısa önizleme')+'</button></div>';
   h+='<div class="nk-fil" role="tablist">'+[['tum','Tümü',NKI.tum],['fav','Favoriler',NKI.yildiz],['tarih','Tarih',NKI.tarih],['etiket','Etiketler',NKI.etiket],['arsiv','Arşiv',NKI.arsiv]].map(x=>
     '<button role="tab" class="'+(F===x[0]?'on':'')+'" aria-selected="'+(F===x[0])+'" onclick="A.ntFiltre(\''+x[0]+'\')">'+nkSvg(x[2])+'<span>'+x[1]+'</span>'+(x[0]==='arsiv'&&ark?'<i>'+ark+'</i>':'')+'</button>').join('')+'</div>';
@@ -2862,7 +2867,7 @@ function ntDuzen(id){const n=ntBul(id);if(!n)return;
     '<input id="ntBaslik" class="nt-bsl" placeholder="'+esc(ntBol(n.metin)[0]?'Başlık':(ntBas(nkSat(n.metin)[0]).t||'Başlık'))+'" spellcheck="true" enterkeyhint="next" autocomplete="off" value="'+esc(ntBol(n.metin)[0])+'">'+
     '<textarea id="ntYaz" placeholder="Aklından geçeni yaz…" spellcheck="true">'+esc(ntBol(n.metin)[1])+'</textarea><div class="nt-yap" id="ntYap" hidden></div></div>'+
     '<div class="nt-baglar" id="ntBaglar"></div><div class="nk-alt" id="ntAlt"></div>','yazim');
-  NOT.duz=id;ntAltCiz();ntYapCiz();const ta=o.querySelector('#ntYaz'),tb=o.querySelector('#ntBaslik');
+  NOT.duz=id;ntPopUygula(n);ntAltCiz();ntYapCiz();const ta=o.querySelector('#ntYaz'),tb=o.querySelector('#ntBaslik');
   [ta,tb].forEach(x=>{const sec=()=>{NOT.sel=[x.selectionStart,x.selectionEnd];NOT.selEl=x.id};
     ['select','keyup','mouseup','touchend','input','focus'].forEach(ev=>x.addEventListener(ev,sec));
     x.addEventListener('input',()=>{clearTimeout(NOT.t);$('#ntDurum').textContent='Kaydediliyor…';NOT.t=setTimeout(()=>ntYazKaydet(),500)})});
@@ -2908,11 +2913,10 @@ const NTA={
     const r=y.filter(z=>z!==x),ak=r.filter(z=>!z.ok),tm=r.filter(z=>z.ok);n.yap=v?ak.concat(tm,[x]):ak.concat([x],tm);ntYapKaydet(n);ntYapCiz()},
   ntYapYaz:(yid_,v)=>{const n=ntBul(NOT.duz);if(!n)return;const x=(n.yap||[]).find(z=>z.id===yid_);if(!x)return;x.m=String(v);ntYapKaydet(n)},
   ntYapSil:yid_=>{const n=ntBul(NOT.duz);if(!n)return;n.yap=(n.yap||[]).filter(z=>z.id!==yid_);ntYapKaydet(n);ntYapCiz()},
-  ntKagitSec:k=>{const n=ntBul(NOT.duz);if(!n)return;if(k)n.kagit=k;else delete n.kagit;n.duzenleme=Date.now();kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntAltCiz();ciz()},
-  ntCizgisiz:()=>{const n=ntBul(NOT.duz);if(!n)return;if(n.cizgisiz)delete n.cizgisiz;else n.cizgisiz=true;kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntAltCiz();ciz()},
+  ntKagitSec:k=>{const n=ntBul(NOT.duz);if(!n)return;if(k)n.kagit=k;else delete n.kagit;n.duzenleme=Date.now();kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntPopUygula(n);ntAltCiz();ciz()},
+  ntCizgisiz:()=>{const n=ntBul(NOT.duz);if(!n)return;if(n.cizgisiz)delete n.cizgisiz;else n.cizgisiz=true;kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntPopUygula(n);ntAltCiz();ciz()},
   ntCizgiHepsi:()=>{const y=!ntCizgi();try{localStorage.setItem('nt.cizgi',y?'1':'0')}catch(e){}document.documentElement.classList.toggle('nt-cizgisiz',!y);ciz();const cb=$('#ntCizB');if(cb){cb.classList.toggle('on',y);cb.setAttribute('aria-pressed',String(y));cb.innerHTML=ntCizIc()}toast(y?'Bütün notlar çizgili':'Bütün notlar çizgisiz')},
   ntGorSec:v=>{ntYerindeBitir();try{localStorage.setItem('nt.gorunum',v)}catch(e){}ciz()},
-  ntPalet:v=>{if((v==='canli')===NT_CANLI)return;try{localStorage.setItem('nt.palet',v==='canli'?'canli':'yumusak');sessionStorage.setItem('nt.ayarAc','1')}catch(e){}location.reload()},
   ntKartRenk:v=>{try{localStorage.setItem('nt.kartRenk',v==='toz'?'toz':'klasik')}catch(e){}ciz()},
   ntSutunSec:v=>{try{localStorage.setItem('nt.sutun',v)}catch(e){}ciz()},
   ntYerinde,ntUstte:()=>{const y=document.querySelector('.nk-yeni,.nt-yeni-sat');if(!y||y.classList.contains('nk-yaziyor')||y.classList.contains('nt-sat-yaz'))return;y.scrollIntoView({block:'nearest'});ntYerinde('',y)},
