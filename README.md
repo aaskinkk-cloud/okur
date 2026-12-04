@@ -7,6 +7,10 @@
 
 
 
+## 144 (04.12.2026) · Notlar: klasik kart geri geldi, renk çizgisi üstte (Bütçe & Hedef 5.7)
+- **Kart görünümü varsayılan olarak yine klasik:** beyaz kart, renkli simge kutusu (pembe, sarı, turkuaz…). 143'teki **Toz pastel** boyalı kartlar seçenek olarak duruyor: Notlar › 🔍 › Aa › Kart › **Klasik kart / Toz pastel** (tercih hatırlanır, `nt.kartRenk`).
+- **Kalın renk çizgisi soldan kartın üst kenarına alındı** (iki seçenekte de; Karadeniz temasında da). "Yeni not yaz…" kartında sarı.
+
 ## 143 (04.12.2026) · Hedef Vitrin görünümü · Kaydırma titremesi giderildi · Linkler kendi uygulamasında · Ürün görseli ve fiyatı (Bütçe & Hedef 5.6 · Android 1.13)
 **Kaydırma**
 - **Kök neden — yavaş kaydırınca ekran titriyor, kaymıyordu (Hedef › Liste ve özet kartı olan bütün sekmeler):** üstteki yapışkan özet 90 px'ten sonra küçülüyor, sayfanın akıştaki yüksekliği ~30 px azalıyordu; tarayıcının kaydırma sabitlemesi sayfayı aynı miktar geri çekiyor, parmak yavaş ilerledikçe sayfa yerinde gidip geliyordu (yalnız hızlı kaydırmada eşik aşılabiliyordu). Artık küçülen yükseklik alt boşlukla telafi ediliyor (akış yüksekliği sabit) ve eşik histerezisli (90 px'te küçülür, 40 px altında büyür). Denendi: 3 px adımlarla aşağı-yukarı kaydırmada sapma 0.

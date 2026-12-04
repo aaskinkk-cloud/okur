@@ -866,7 +866,8 @@ html.gr-kd.nt-sekme{--tq:#1f6b45;--tq2:#e2f1e6;--nkb:rgba(255,253,249,.94)}
 html.gr-kd.nt-sekme body{background:linear-gradient(180deg,#f8eadb 0,#f6efe4 320px)}
 html.gr-kd.nt-sekme header.top{background:none}
 html.gr-kd .nk,html.gr-kd .nk-ara,html.gr-kd .nk-ib,html.gr-kd .nk-fil button,html.gr-kd .nk-ayar button{border-color:rgba(255,255,255,.95);box-shadow:0 12px 26px -18px rgba(70,45,10,.55),inset 0 1px 0 rgba(255,255,255,.8)}
-html.gr-kd .nk{border-radius:20px}
+html.gr-kd .nk{border-radius:20px;border-top:5px solid var(--nr,#d9cdb2);background:linear-gradient(180deg,color-mix(in srgb,var(--nr,#d9cdb2) 9%,#fffdf9) 0,#fffdf9 70%)}
+html.gr-kd .nk.nk-yeni{border-top-color:#f0c24a}
 html.gr-kd .nk-ic{border-radius:50%}
 html.gr-kd .nk-fil button,html.gr-kd .nk-ara,html.gr-kd .nk-ib{border-radius:18px}
 html.gr-kd .nk-fil button.on{background:linear-gradient(180deg,#3c9a62,#1b5e3b);border-color:transparent;color:#fff}
@@ -909,10 +910,10 @@ html.nt-sekme header.top .ob-gec{order:-1;margin-right:auto}
 .nk-renkler button.dot{width:30px;padding:0;background:var(--r);border-color:transparent}
 .nk-renkler button.on{outline:2px solid var(--tq);outline-offset:2px}
 .nk-liste{display:flex;flex-direction:column;gap:10px;padding-bottom:96px}
-.nk{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 10px 12px 12px;border-radius:16px;background:var(--nkb);border:1px solid #f0e6cf;box-shadow:0 1px 2px rgba(60,45,20,.05),0 6px 16px -10px rgba(60,45,20,.22);color:var(--nky);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.nk{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 10px 12px 12px;border-radius:16px;background:var(--nkb);border:1px solid #f0e6cf;border-top:4px solid var(--nr,#d9cdb2);box-shadow:0 1px 2px rgba(60,45,20,.05),0 6px 16px -10px rgba(60,45,20,.22);color:var(--nky);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .nk:active{transform:scale(.99)}
 /* 5.6: Kart görünümü — her not kendi toz pastel renginde, hafif boya; sol kalın çizgi yok */
-.nk[style*="--nkz"]{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 70%),var(--nkz);border-color:color-mix(in srgb,var(--nkz) 80%,#8a7a5c 20%)}
+.nk[style*="--nkz"],html.gr-kd .nk[style*="--nkz"]{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 70%),var(--nkz);border-color:color-mix(in srgb,var(--nkz) 80%,#8a7a5c 20%);border-top-color:var(--nr,#d9cdb2)}
 .nk[style*="--nkz"] .nk-ic{background:rgba(255,255,255,.62);color:var(--nr,#8a7d68)}
 .nk[style*="--nkz"] .nk-dg button:not(.on){color:color-mix(in srgb,var(--nkz) 30%,#7d6f55)}
 .nk[style*="--nkz"] .nk-cip:not(.kat){background:rgba(255,255,255,.55)}
@@ -933,7 +934,7 @@ html.nt-yatik .nk-t,html.nt-yatik .nk-a{font-style:italic}
 .nk-geri{height:32px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tq) 35%,transparent);background:var(--tq2);color:var(--tq);font:600 12.5px system-ui;white-space:nowrap}
 .nk.bitti .nk-t,.nk.bitti .nk-a{text-decoration:line-through;text-decoration-thickness:1.2px;text-decoration-color:rgba(70,60,45,.4);color:#9a8f7c}
 .nk.bitti .nk-ic{opacity:.55}
-.nk-yeni{cursor:text}
+.nk-yeni{border-top-color:#f0c24a;cursor:text}
 .nk-yeni .nk-ic{background:#fff3cf;color:#e5a91a}
 .nk-yeni .nk-t{color:var(--nky)}
 .nk-yeni.nk-yaziyor{align-items:flex-start}
@@ -1173,7 +1174,7 @@ html.nt-sekme header.top{gap:6px}
 <script>
 (function(){
 'use strict';
-const SURUM='5.6';
+const SURUM='5.7';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2653,7 +2654,7 @@ const nkEtkCip=(ad,ek)=>{const r=nkEtkRenk(ad);return '<span class="nk-cip" styl
 const nkKatCip=n=>{if(!n.kat)return '';const k=nkKat(n);return '<span class="nk-cip kat" style="--r:'+k[2]+'">'+nkSvg(NK_IC[k[0]])+esc(k[1])+'</span>'};
 const nkCipler=n=>{const e=(n.etk||[]),y=n.yap||[];const h=nkKatCip(n)+e.map(x=>nkEtkCip(x)).join('')+(y.length?'<span class="nk-cip">☑ '+y.filter(x=>x.ok).length+'/'+y.length+'</span>':'');return h?'<span class="nk-cipler">'+h+'</span>':''};
 function nkKart(n){const L0=nkSat(n.metin),B=ntBas(L0[0]),L=[B.t].concat(B.k?['…'+B.k]:[],L0.slice(1)),k=nkKat(n),uzun=ntIki(),alt=uzun?L.slice(1,4).join('\n'):(L[1]||''),id=n.id;
-  return '<div class="nk'+(n.bitti?' bitti':'')+(uzun?' nk-uzun':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--nr:'+nkRenk(n)+';--nkz:'+ntKagitRenk(n,1)[0]+'" onclick="A.ntKart(\''+id+'\')">'+
+  return '<div class="nk'+(n.bitti?' bitti':'')+(uzun?' nk-uzun':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--nr:'+nkRenk(n)+(ntKartToz()?';--nkz:'+ntKagitRenk(n,1)[0]:'')+'" onclick="A.ntKart(\''+id+'\')">'+
     '<span class="nk-ic">'+nkSvg(NK_IC[k[0]])+'</span>'+
     '<span class="nk-orta"><b class="nk-t"><i class="nk-mi" aria-hidden="true"></i>'+(esc(L[0]||'')||'<i>Boş not</i>')+'</b>'+((alt||!n.kat&&!(n.etk||[]).length)?'<small class="nk-a">'+esc(alt||k[1])+'</small>':'')+nkCipler(n)+'</span>'+
     '<span class="nk-sag"><small class="nk-tar">'+(ntPin(n)?'<span class="nk-pin'+(n.bas?' bas':'')+'" title="'+(n.bas?'Başa tutturuldu':'Sabitlendi')+'">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+((n.baglar||[]).length?nkSvg(NKI.link):'')+nkTar(ntZ(n))+'</small>'+
@@ -2683,6 +2684,7 @@ function ntKagitStil(n){let st='';
   {const r=ntKagitRenk(n);st='background:'+r[0]+' linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);--kc:'+r[1]+';'}
   if(n.cizgisiz)st+='--kc:transparent;';return st}
 const ntGrn=()=>{try{if(!localStorage.getItem('nt.g53')){localStorage.setItem('nt.g53','1');localStorage.setItem('nt.gorunum','kagit')}const v=localStorage.getItem('nt.gorunum');return v==='defter'||v==='kart'?v:'kagit'}catch(e){return 'kagit'}};
+const ntKartToz=()=>{try{return localStorage.getItem('nt.kartRenk')==='toz'}catch(e){return false}};
 const ntSutun2=()=>{try{return localStorage.getItem('nt.sutun')==='2'}catch(e){return false}};
 function nkYapOzet(n){const y=n.yap||[];if(!y.length)return '';const ok=y.filter(x=>x.ok).length,ak=y.filter(x=>!x.ok).slice(0,3);
   return '<span class="nkg-yap">'+ak.map(x=>'<span class="nkg-ym"><i></i>'+esc(x.m||'')+'</span>').join('')+'<small>☑ '+ok+'/'+y.length+'</small></span>'}
@@ -2746,7 +2748,7 @@ function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';NT_TS.i=-1;
   if(!NOT.arac){if(sz)h+='<div class="nk-aktif"><span>'+nkSvg(NKI.etiket)+'Gösterilen: <b>'+esc([({fav:'Favoriler',tarih:'Tarih',etiket:'Etiketler',arsiv:'Arşiv'})[F],NOT.renk?(NK_RENK.find(r=>r[0]===NOT.renk)||[])[2]:'',NOT.etkF?'#'+NOT.etkF:'',q?'“'+NOT.ara.trim()+'”':''].filter(Boolean).join(' · '))+'</b></span><button onclick="A.ntSifirla()">Tümü</button></div>'}
   else{h+='<div class="nk-ust"><label class="nk-ara">'+nkSvg(NKI.ara)+'<input class="nk-q" type="search" placeholder="Notlarda ara" value="'+esc(NOT.ara)+'" oninput="A.ntAra(this.value)" aria-label="Notlarda ara"></label>'+
     '<button class="nk-ib" onclick="A.ntAyar()" aria-pressed="'+!!NOT.ayar+'" aria-label="Görünüm" title="Görünüm">Aa</button></div>';
-  if(NOT.ayar)h+='<div class="nk-gsec" role="group" aria-label="Görünüm">'+[['kagit','Kâğıt kartlar'],['kart','Kart'],['defter','Defter']].map(x=>'<button class="'+(ntGrn()===x[0]?'on':'')+'" onclick="A.ntGorSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>'+(ntGrn()==='kagit'?'<div class="nk-gsec" role="group" aria-label="Sütun">'+[['1','Tek sütun'],['2','İki sütun']].map(x=>'<button class="'+((ntSutun2()?'2':'1')===x[0]?'on':'')+'" onclick="A.ntSutunSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>':'');
+  if(NOT.ayar)h+='<div class="nk-gsec" role="group" aria-label="Görünüm">'+[['kagit','Kâğıt kartlar'],['kart','Kart'],['defter','Defter']].map(x=>'<button class="'+(ntGrn()===x[0]?'on':'')+'" onclick="A.ntGorSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>'+(ntGrn()==='kagit'?'<div class="nk-gsec" role="group" aria-label="Sütun">'+[['1','Tek sütun'],['2','İki sütun']].map(x=>'<button class="'+((ntSutun2()?'2':'1')===x[0]?'on':'')+'" onclick="A.ntSutunSec(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>':ntGrn()==='kart'?'<div class="nk-gsec" role="group" aria-label="Kart rengi">'+[['klasik','Klasik kart'],['toz','Toz pastel']].map(x=>'<button class="'+((ntKartToz()?'toz':'klasik')===x[0]?'on':'')+'" onclick="A.ntKartRenk(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>':'');
   if(NOT.ayar)h+='<div class="nk-ayar" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button onclick="A.ntYatik()">'+(ntYatik()?'<i>Yatık</i>':'Düz yazı')+'</button><button onclick="A.ntSatir()">'+(ntIki()?'Uzun önizleme':'Kısa önizleme')+'</button></div>';
   h+='<div class="nk-fil" role="tablist">'+[['tum','Tümü',NKI.tum],['fav','Favoriler',NKI.yildiz],['tarih','Tarih',NKI.tarih],['etiket','Etiketler',NKI.etiket],['arsiv','Arşiv',NKI.arsiv]].map(x=>
     '<button role="tab" class="'+(F===x[0]?'on':'')+'" aria-selected="'+(F===x[0])+'" onclick="A.ntFiltre(\''+x[0]+'\')">'+nkSvg(x[2])+'<span>'+x[1]+'</span>'+(x[0]==='arsiv'&&ark?'<i>'+ark+'</i>':'')+'</button>').join('')+'</div>';
@@ -2882,6 +2884,7 @@ const NTA={
   ntCizgisiz:()=>{const n=ntBul(NOT.duz);if(!n)return;if(n.cizgisiz)delete n.cizgisiz;else n.cizgisiz=true;kaydet(true);const p=document.querySelector('#ntKat .nt-yaz');if(p)p.setAttribute('style',ntKagitStil(n));ntAltCiz();ciz()},
   ntCizgiHepsi:()=>{const y=!ntCizgi();try{localStorage.setItem('nt.cizgi',y?'1':'0')}catch(e){}document.documentElement.classList.toggle('nt-cizgisiz',!y);ciz();const cb=$('#ntCizB');if(cb){cb.classList.toggle('on',y);cb.setAttribute('aria-pressed',String(y));cb.innerHTML=ntCizIc()}toast(y?'Bütün notlar çizgili':'Bütün notlar çizgisiz')},
   ntGorSec:v=>{ntYerindeBitir();try{localStorage.setItem('nt.gorunum',v)}catch(e){}ciz()},
+  ntKartRenk:v=>{try{localStorage.setItem('nt.kartRenk',v==='toz'?'toz':'klasik')}catch(e){}ciz()},
   ntSutunSec:v=>{try{localStorage.setItem('nt.sutun',v)}catch(e){}ciz()},
   ntYerinde,ntUstte:()=>{const y=document.querySelector('.nk-yeni,.nt-yeni-sat');if(!y||y.classList.contains('nk-yaziyor')||y.classList.contains('nt-sat-yaz'))return;y.scrollIntoView({block:'nearest'});ntYerinde('',y)},
   ntYatik:()=>{ntYerindeBitir();try{localStorage.setItem('nt.yatik',ntYatik()?'0':'1')}catch(e){}ciz()},
