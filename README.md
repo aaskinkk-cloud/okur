@@ -7,6 +7,10 @@
 
 
 
+## 154 (05.12.2026) · Biçim çubuğu altta; kutucuk modunda da açık (Bütçe & Hedef 5.16)
+- **Biçim çubuğu alta taşındı:** Araçlar çubuğunun hemen üstünde (klavye açıkken klavyenin üstünde). Telefonun kendi Kopyala/Yapıştır/Tümünü seç menüsü seçili yazının üstünde açıldığı için artık çubuğun üstüne binmiyor. Renk, vurgu ve yazı stili seçenekleri çubuğun üstünde açılır.
+- **Kök neden — kutucuk modunda Aa çubuğu açmıyordu:** çubuk kutucuk modunda tamamen gizleniyordu. Artık açılır: **yazı stili** ve geri al çalışır; kalın/renk gibi biçimler (yalnız metin modunda geçerli) soluk görünür, dokununca bilgi verir.
+
 ## 153 (05.12.2026) · Not sayfasında yazı biçimi ve yazı stilleri (Bütçe & Hedef 5.15)
 - **Biçim düğmeleri** (varsayılan gizli): not sayfasının üstündeki **Aa** ile aç/kapat (tercih hatırlanır). Başlığın altında tek sıra küçük düğmeler: **Kalın · İtalik · Altı çizili · Üstü çizili · Yazı rengi · Vurgulayıcı · Madde imi (•) · Yazı stili · Biçimi temizle · Geri al**. Seçili kısma uygulanır; seçim yoksa yazacağın yazıya.
 - Yazı rengi: 6 mürekkep rengi + varsayılan. Vurgulayıcı: sarı, yeşil, pembe, mavi fosforlu kalem + kaldır.
