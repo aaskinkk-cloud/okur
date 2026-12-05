@@ -1109,6 +1109,14 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.14: kâğıt kart başlığı — yapışkan şerit gibi üstten aşağı koyudan açığa renkli bant; daha yüksek, başlık ortada.
+   Bant yüksekliği 9 + 2 satır (57 px): alttaki satır çizgileri yazıyla hizalı kalır. */
+.nkg-t{margin:-9px -14px 0;height:57px;box-sizing:border-box;padding:0 16px;justify-content:center;text-align:center;font-size:17.5px;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--kz) 80%,#000 20%) 0,color-mix(in srgb,var(--kz) 90%,#000 10%) 38%,var(--kz) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.nkg-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nkg.r .nkg-t{padding-right:16px}
+html .nkg.bitti .nkg-t{margin-top:-6px;height:40px}
 /* 5.11: tamamlananlar mat (gri, soluk), yapılacaklar canlı */
 .kalem.odendi{opacity:.55;filter:grayscale(.85)}.kalem.odendi .ad,.kalem.odendi .tutar,.kalem.odendi .hc{opacity:1}
 .kalem.odendi .ad{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soluk) 60%,transparent)}
@@ -1225,7 +1233,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.13';
+const SURUM='5.14';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2759,7 +2767,7 @@ function nkKagit(n){const L0=ntGorSat(n),B=ntBas(L0[0]),r=ntKagitRenk(n,1),e=n.e
   /* 5.13: etiket köşe rozeti yerine kartın altında, tarih satırında sade yazı */
   const roz='',etk=e.length?'<span class="nkg-etk">'+e.map(x=>'#'+esc(x)).join(' ')+'</span>':'';
   return '<div class="nkg'+(n.bitti?' bitti':'')+(n.cizgisiz?' duz':'')+(roz?' r':'')+'" role="button" tabindex="0" data-id="'+id+'" style="--kz:'+r[0]+';--kc:'+r[1]+'" onclick="A.ntKart(\''+id+'\')">'+roz+
-    '<b class="nkg-t">'+(ntPin(n)?'<span class="nkg-pin">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+(esc(B.t)||'<i>Boş not</i>')+'</b>'+
+    '<b class="nkg-t">'+(ntPin(n)?'<span class="nkg-pin">'+nkSvg(n.bas?NKI.bas:NKI.pin)+'</span>':'')+'<span class="nkg-tx">'+(esc(B.t)||'<i>Boş not</i>')+'</span></b>'+
     (rest.length?'<span class="nkg-m">'+esc(rest.join('\n'))+'</span>':'')+nkYapOzet(n)+
     '<span class="nkg-alt"><small>'+((n.baglar||[]).length?nkSvg(NKI.link):'')+'<span>'+nkTar(ntZ(n))+'</span>'+(etk?'<i aria-hidden="true">·</i>'+etk:'')+'</small>'+
     (n.arsiv?'<button class="nk-geri" onclick="event.stopPropagation();A.ntArsiv(\''+id+'\')">Geri yükle</button>':'<span class="nkg-dg"><button class="nkg-ok'+(n.bitti?' on':'')+'" onclick="event.stopPropagation();A.ntTamam(\''+id+'\')" aria-label="Tamamlandı" aria-pressed="'+!!n.bitti+'">'+nkSvg(NKI.ok)+'</button><button class="nkg-fav'+(n.fav?' on':'')+'" onclick="event.stopPropagation();A.ntFav(\''+id+'\')" aria-label="Favori" aria-pressed="'+!!n.fav+'">'+nkYildiz(n.fav)+'</button></span>')+'</span></div>'}

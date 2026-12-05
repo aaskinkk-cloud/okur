@@ -7,6 +7,9 @@
 
 
 
+## 152 (05.12.2026) · Kâğıt kart başlığı yapışkan bant (Bütçe & Hedef 5.14)
+- Notlar ana sayfası, Kâğıt kartlar: başlık bölümü **daha yüksek** (2 satır), başlık **ortada**. Arkasında yapışkan şerit gibi **üstten aşağı koyudan açığa** kâğıdın kendi renginde bant. Bant yüksekliği satır aralığının katı: alttaki çizgiler yazıyla hizalı kalır. Uzun başlık "…" ile kısalır; Tamamlananlar'da bant daha alçak.
+
 ## 151 (04.12.2026) · Kâğıt kartlarda etiket altta, üst etiket şeridi gizli (Bütçe & Hedef 5.13)
 - Kâğıt kartın sağ üst köşesindeki renkli etiket rozeti kaldırıldı; etiketler kartın **altında, tarihin yanında** sade ve soluk yazıyla (Bugün · #Notlar #Okur). Uzunsa "…" ile kısalır; başlık artık tam genişlikte.
 - Arama açıkken görünen **üstteki etiket şeridi gizlendi**. Etikete göre süzmek için: 🔍 › **Etiketler** sekmesi.
