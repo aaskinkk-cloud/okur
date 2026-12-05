@@ -7,6 +7,13 @@
 
 
 
+## 153 (05.12.2026) · Not sayfasında yazı biçimi ve yazı stilleri (Bütçe & Hedef 5.15)
+- **Biçim düğmeleri** (varsayılan gizli): not sayfasının üstündeki **Aa** ile aç/kapat (tercih hatırlanır). Başlığın altında tek sıra küçük düğmeler: **Kalın · İtalik · Altı çizili · Üstü çizili · Yazı rengi · Vurgulayıcı · Madde imi (•) · Yazı stili · Biçimi temizle · Geri al**. Seçili kısma uygulanır; seçim yoksa yazacağın yazıya.
+- Yazı rengi: 6 mürekkep rengi + varsayılan. Vurgulayıcı: sarı, yeşil, pembe, mavi fosforlu kalem + kaldır.
+- **Yazı stilleri** (notun tamamı, başlık ve maddeler dahil): Klasik · Sade · **Kalem** · **El yazısı** · **Defter** (üçü kalemle yazılmış hissi veren el yazısı tipleri) · Daktilo. ✓ uygula, ✓✓ bütün notlara. Seçilen stil ana sayfadaki kartta da görünür. Yazı tipleri Türkçe harflerin tamamını içerir ve uygulamanın içinde (internetsiz çalışır; fonts/, SIL OFL lisanslı).
+- Kayıt: notun düz metni eskisi gibi saklanır (arama, kartlar, yedek değişmez); biçim ayrıca saklanır. Not başka yerden değişirse (ör. kutucuğa çevirme) düz metin esas alınır, yazı kaybolmaz. Yapıştırılan metin biçimsiz girer.
+- **Başlığın altındaki ilk satırın üstündeki çizgi kaldırıldı** (başlık çizgisiyle çift çizgi görünüyordu).
+
 ## 152 (05.12.2026) · Kâğıt kart başlığı yapışkan bant (Bütçe & Hedef 5.14)
 - Notlar ana sayfası, Kâğıt kartlar: başlık bölümü **daha yüksek** (2 satır), başlık **ortada**. Arkasında yapışkan şerit gibi **üstten aşağı koyudan açığa** kâğıdın kendi renginde bant. Bant yüksekliği satır aralığının katı: alttaki çizgiler yazıyla hizalı kalır. Uzun başlık "…" ile kısalır; Tamamlananlar'da bant daha alçak.
 
