@@ -1,5 +1,5 @@
 /* Okur & Bütçe çevrimdışı önbelleği (kabuk + Okur + Bütçe & Hedef). Yalnızca kendi önbelleğini siler (aynı adresteki diğer uygulamalara dokunmaz). */
-const P='okur-',V=P+'154';
+const P='okur-',V=P+'155';
 const SHELL=['./','index.html','okur.html','butce.html','sifre.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable.png','fonts/caveat-latin-400-normal.woff2','fonts/caveat-latin-700-normal.woff2','fonts/caveat-latin-ext-400-normal.woff2','fonts/caveat-latin-ext-700-normal.woff2','fonts/courier-prime-latin-400-normal.woff2','fonts/courier-prime-latin-700-normal.woff2','fonts/courier-prime-latin-ext-400-normal.woff2','fonts/courier-prime-latin-ext-700-normal.woff2','fonts/kalam-latin-400-normal.woff2','fonts/kalam-latin-700-normal.woff2','fonts/kalam-latin-ext-400-normal.woff2','fonts/kalam-latin-ext-700-normal.woff2','fonts/nunito-latin-400-normal.woff2','fonts/nunito-latin-700-normal.woff2','fonts/nunito-latin-ext-400-normal.woff2','fonts/nunito-latin-ext-700-normal.woff2','fonts/patrick-hand-latin-400-normal.woff2','fonts/patrick-hand-latin-ext-400-normal.woff2']; /* 153: not yazı stilleri (çevrimdışı) */
 const SAYFA=['index.html','okur.html','butce.html','sifre.html'];
 /* v114: bir dosya inemezse kurulum düşmesin (eskiden addAll tek hatada tümden düşüyor, eski sürüm takılı kalıyordu) */

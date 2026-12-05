@@ -7,6 +7,10 @@
 
 
 
+## 155 (05.12.2026) · Biçim çubuğu yine başlığın altında (Bütçe & Hedef 5.17)
+- 154'te alta taşınan biçim çubuğu, yeni haliyle (kutucuk modunda da açık) **başlığın altındaki eski yerine** döndü; seçenekler çubuğun altında açılır.
+- Düzeltme: düğmeye basıldığında yazıda o an seçili olan kısım esas alınır (eskiden bazen bir önceki seçim kullanılabiliyordu).
+
 ## 154 (05.12.2026) · Biçim çubuğu altta; kutucuk modunda da açık (Bütçe & Hedef 5.16)
 - **Biçim çubuğu alta taşındı:** Araçlar çubuğunun hemen üstünde (klavye açıkken klavyenin üstünde). Telefonun kendi Kopyala/Yapıştır/Tümünü seç menüsü seçili yazının üstünde açıldığı için artık çubuğun üstüne binmiyor. Renk, vurgu ve yazı stili seçenekleri çubuğun üstünde açılır.
 - **Kök neden — kutucuk modunda Aa çubuğu açmıyordu:** çubuk kutucuk modunda tamamen gizleniyordu. Artık açılır: **yazı stili** ve geri al çalışır; kalın/renk gibi biçimler (yalnız metin modunda geçerli) soluk görünür, dokununca bilgi verir.

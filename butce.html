@@ -1131,13 +1131,13 @@ html.nt-sekme header.top{gap:6px}
 #ntYaz{padding-top:0;background-position:0 0;-webkit-user-modify:read-write;cursor:text}
 #ntYaz:empty::before{content:attr(data-ph);color:var(--pm,rgba(90,59,30,.4));opacity:.6;pointer-events:none}
 #ntYaz b{font-weight:700}#ntYaz span[style*="background"]{border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.zen-cb{flex:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:4px 12px 6px;padding:3px;border-radius:12px;background:var(--pbt,rgba(120,90,40,.08));border:1px solid var(--pbd,rgba(120,90,40,.18))}
+.zen-cb{flex:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:2px 16px 6px;padding:3px;border-radius:12px;background:var(--pbt,rgba(120,90,40,.08));border:1px solid var(--pbd,rgba(120,90,40,.18))}
 .zen-cb[hidden],.zen-alt[hidden]{display:none}
 .zb{height:32px;min-width:0;border:0;border-radius:9px;background:transparent;color:var(--py,#5a3b1e);display:grid;place-items:center;padding:0;font:600 15px/1 Georgia,serif;-webkit-tap-highlight-color:transparent}
 .zb svg{width:17px;height:17px}.zb.on,.zb.acik{background:var(--pa,#8a5a1c);color:#fff}
 .zb-a{position:relative;font:700 15px/1 Georgia,serif}.zb-a i{position:absolute;left:-2px;right:-2px;bottom:-4px;height:3px;border-radius:2px;background:linear-gradient(90deg,#b23a2a,#2f5f9e,#3d7a45)}
 .zb-st{font:600 14px/1 Georgia,serif;letter-spacing:-.3px}
-.zen-alt{flex:none;margin:6px 12px 0;padding:6px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--pbd,rgba(120,90,40,.18))}
+.zen-alt{flex:none;margin:-2px 16px 8px;padding:6px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--pbd,rgba(120,90,40,.18))}
 .zen-sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .zs{height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--c);box-shadow:0 0 0 1px var(--pbd,rgba(0,0,0,.15));padding:0;justify-self:center;width:30px}
 .zs.zv{border-radius:8px;width:100%}.zs.yok{background:linear-gradient(135deg,transparent 45%,#c0392b 45%,#c0392b 55%,transparent 55%),#fff}
@@ -1288,7 +1288,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.16';
+const SURUM='5.17';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3023,12 +3023,12 @@ const ZEN_VURGU=[['#fff0a0','Sarı'],['#d5f0c2','Yeşil'],['#fbd9de','Pembe'],['
 const ZEN_FONT=[['klasik','Klasik'],['sade','Sade'],['kalem','Kalem'],['el','El yazısı'],['defter','Defter'],['daktilo','Daktilo']];
 const zenAcik=()=>{try{return localStorage.getItem('nt.bicim')==='1'}catch(e){return false}};
 function zenCubuk(n){const b=(k,ic,t,x)=>'<button type="button" class="zb" data-k="'+k+'" aria-label="'+t+'" title="'+t+'"'+(x||'')+'>'+ic+'</button>';
-  return '<div class="zen-alt" id="zenAlt" hidden></div><div class="zen-cb'+(n.kutu?' kutu':'')+'" id="zenCb"'+(zenAcik()?'':' hidden')+' role="toolbar" aria-label="Yazı biçimi">'+
+  return '<div class="zen-cb'+(n.kutu?' kutu':'')+'" id="zenCb"'+(zenAcik()?'':' hidden')+' role="toolbar" aria-label="Yazı biçimi">'+
     b('bold','<b>B</b>','Kalın')+b('italic','<i>İ</i>','İtalik (yatık)')+b('underline','<u>A</u>','Altı çizili')+b('strikeThrough','<s>S</s>','Üstü çizili')+
     b('renk','<span class="zb-a">A<i></i></span>','Yazı rengi')+b('vurgu',nkSvg('<path d="M9 15l-3 3h5l1-1"/><path d="M15.5 4.5l4 4-7.5 7.5-4-4z"/><path d="M8 12l4 4"/>'),'Vurgulayıcı')+
     b('liste',nkSvg('<circle cx="5" cy="7" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="17" r="1.3" fill="currentColor"/><path d="M9.5 7H20M9.5 12H20M9.5 17H20"/>'),'Madde imi')+
     b('stil','<span class="zb-st">Aa</span>','Yazı stili')+b('removeFormat',nkSvg('<path d="M6 5h11M11 5l-3 14"/><path d="M15 14l5 5M20 14l-5 5"/>'),'Biçimi temizle')+
-    b('undo',nkSvg('<path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 010 10h-2"/>'),'Geri al')+'</div>'}
+    b('undo',nkSvg('<path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 010 10h-2"/>'),'Geri al')+'</div><div class="zen-alt" id="zenAlt" hidden></div>'}
 function zenAltCiz(k){const a=$('#zenAlt'),n=ntBul(NOT.duz);if(!a)return;if(!k||NOT.zenAlt===k){NOT.zenAlt='';a.hidden=true;a.innerHTML='';zenDurum();return}
   NOT.zenAlt=k;a.hidden=false;
   if(k==='renk')a.innerHTML='<div class="zen-sw">'+ZEN_MUREKKEP.map(([c,t])=>'<button type="button" class="zs'+(c?'':' yok')+'" data-renk="'+c+'" style="--c:'+(c||'var(--py,#5a3b1e)')+'" aria-label="'+t+'" title="'+t+'"></button>').join('')+'</div>';
@@ -3040,7 +3040,8 @@ function zenDurum(){const cb=$('#zenCb');if(!cb||cb.hidden)return;
   ['bold','italic','underline','strikeThrough'].forEach(k=>{let on=false;try{on=document.queryCommandState(k)}catch(e){}const x=cb.querySelector('[data-k="'+k+'"]');if(x){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});
   ['renk','vurgu','stil'].forEach(k=>{const x=cb.querySelector('[data-k="'+k+'"]');if(x)x.classList.toggle('acik',NOT.zenAlt===k)})}
 function zenGeri(){const el=$('#ntYaz'),r=NOT.zenRange;if(!el)return;if(document.activeElement!==el)el.focus({preventScroll:true});
-  if(r){try{const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}}
+  const s=getSelection();if(s.rangeCount&&el.contains(s.anchorNode))return;   /* seçim zaten yazıdaysa ona dokunma */
+  if(r){try{s.removeAllRanges();s.addRange(r)}catch(e){}}}
 function zenKomut(k,v){const el=$('#ntYaz');if(!el)return;zenGeri();
   if(k==='renk'||k==='vurgu'){try{document.execCommand('styleWithCSS',false,true)}catch(e){}
     if(k==='renk')document.execCommand('foreColor',false,v||getComputedStyle(el).color);else document.execCommand('hiliteColor',false,v||'transparent');
@@ -3072,8 +3073,8 @@ function zenToggle(){const cb=$('#zenCb'),b=$('#ntBicimB');if(!cb)return;const a
 function ntDuzen(id){const n=ntBul(id);if(!n)return;
   NOT.yapAc=false;const o=ntKatman('<div class="nt-kagit nt-yaz'+(n.kutu?' kutulu':'')+(n.font?' ntf-'+n.font:'')+'" style="'+ntKagitStil(n)+'"><div class="nt-bas"><span id="ntDurum">'+(n.olusturma?ntTarih(n.olusturma):'')+'</span><button class="nt-x nt-ikb nt-bcb'+(zenAcik()?' on':'')+'" id="ntBicimB" onclick="A.zenToggle()" aria-pressed="'+zenAcik()+'" aria-label="Yazı biçimi" title="Biçim düğmelerini göster / gizle"><span class="zb-st">Aa</span></button><button class="nt-x nt-ikb'+(n.kutu?' on':'')+'" id="ntKutuB" onclick="A.ntKutu()" aria-pressed="'+!!n.kutu+'" aria-label="Onay kutuları" title="Paragrafları onay kutusuna çevir / metne döndür">'+nkSvg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.2 12.2l2.6 2.6 5-5.4"/>')+'</button><button class="nt-x nt-ikb'+(ntCizgi()?' on':'')+'" id="ntCizB" onclick="A.ntCizgiHepsi()" aria-pressed="'+ntCizgi()+'" aria-label="Çizgili / çizgisiz" title="Bütün notlarda çizgi: aç / kapat">'+ntCizIc()+'</button><button class="nt-x" onclick="A.ntBitti()" aria-label="Bitti">×</button></div>'+
     '<input id="ntBaslik" class="nt-bsl" placeholder="'+esc(ntBol(n.metin)[0]?'Başlık':(ntBas(nkSat(n.metin)[0]).t||'Başlık'))+'" spellcheck="true" enterkeyhint="next" autocomplete="off" value="'+esc(ntBol(n.metin)[0])+'">'+
-    '<div id="ntYaz" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Not" data-ph="Aklından geçeni yaz…" spellcheck="true"></div><div class="nt-yap" id="ntYap" hidden></div></div>'+
-    '<div class="nt-baglar" id="ntBaglar"></div>'+zenCubuk(n)+'<div class="nk-alt" id="ntAlt"></div>','yazim');
+    zenCubuk(n)+'<div id="ntYaz" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Not" data-ph="Aklından geçeni yaz…" spellcheck="true"></div><div class="nt-yap" id="ntYap" hidden></div></div>'+
+    '<div class="nt-baglar" id="ntBaglar"></div><div class="nk-alt" id="ntAlt"></div>','yazim');
   NOT.duz=id;NOT.zenAlt='';NOT.zenRange=null;NOT.zenSel=null;if(NOT.zenSc)document.removeEventListener('selectionchange',NOT.zenSc);zenKur(o,n);ntPopUygula(n);ntAltCiz();ntYapCiz();const ta=o.querySelector('#ntYaz'),tb=o.querySelector('#ntBaslik');
   [ta,tb].forEach(x=>{const sec=()=>{NOT.sel=[x.selectionStart,x.selectionEnd];NOT.selEl=x.id};
     ['select','keyup','mouseup','touchend','input','focus'].forEach(ev=>x.addEventListener(ev,sec));
