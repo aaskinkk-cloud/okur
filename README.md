@@ -7,6 +7,11 @@
 
 
 
+## 156 (05.12.2026) · Kutucuk maddeleri de biçimlenir (Bütçe & Hedef 5.18)
+- Kutucuk modunda maddelere de **kalın, italik, altı/üstü çizili, renk, vurgu** uygulanır (madde içinde seçip biçim çubuğundan). Maddede Enter → "Madde ekle"ye geçer; Shift+Enter madde içinde yeni satır.
+- Metin ↔ kutucuk geçişinde biçim korunur: satırların biçimi maddeye, maddelerin biçimi metne taşınır.
+- Düzeltme: yalnız işaretten oluşan satır (ör. "**") kutucuğa çevrilirken boş madde oluşmaz.
+
 ## 155 (05.12.2026) · Biçim çubuğu yine başlığın altında (Bütçe & Hedef 5.17)
 - 154'te alta taşınan biçim çubuğu, yeni haliyle (kutucuk modunda da açık) **başlığın altındaki eski yerine** döndü; seçenekler çubuğun altında açılır.
 - Düzeltme: düğmeye basıldığında yazıda o an seçili olan kısım esas alınır (eskiden bazen bir önceki seçim kullanılabiliyordu).

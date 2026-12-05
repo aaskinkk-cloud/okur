@@ -1147,7 +1147,7 @@ html.nt-sekme header.top{gap:6px}
 .zf.on{border-color:var(--pa,#8a5a1c);box-shadow:inset 0 0 0 1px var(--pa,#8a5a1c);background:var(--pbt,rgba(120,90,40,.1))}
 .zen-fa{display:flex;align-items:center;gap:6px;margin-top:6px;font:600 12px system-ui,sans-serif;color:var(--pm,#8a7350)}.zen-fa span{flex:1}
 .zf-t{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--pbd,rgba(120,90,40,.2));background:rgba(255,255,255,.6);color:var(--py,#5a3b1e);font:600 13px system-ui,sans-serif}.zf-t.ana{background:var(--pa,#8a5a1c);border-color:var(--pa,#8a5a1c);color:#fff;min-width:44px}
-.zen-cb.kutu .zb:not([data-k=stil]):not([data-k=undo]){opacity:.32}
+#ntYap .ny-m{cursor:text;-webkit-user-modify:read-write}#ntYap .ny-m b{font-weight:700}#ntYap .ny-m span[style*=background]{border-radius:3px;padding:0 1px}
 /* yazı stilleri — satır aralığı aynı kalır (çizgilerle hizalı) */
 .ntf-klasik{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
 .ntf-sade{font-family:'OkSade',system-ui,sans-serif}.ntf-kalem{font-family:'OkKalem',cursive}.ntf-el{font-family:'OkEl',cursive}.ntf-defter{font-family:'OkDefter',cursive}.ntf-daktilo{font-family:'OkDaktilo','Courier New',monospace}
@@ -1288,7 +1288,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.17';
+const SURUM='5.18';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2843,18 +2843,18 @@ function ntYapCiz(){const n=ntBul(NOT.duz),el=$('#ntYap');if(!n||!el)return;cons
   const ak=y.filter(x=>!x.ok),tm=y.filter(x=>x.ok);
   const sat=x=>'<div class="ny'+(x.ok?' ok':'')+'" data-y="'+x.id+'">'+(x.ok?'<span class="ny-tut bos"></span>':'<span class="ny-tut" aria-label="Sürükle: sırayı değiştir" title="Sürükle">'+nkSvg('<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',1)+'</span>')+
     '<input type="checkbox" class="ny-ck"'+(x.ok?' checked':'')+' aria-label="Tamamlandı" onchange="A.ntYapIs(\''+x.id+'\',this.checked)">'+
-    '<textarea class="ny-m" rows="1" enterkeyhint="next" oninput="this.style.height=\'auto\';this.style.height=this.scrollHeight+\'px\'" onchange="A.ntYapYaz(\''+x.id+'\',this.value)" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();this.blur();document.getElementById(\'nyYeni\').focus()}">'+esc(x.m||'')+'</textarea>'+
+    '<div class="ny-m" contenteditable="true" role="textbox" aria-label="Madde" enterkeyhint="next" spellcheck="true" data-yid="'+x.id+'">'+zenYapHtml(x)+'</div>'+
     '<button class="ny-x" onclick="A.ntYapSil(\''+x.id+'\')" aria-label="Maddeyi sil">×</button></div>';
   el.innerHTML='<div class="ny-bas">'+nkSvg(NKI.ok)+'<b>Yapılacaklar</b><small>'+tm.length+'/'+y.length+'</small></div>'+
     '<div class="ny-l" id="nyL">'+ak.map(sat).join('')+'</div>'+
     '<label class="ny-yeni">'+nkSvg(NKI.arti)+'<input id="nyYeni" placeholder="Madde ekle" enterkeyhint="done" onkeydown="if(event.key===\'Enter\'){event.preventDefault();A.ntYapEkle()}"></label>'+
     (tm.length?'<div class="ny-tb">Tamamlananlar <small>'+tm.length+'</small></div><div class="ny-l tam">'+tm.map(sat).join('')+'</div>':'');
-  el.querySelectorAll('textarea.ny-m').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});
+  el.querySelectorAll('div.ny-m').forEach(t=>zenMaddeBagla(t));
   ntYapSurukle(el)}
 /* 5.10: kök neden — "Madde ekle" kutusuna yazılıp Enter'a basılmadan Bitti/kapat'a dokunulunca madde eklenmiyordu; not başka metni yoksa boş sayılıp siliniyordu.
    Ayrıca düzenlenen maddenin son hali (değişiklik olayı gelmeden pencere kapanınca) kayboluyordu. Kapanışta ve uygulama arka plana geçince bekleyen yazılar kaydedilir. */
 function ntYapAktar(){const n=ntBul(NOT.duz);if(!n)return;let d=0;const y=n.yap||[];
-  document.querySelectorAll('#ntYap .ny[data-y]').forEach(r=>{const t=r.querySelector('textarea.ny-m'),x=y.find(z=>z.id===r.dataset.y);if(t&&x&&t.value!==x.m){x.m=t.value;d=1}});
+  document.querySelectorAll('#ntYap .ny[data-y]').forEach(r=>{const t=r.querySelector('.ny-m'),x=y.find(z=>z.id===r.dataset.y);if(t&&x&&zenMaddeAl(t,x))d=1});
   const i=$('#nyYeni'),v=i?i.value.trim():'';if(v){n.yap=y.filter(x=>!x.ok).concat([{id:yid('Y'),m:v,ok:false}],y.filter(x=>x.ok));i.value='';d=1}
   if(d)ntYapKaydet(n)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&NOT.duz){try{ntYapAktar();ntYazKaydet()}catch(e){}}});
@@ -3004,19 +3004,28 @@ function zenTemiz(el){let o='';const son=el.lastChild;
 const zenBicimli=h=>/<(b|i|u|s|span)\b/.test(h||'');
 function zenHtmlDuz(h){const d=document.createElement('div');d.innerHTML=h;return zenDuz(d)}
 /* düzenlenebilir kutuya textarea davranışı */
-function zenBagla(el){
+function zenBagla(el,op){op=op||{};
   Object.defineProperty(el,'value',{configurable:true,get(){return zenDuz(el)},set(v){el.innerHTML=zenMetin(v)}});
   const sec=()=>{const s=getSelection();if(!s.rangeCount||!el.contains(s.anchorNode))return null;const r=s.getRangeAt(0);return [zenOfs(el,r.startContainer,r.startOffset),zenOfs(el,r.endContainer,r.endOffset)]};
   Object.defineProperty(el,'selectionStart',{configurable:true,get(){const x=sec();return x?x[0]:(NOT.zenSel||[0,0])[0]}});
   Object.defineProperty(el,'selectionEnd',{configurable:true,get(){const x=sec();return x?x[1]:(NOT.zenSel||[0,0])[1]}});
   el.setSelectionRange=(a,b)=>{try{const s=getSelection(),r=document.createRange(),p=zenNokta(el,a),q=zenNokta(el,b==null?a:b);r.setStart(p[0],p[1]);r.setEnd(q[0],q[1]);s.removeAllRanges();s.addRange(r)}catch(e){}};
   /* Enter: paragraf (div) yerine satır sonu — düz metinle birebir */
-  el.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'){e.preventDefault();document.execCommand('insertLineBreak')}});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();document.execCommand('insertLineBreak')}});
+  if(op.enter!==false){el.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'){e.preventDefault();document.execCommand('insertLineBreak')}});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();document.execCommand('insertLineBreak')}})}
   /* yapıştırma: dışarıdan gelen biçim/HTML alınmaz, düz metin girer */
   el.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text/plain');if(t==null)return;e.preventDefault();document.execCommand('insertText',false,t)});
   el.addEventListener('input',()=>{if(el.innerHTML==='<br>')el.innerHTML=''});
 }
+/* 5.18: kutucuk maddeleri de biçimlenir — madde düz metni x.m, biçim x.zen (gövdeyle aynı kural) */
+function zenYapHtml(x){if(x.zen&&zenHtmlDuz(x.zen).trim()===String(x.m||'').trim()){const d=document.createElement('div');d.innerHTML=x.zen;return zenTemiz(d)}return zenMetin(x.m||'')}
+function zenMaddeAl(t,x){const m=zenDuz(t),h=zenTemiz(t),z=zenBicimli(h)?h:undefined;if(m===x.m&&z===x.zen)return false;x.m=m;if(z)x.zen=z;else delete x.zen;return true}
+function zenMaddeBagla(t){zenBagla(t,{enter:false});
+  t.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();if(e.shiftKey){document.execCommand('insertLineBreak');return}t.blur();const i=$('#nyYeni');if(i)i.focus()});
+  t.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'){e.preventDefault();t.blur();const i=$('#nyYeni');if(i)i.focus()}});
+  const yaz=()=>{const n=ntBul(NOT.duz),x=n&&(n.yap||[]).find(z=>z.id===t.dataset.yid);if(x&&zenMaddeAl(t,x))ntYapKaydet(n)};
+  t.addEventListener('input',()=>{clearTimeout(t._zt);t._zt=setTimeout(yaz,500)});t.addEventListener('blur',yaz)}
+const zenEl=()=>{const e=NOT.zenEl;return e&&e.isConnected?e:$('#ntYaz')};
 /* araç çubuğu */
 const ZEN_MUREKKEP=[['','Varsayılan'],['#b23a2a','Kırmızı'],['#2f5f9e','Mavi'],['#3d7a45','Yeşil'],['#7a4a8c','Mor'],['#c0661f','Turuncu'],['#6b6b6b','Gri']];
 const ZEN_VURGU=[['#fff0a0','Sarı'],['#d5f0c2','Yeşil'],['#fbd9de','Pembe'],['#d4e6f8','Mavi'],['','Kaldır']];
@@ -3039,10 +3048,10 @@ function zenAltCiz(k){const a=$('#zenAlt'),n=ntBul(NOT.duz);if(!a)return;if(!k||
 function zenDurum(){const cb=$('#zenCb');if(!cb||cb.hidden)return;
   ['bold','italic','underline','strikeThrough'].forEach(k=>{let on=false;try{on=document.queryCommandState(k)}catch(e){}const x=cb.querySelector('[data-k="'+k+'"]');if(x){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});
   ['renk','vurgu','stil'].forEach(k=>{const x=cb.querySelector('[data-k="'+k+'"]');if(x)x.classList.toggle('acik',NOT.zenAlt===k)})}
-function zenGeri(){const el=$('#ntYaz'),r=NOT.zenRange;if(!el)return;if(document.activeElement!==el)el.focus({preventScroll:true});
+function zenGeri(){const el=zenEl(),r=NOT.zenRange;if(!el)return;if(document.activeElement!==el)el.focus({preventScroll:true});
   const s=getSelection();if(s.rangeCount&&el.contains(s.anchorNode))return;   /* seçim zaten yazıdaysa ona dokunma */
   if(r){try{s.removeAllRanges();s.addRange(r)}catch(e){}}}
-function zenKomut(k,v){const el=$('#ntYaz');if(!el)return;zenGeri();
+function zenKomut(k,v){const el=zenEl();if(!el)return;zenGeri();
   if(k==='renk'||k==='vurgu'){try{document.execCommand('styleWithCSS',false,true)}catch(e){}
     if(k==='renk')document.execCommand('foreColor',false,v||getComputedStyle(el).color);else document.execCommand('hiliteColor',false,v||'transparent');
     try{document.execCommand('styleWithCSS',false,false)}catch(e){}}
@@ -3055,11 +3064,11 @@ function zenFont(n,f){if(!n)return;if(f==='klasik')delete n.font;else n.font=f;c
 function zenKur(o,n){const el=o.querySelector('#ntYaz'),cb=o.querySelector('#zenCb'),alt=o.querySelector('#zenAlt');if(!el)return;zenBagla(el);
   const gv=ntBol(n.metin)[1];
   if(n.zen&&zenHtmlDuz(n.zen)===gv){const d=document.createElement('div');d.innerHTML=n.zen;el.innerHTML=zenTemiz(d)}else el.value=gv;
-  document.addEventListener('selectionchange',NOT.zenSc=()=>{const s=getSelection();if(s.rangeCount&&el.isConnected&&el.contains(s.anchorNode)){NOT.zenRange=s.getRangeAt(0).cloneRange();NOT.zenSel=[el.selectionStart,el.selectionEnd];zenDurum()}});
+  document.addEventListener('selectionchange',NOT.zenSc=()=>{const s=getSelection();if(!s.rangeCount||!el.isConnected)return;const a=s.anchorNode,h=a&&(a.nodeType===1?a:a.parentElement),z=h&&h.closest('#ntYaz,#ntYap .ny-m');
+    if(z){NOT.zenEl=z;NOT.zenRange=s.getRangeAt(0).cloneRange();NOT.zenSel=[z.selectionStart,z.selectionEnd];zenDurum()}});
   const tut=e=>{if(e.target.closest('button'))e.preventDefault()};   /* düğmeye dokununca seçim/klavye kaybolmasın */
   [cb,alt].forEach(x=>{if(!x)return;x.addEventListener('pointerdown',tut);x.addEventListener('mousedown',tut)});
   if(cb)cb.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
-    if(n.kutu&&k!=='stil'&&k!=='undo'){toast('Kutucuk modunda yazı stili uygulanır; kalın, renk gibi biçimler metin modunda');return}
     if(k==='renk'||k==='vurgu'||k==='stil'){zenAltCiz(k);return}zenKomut(k)});
   if(alt)alt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.renk!=null){zenKomut('renk',b.dataset.renk);zenAltCiz('')}
@@ -3112,8 +3121,12 @@ const NTA={
   zenToggle:()=>zenToggle(),
   ntKutu:()=>{const n=ntBul(NOT.duz);if(!n)return;const ta=$('#ntYaz');
     if(!n.kutu){const govde=ta?ta.value:'',L=govde.split('\n').map(x=>x.trim()).filter(Boolean),y=n.yap||[];n.kutuAyrac=/\n[ \t]*\n/.test(govde)?'\n\n':'\n';   /* 5.5: paragraf arası boş satır geri dönüşte korunur */
-      n.yap=y.filter(x=>!x.ok).concat(L.map(m=>({id:yid('Y'),m:m.replace(/^([-•*☐□]|\[ \])\s*/,''),ok:false})),y.filter(x=>x.ok));if(ta)ta.value='';n.kutu=true;NOT.yapAc=true}
-    else{const sat=(n.yap||[]).map(x=>(x.ok?'✓ ':'')+x.m);const ay=n.kutuAyrac||'\n';if(ta)ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+ay:'')+sat.join(ay);n.yap=[];delete n.kutu;delete n.kutuAyrac;NOT.yapAc=false}
+      /* 5.18: satırların biçimi maddeye taşınır */
+      const P=(ta&&ta.isContentEditable?zenTemiz(ta):'').split(/<br>|\n/).map(h=>{const d=document.createElement('div');d.innerHTML=h;return zenTemiz(d)}).filter(h=>zenHtmlDuz(h).trim());
+      n.yap=y.filter(x=>!x.ok).concat(L.map((m,i)=>{const mm=m.replace(/^([-•*☐□]|\[ \])\s*/,''),o={id:yid('Y'),m:mm,ok:false},h=P[i];if(h&&mm===m&&zenBicimli(h)&&zenHtmlDuz(h).trim()===m)o.zen=h;return o}).filter(o=>o.m.trim()),y.filter(x=>x.ok));if(ta)ta.value='';n.kutu=true;NOT.yapAc=true}
+    else{const ay=n.kutuAyrac||'\n';
+      if(ta&&ta.isContentEditable){const ab=ay==='\n\n'?'<br><br>':'<br>',sat=(n.yap||[]).map(x=>(x.ok?'✓ ':'')+zenYapHtml(x)),eski=ta.value.trim()?zenTemiz(ta).replace(/(<br>|\s)+$/,''):'';ta.innerHTML=(eski?eski+ab:'')+sat.join(ab)}   /* 5.18: madde biçimi metne taşınır */
+      else if(ta){const sat=(n.yap||[]).map(x=>(x.ok?'✓ ':'')+x.m);ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+ay:'')+sat.join(ay)}n.yap=[];delete n.kutu;delete n.kutuAyrac;NOT.yapAc=false}
     ntYazKaydet();ntYapKaydet(n);const k=document.querySelector('#ntKat .nt-yaz');if(k)k.classList.toggle('kutulu',!!n.kutu);{const zc=$('#zenCb');if(zc)zc.classList.toggle('kutu',!!n.kutu);zenAltCiz('')}
     const b=$('#ntKutuB');if(b){b.classList.toggle('on',!!n.kutu);b.setAttribute('aria-pressed',String(!!n.kutu))}
     ntYapCiz();if(n.kutu)setTimeout(()=>{const i=$('#nyYeni');if(i)i.focus()},40);toast(n.kutu?'Satırlar onay kutusu oldu':'Maddeler metne döndü')},
