@@ -7,6 +7,12 @@
 
 
 
+## 158 (11.12.2026) · Her notun kendi kapak resmi (Bütçe & Hedef 5.20)
+- 157'deki tek, sayfa başı kapak resmi kaldırıldı; yerine **her not kendi kapak resmini** alır.
+- Ekleme: not sayfası › **Araçlar › Kapak resmi › Resim ekle** (galeriden). Resim **not sayfasının en üstünde, ekran genişliğinde**; yükseklik resmin oranına göre (en çok ekranın %40'ı). Resmin üstündeki ✎ değiştir, × kaldır (Araçlar'da da Değiştir / Kaldır).
+- Ana sayfada notun kartının üstünde küçük görünür (Kâğıt kartta satır çizgileri hizalı kalır; Kart görünümünde de).
+- Resimler küçültülüp (en çok 1440 px) bu cihazda ayrı bir yerde (IndexedDB) saklanır; notların kaydını büyütmez, yedeğe girmez. Kalıcı silinen notun resmi bir sonraki açılışta temizlenir.
+
 ## 157 (11.12.2026) · Zikir ve Alıntı akordiyon · Notlarım kapak resmi (Bütçe & Hedef 5.19)
 - **Zikir ve Alıntılar:** her kart akordiyon, **varsayılan kapalı**. Zikirde başlık, alıntıda metnin ilk satırı görünür; başlığa dokununca açılır (metin, kaynak, sayaç, Düzenle). Açılanlar oturum boyunca açık kalır. Üstteki rastgele zikir/alıntı kartı değişmedi.
 - **Notlarım kapak resmi:** ana sayfanın en başında "Kapak resmi ekle" ile galeriden resim seç; **ekran genişliğinde**, yüksekliği resmin oranına göre. Sağ altta ✎ değiştir ve × kaldır. Resim küçültülüp (en çok 1440 px) bu cihazda ayrı bir yerde (IndexedDB) saklanır, notların kaydını büyütmez; yedeğe girmez. Arama açıkken gizlenir.
