@@ -7,6 +7,10 @@
 
 
 
+## 157 (11.12.2026) · Zikir ve Alıntı akordiyon · Notlarım kapak resmi (Bütçe & Hedef 5.19)
+- **Zikir ve Alıntılar:** her kart akordiyon, **varsayılan kapalı**. Zikirde başlık, alıntıda metnin ilk satırı görünür; başlığa dokununca açılır (metin, kaynak, sayaç, Düzenle). Açılanlar oturum boyunca açık kalır. Üstteki rastgele zikir/alıntı kartı değişmedi.
+- **Notlarım kapak resmi:** ana sayfanın en başında "Kapak resmi ekle" ile galeriden resim seç; **ekran genişliğinde**, yüksekliği resmin oranına göre. Sağ altta ✎ değiştir ve × kaldır. Resim küçültülüp (en çok 1440 px) bu cihazda ayrı bir yerde (IndexedDB) saklanır, notların kaydını büyütmez; yedeğe girmez. Arama açıkken gizlenir.
+
 ## 156 (05.12.2026) · Kutucuk maddeleri de biçimlenir (Bütçe & Hedef 5.18)
 - Kutucuk modunda maddelere de **kalın, italik, altı/üstü çizili, renk, vurgu** uygulanır (madde içinde seçip biçim çubuğundan). Maddede Enter → "Madde ekle"ye geçer; Shift+Enter madde içinde yeni satır.
 - Metin ↔ kutucuk geçişinde biçim korunur: satırların biçimi maddeye, maddelerin biçimi metne taşınır.

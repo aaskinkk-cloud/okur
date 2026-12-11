@@ -1109,6 +1109,21 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.19: Zikir/Alıntı akordiyon */
+.zk-ak .zk-ust{cursor:pointer;-webkit-tap-highlight-color:transparent;align-items:center}
+.zk-ak .zk-ok{flex:none;width:20px;height:20px;color:var(--soluk);transition:transform .18s}
+.zk-ak.kapali .zk-ok{transform:rotate(-90deg)}
+.zk-ak.kapali .zk-gv{display:none}
+.zk-ak.kapali{padding-bottom:12px}
+.zk-ak.kapali .zk-am{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;white-space:normal}
+/* 5.19: Notlarım kapak resmi */
+.nt-kapak{position:relative;margin:0 -12px 10px;width:calc(100% + 24px);line-height:0}
+.nt-kapak img{display:block;width:100%;height:auto}
+.nt-kapak-d{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.nt-kapak-d button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;display:grid;place-items:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.nt-kapak-d svg{width:17px;height:17px}
+.nt-kapak-ekle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:2px 0 10px;padding:9px;border:1.5px dashed rgba(160,120,50,.32);border-radius:14px;background:transparent;color:rgba(110,80,40,.62);font:600 13.5px system-ui,sans-serif}
+.nt-kapak-ekle svg{width:18px;height:18px}
 @font-face{font-family:'OkKalem';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/caveat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'OkKalem';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/caveat-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'OkKalem';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1288,7 +1303,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.18';
+const SURUM='5.19';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2001,13 +2016,16 @@ function oneCikanHtml(tip){
     (tip==='z'?'<span class="kat">'+esc(x.kat)+'</span><h3 class="okuma-bas">'+esc(x.ad)+'</h3><p class="okuma">'+esc(x.metin)+'</p>'+sayacHtml(x,true,rSilHtml(tip,x.id))
       :'<span class="kat">'+esc(x.kat)+'</span><p class="okuma">'+esc(x.metin)+'</p><div class="kaynak-sat">'+(x.kaynak?'<div class="kaynak">— '+esc(x.kaynak)+'</div>':'<span></span>')+rSilHtml(tip,x.id)+'</div>')+'</div></div>';
 }
+/* 5.19: Zikir ve Alıntı kartları akordiyon — varsayılan kapalı; açık olanlar oturum boyunca hatırlanır (yeniden çizimde kapanmaz) */
+const ZK_AC=new Set();
 function zKart(z){
   if(U.duzen===z.id)return '<div class="zk duzen" style="--kc:'+(KRENK[z.kat]||'#999')+'"><input class="inp" id="e-ad" value="'+esc(z.ad)+'" placeholder="Başlık">'+
     '<div class="grid2"><select class="inp" id="e-kat">'+ZKAT.map(k=>'<option'+(k===z.kat?' selected':'')+'>'+k+'</option>').join('')+'</select><input class="inp sag" id="e-sayi" inputmode="numeric" placeholder="Günlük hedef (adet)" value="'+esc(z.sayi)+'"></div>'+
     '<textarea class="inp" id="e-metin" placeholder="Metin">'+esc(z.metin)+'</textarea><div class="satir"><button class="btn ana" onclick="A.lKaydet(\'z\',\''+z.id+'\')">Kaydet</button><button class="btn" onclick="A.lVazgec(\'z\',\''+z.id+'\')">Vazgeç</button></div></div>';
-  return '<div class="zk" style="--kc:'+(KRENK[z.kat]||'#999')+'"><div class="zk-ust"><button class="yildiz'+(z.fav?' on':'')+'" onclick="A.fav(\'z\',\''+z.id+'\')" aria-label="Favori">★</button><h3>'+esc(z.ad||'Başlıksız')+'</h3></div>'+
-    '<span class="kat">'+esc(z.kat)+'</span><p class="okuma">'+esc(z.metin)+'</p>'+
-    '<div class="zk-alt">'+sayacHtml(z,false)+'<span style="flex:1"></span><button class="btn" onclick="A.lDuzen(\'z\',\''+z.id+'\')">Düzenle</button><button class="btn" onclick="A.lMenu(\'z\',\''+z.id+'\')" aria-label="Diğer">⋯</button></div></div>';
+  const ac=ZK_AC.has(z.id);
+  return '<div class="zk zk-ak'+(ac?'':' kapali')+'" data-zk="'+z.id+'" style="--kc:'+(KRENK[z.kat]||'#999')+'"><div class="zk-ust" role="button" tabindex="0" aria-expanded="'+ac+'" onclick="A.zkAc(\''+z.id+'\',this)"><button class="yildiz'+(z.fav?' on':'')+'" onclick="event.stopPropagation();A.fav(\'z\',\''+z.id+'\')" aria-label="Favori">★</button><h3>'+esc(z.ad||'Başlıksız')+'</h3>'+nkSvg('<path d="M6 9l6 6 6-6"/>').replace('<svg','<svg class="ic zk-ok"')+'</div>'+
+    '<div class="zk-gv"><span class="kat">'+esc(z.kat)+'</span><p class="okuma">'+esc(z.metin)+'</p>'+
+    '<div class="zk-alt">'+sayacHtml(z,false)+'<span style="flex:1"></span><button class="btn" onclick="A.lDuzen(\'z\',\''+z.id+'\')">Düzenle</button><button class="btn" onclick="A.lMenu(\'z\',\''+z.id+'\')" aria-label="Diğer">⋯</button></div></div></div>';
 }
 function aKart(q){
   if(U.duzen===q.id)return '<div class="zk duzen" style="--kc:'+(KRENK[q.kat]||'#999')+'"><textarea class="inp" id="e-metin" placeholder="Alıntı metni">'+esc(q.metin)+'</textarea>'+
@@ -2015,9 +2033,10 @@ function aKart(q){
     '<select class="inp" id="e-kat" style="margin-top:6px">'+AKAT.map(k=>'<option'+(k===q.kat?' selected':'')+'>'+k+'</option>').join('')+'</select>'+
     '<datalist id="yzListe">'+aDegerler('yazar').map(v=>'<option value="'+esc(v[0])+'">').join('')+YAZARLAR.map(y=>'<option value="'+esc(y[0])+'">').join('')+'</datalist><datalist id="ktListe">'+aDegerler('kitap').map(v=>'<option value="'+esc(v[0])+'">').join('')+'</datalist>'+
     '<div class="satir"><button class="btn ana" onclick="A.lKaydet(\'a\',\''+q.id+'\')">Kaydet</button><button class="btn" onclick="A.lVazgec(\'a\',\''+q.id+'\')">Vazgeç</button></div></div>';
-  return '<div class="zk" style="--kc:'+(KRENK[q.kat]||'#999')+'"><div class="zk-ust"><button class="yildiz'+(q.fav?' on':'')+'" onclick="A.fav(\'a\',\''+q.id+'\')" aria-label="Favori">★</button><p class="okuma" style="flex:1;margin:4px 0 0">'+esc(q.metin)+'</p></div>'+
+  const ac=ZK_AC.has(q.id);
+  return '<div class="zk zk-ak'+(ac?'':' kapali')+'" data-zk="'+q.id+'" style="--kc:'+(KRENK[q.kat]||'#999')+'"><div class="zk-ust" role="button" tabindex="0" aria-expanded="'+ac+'" onclick="A.zkAc(\''+q.id+'\',this)"><button class="yildiz'+(q.fav?' on':'')+'" onclick="event.stopPropagation();A.fav(\'a\',\''+q.id+'\')" aria-label="Favori">★</button><p class="okuma zk-am" style="flex:1;margin:4px 0 0">'+esc(q.metin)+'</p>'+nkSvg('<path d="M6 9l6 6 6-6"/>').replace('<svg','<svg class="ic zk-ok"')+'</div><div class="zk-gv">'+
     ((q.yazar||q.kitap)?'<div class="kaynak" style="margin-left:40px">— '+(q.yazar?'<button class="yzb" onclick="A.aGit(\'yazar\',this.dataset.v)" data-v="'+esc(q.yazar)+'">'+esc(q.yazar)+'</button>':'')+(q.kitap?(q.yazar?' · ':'')+'<button class="yzb kt" onclick="A.aGit(\'kitap\',this.dataset.v)" data-v="'+esc(q.kitap)+'">'+esc(q.kitap)+'</button>':'')+'</div>':(q.kaynak?'<div class="kaynak" style="margin-left:40px">— '+esc(q.kaynak)+'</div>':''))+
-    '<div class="zk-alt"><span class="kat" style="margin:0">'+esc(q.kat)+'</span><span style="flex:1"></span>'+(q.okur?'<button class="btn" onclick="A.aKitapta(\''+q.id+'\')"><svg class="ic"><use href="#i-okur"/></svg>Kitapta</button>':'')+'<button class="btn" onclick="A.lDuzen(\'a\',\''+q.id+'\')">Düzenle</button><button class="btn" onclick="A.lMenu(\'a\',\''+q.id+'\')" aria-label="Diğer">⋯</button></div></div>';
+    '<div class="zk-alt"><span class="kat" style="margin:0">'+esc(q.kat)+'</span><span style="flex:1"></span>'+(q.okur?'<button class="btn" onclick="A.aKitapta(\''+q.id+'\')"><svg class="ic"><use href="#i-okur"/></svg>Kitapta</button>':'')+'<button class="btn" onclick="A.lDuzen(\'a\',\''+q.id+'\')">Düzenle</button><button class="btn" onclick="A.lMenu(\'a\',\''+q.id+'\')" aria-label="Diğer">⋯</button></div></div></div>';
 }
 
 /* ==================== Kopyala / Yazdır ==================== */
@@ -2868,6 +2887,17 @@ function ntYapSurukle(el){const L=el.querySelector('#nyL');if(!L)return;
       const n=ntBul(NOT.duz);if(!n)return;const sira=[...L.querySelectorAll('.ny')].map(r=>r.dataset.y),y=n.yap||[];
       const yeni=sira.map(i=>y.find(x=>x.id===i)).filter(Boolean).concat(y.filter(x=>!sira.includes(x.id)));if(yeni.map(x=>x.id).join()!==y.map(x=>x.id).join()){n.yap=yeni;ntYapKaydet(n)}};
     t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)}))}
+/* 5.19: Notlarım kapak resmi — sayfanın en başında, ekran genişliğinde, yükseklik orana göre. Resim küçültülüp (en çok 1440 px, JPEG) bu cihazda
+   ayrı bir veritabanında (IndexedDB) saklanır; notların kaydını şişirmez. */
+function ntKapakDb(is,blob){return new Promise(ok=>{try{const r=indexedDB.open('butce-resim',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');
+  r.onsuccess=()=>{try{const db=r.result,t=db.transaction('r',is==='get'?'readonly':'readwrite'),st=t.objectStore('r'),q=is==='get'?st.get('notKapak'):is==='put'?st.put(blob,'notKapak'):st.delete('notKapak');
+    q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch(e){ok(null)}};r.onerror=()=>ok(null)}catch(e){ok(null)}})}
+function ntKapakYukle(f){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const w=Math.min(1440,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>{if(!b){toast('Resim okunamadı');return}ntKapakDb('put',b).then(()=>{if(NOT.kapak)URL.revokeObjectURL(NOT.kapak);NOT.kapak=URL.createObjectURL(b);ciz();toast('Kapak resmi eklendi')})},'image/jpeg',.84)};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('Bu dosya resim olarak açılamadı')};im.src=u}
+ntKapakDb('get').then(b=>{if(b){NOT.kapak=URL.createObjectURL(b);if(U.tab==='notlar')ciz()}});
+function ntKapakHtml(){if(NOT.kapak)return '<div class="nt-kapak"><img src="'+NOT.kapak+'" alt=""><span class="nt-kapak-d"><button onclick="A.ntKapakSec()" aria-label="Kapak resmini değiştir" title="Değiştir">'+nkSvg('<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'</button><button onclick="A.ntKapakSil()" aria-label="Kapak resmini kaldır" title="Kaldır">'+nkSvg('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></span></div>';
+  return '<button class="nt-kapak-ekle" onclick="A.ntKapakSec()">'+nkSvg('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L19 17"/>')+'Kapak resmi ekle</button>'}
 function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';NT_TS.i=-1;
   try{document.documentElement.classList.toggle('nt-yatik',ntYatik());document.documentElement.classList.toggle('nt-cizgisiz',!ntCizgi())}catch(e){}
   const ark=D.notlar.filter(n=>n.arsiv).length;
@@ -2881,7 +2911,7 @@ function notlarHtml(){const q=trK(NOT.ara.trim()),F=NOT.f||'tum';NT_TS.i=-1;
   const sz=F!=='tum'||!!q||!!NOT.renk||!!NOT.etkF;
   try{const k=document.querySelector('.nt-ara-b');if(k){k.setAttribute('aria-pressed',String(!!NOT.arac));k.classList.toggle('nokta',sz&&!NOT.arac)}}catch(e){}
   try{const c=document.querySelector('.nt-cz-b');if(c){const on=ntCizgi(),t=on?'Çizgili — dokun: bütün notlar çizgisiz':'Çizgisiz — dokun: bütün notlar çizgili';c.innerHTML=nkSvg(on?'<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h7"/>':'<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h7" opacity=".28"/><path d="M4 21L20 3"/>').replace('<svg','<svg class="ic"');c.setAttribute('aria-pressed',String(on));c.setAttribute('aria-label',t);c.title=t}}catch(e){}
-  let h='';
+  let h=NOT.arac?'':ntKapakHtml();   /* 5.19: kapak resmi en başta (arama açıkken gizli) */
   if(!NOT.arac){if(sz)h+='<div class="nk-aktif"><span>'+nkSvg(NKI.etiket)+'Gösterilen: <b>'+esc([({fav:'Favoriler',tarih:'Tarih',etiket:'Etiketler',arsiv:'Arşiv'})[F],NOT.renk?(NK_RENK.find(r=>r[0]===NOT.renk)||[])[2]:'',NOT.etkF?'#'+NOT.etkF:'',q?'“'+NOT.ara.trim()+'”':''].filter(Boolean).join(' · '))+'</b></span><button onclick="A.ntSifirla()">Tümü</button></div>'}
   else{h+='<div class="nk-ust"><label class="nk-ara">'+nkSvg(NKI.ara)+'<input class="nk-q" type="search" placeholder="Notlarda ara" value="'+esc(NOT.ara)+'" oninput="A.ntAra(this.value)" aria-label="Notlarda ara"></label>'+
     '<button class="nk-ib" onclick="A.ntAyar()" aria-pressed="'+!!NOT.ayar+'" aria-label="Görünüm" title="Görünüm">Aa</button></div>';
@@ -3119,6 +3149,9 @@ function ntSeciciAc(ifade,degis){NTS.ifade=ifade;NTS.degis=degis;NTS.ara='';
 const NTA={
   /* 5.4: Kutucuk modu (Keep gibi) — metnin satırları onay kutusuna döner, metin alanı gizlenir; tekrar dokun = maddeler metne döner (tamamlananlar "✓ " ile) */
   zenToggle:()=>zenToggle(),
+  zkAc:(id,b)=>{const k=b.closest('.zk');if(!k)return;const ac=k.classList.toggle('kapali')===false;if(ac)ZK_AC.add(id);else ZK_AC.delete(id);b.setAttribute('aria-expanded',ac)},
+  ntKapakSec:()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(f)ntKapakYukle(f)};i.click()},
+  ntKapakSil:()=>{ntKapakDb('delete').then(()=>{if(NOT.kapak)URL.revokeObjectURL(NOT.kapak);NOT.kapak='';ciz();toast('Kapak resmi kaldırıldı')})},
   ntKutu:()=>{const n=ntBul(NOT.duz);if(!n)return;const ta=$('#ntYaz');
     if(!n.kutu){const govde=ta?ta.value:'',L=govde.split('\n').map(x=>x.trim()).filter(Boolean),y=n.yap||[];n.kutuAyrac=/\n[ \t]*\n/.test(govde)?'\n\n':'\n';   /* 5.5: paragraf arası boş satır geri dönüşte korunur */
       /* 5.18: satırların biçimi maddeye taşınır */
