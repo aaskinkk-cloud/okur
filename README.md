@@ -7,6 +7,12 @@
 
 
 
+## 159 (13.12.2026) · Okur: yeni tema "Gri çizgili · Literata"
+- Görünüm › **Varsayılan temalar ve ayarlar**'a yeni hazır görünüm: **Gri çizgili · Literata** — açık gri sayfa (#EEEEEE), ince dikey çizgili kâğıt dokusu, #333333 yazı, **Literata İnce** (Kindle'daki Bookerly'ye benzeyen ücretsiz yazı tipi; Türkçe harflerin tamamı, uygulamanın içinde, internetsiz çalışır), büyük yazı (%125), satır aralığı 1,45. Tema listesine de "Gri çizgili" rengi eklendi; yazı tipi listesine "Kindle tarzı (Literata İnce)".
+- En son eklenen temada kırmızı **YENİ** etiketi; "Okuma odası"ndaki "· yeni" kaldırıldı.
+- Kâğıt dokusu yoğunluğu ayarı bu temada da çalışır.
+- Depoya çalışma kuralları eklendi: `CLAUDE.md` (onaylı kural dosyası) ve `tasks/lessons.md` (düzeltmelerden çıkarılan dersler).
+
 ## 158 (11.12.2026) · Her notun kendi kapak resmi (Bütçe & Hedef 5.20)
 - 157'deki tek, sayfa başı kapak resmi kaldırıldı; yerine **her not kendi kapak resmini** alır.
 - Ekleme: not sayfası › **Araçlar › Kapak resmi › Resim ekle** (galeriden). Resim **not sayfasının en üstünde, ekran genişliğinde**; yükseklik resmin oranına göre (en çok ekranın %40'ı). Resmin üstündeki ✎ değiştir, × kaldır (Araçlar'da da Değiştir / Kaldır).

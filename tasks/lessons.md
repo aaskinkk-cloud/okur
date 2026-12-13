@@ -1,0 +1,10 @@
+# Dersler — okur deposu
+
+Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunur.
+
+- **Hangi ekran?** "Pop-up", "notun devamı", "tam sayfa" = nota dokununca açılan not sayfası; ana sayfa/kartlar değil. Talep hangi ekrana ait belli değilse 1-2 seçenekle sor; beğenilen başka bir ekrana dokunma. (04.12.2026, 145 geri alındı)
+- **Telefonun kendi menüsü** (Kopyala/Yapıştır/Tümünü seç) uygulamadan taşınamaz. Kullanıcı onu taşımak isterse bunu açıkça söyle; uygulamanın kendi çubuğunu yerinden oynatmayı önerme. (05.12.2026, 154 → 155)
+- **"Her … için" ifadesi** (ör. "her konu için kapak resmi") tek bir genel öğe değil, öğe başına özellik demektir; kapsamı net değilse (not başına mı, konu başına mı) önce 1-2 ile sor. (11.12.2026, 157 → 158)
+- **Mod değişince araç kaybolmasın:** Bir aracı bir modda (ör. kutucuk modu) gizlemek yerine o modda da çalışır hale getir; gizlemek "çalışmıyor" olarak algılanır. (05.12.2026)
+- **Kapanışta yazı kaybolmasın:** Giriş kutusunda bekleyen yazı, pencere kapanınca/arka plana geçince kaydedilmeli; boş sayılıp not silinmemeli. (04.12.2026)
+- **Kaydırma titremesi:** Yapışkan (sticky) öğenin yüksekliği kaydırmayla değişiyorsa akış yüksekliğini sabit tut (telafi boşluğu + histerezis); yoksa tarayıcının kaydırma sabitlemesi sayfayı geri çeker. (04.12.2026)
