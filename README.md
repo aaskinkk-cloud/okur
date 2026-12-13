@@ -7,6 +7,11 @@
 
 
 
+## 160 (13.12.2026) · Okur: yazı rengi paleti, yazı ayarları bir arada
+- **Gri · Literata** temasında çizgili arka plan kaldırıldı; sayfa düz açık gri (tema adı "Gri").
+- Görünüm › **Yazı: boyut, renk, yazı tipi** bölümünde ilgili bütün ayarlar bir arada: **Yazı boyutu A− / % / A+** ve kaydırıcı, sayfaya göre otomatik boyut, sayfa yoğunluğu, **Yazı rengi** paleti ve yazı tipleri. (A−/A+ üstteki hızlı satırdan buraya taşındı; PDF'de "Yakınlık" yerinde kalır.)
+- **Yazı rengi paleti:** Tema rengi · Mürekkep · Kömür · Koyu kahve · Kahve · Sütlü kahve · Bitter · Sepya · Lacivert mürekkep · Koyu zeytin. Seçilen renk açık temalarda kitap yazısına uygulanır ve hatırlanır; koyu temalarda (Gece, Siyah) okunabilirlik için tema rengi kalır.
+
 ## 159 (13.12.2026) · Okur: yeni tema "Gri çizgili · Literata"
 - Görünüm › **Varsayılan temalar ve ayarlar**'a yeni hazır görünüm: **Gri çizgili · Literata** — açık gri sayfa (#EEEEEE), ince dikey çizgili kâğıt dokusu, #333333 yazı, **Literata İnce** (Kindle'daki Bookerly'ye benzeyen ücretsiz yazı tipi; Türkçe harflerin tamamı, uygulamanın içinde, internetsiz çalışır), büyük yazı (%125), satır aralığı 1,45. Tema listesine de "Gri çizgili" rengi eklendi; yazı tipi listesine "Kindle tarzı (Literata İnce)".
 - En son eklenen temada kırmızı **YENİ** etiketi; "Okuma odası"ndaki "· yeni" kaldırıldı.
