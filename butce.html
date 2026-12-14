@@ -1145,6 +1145,7 @@ html.nt-sekme header.top{gap:6px}
 .ak-ok{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:12px;border:0;background:linear-gradient(180deg,#d8b45a,#b98d2e);color:#fff;font:700 13px system-ui,sans-serif}.ak-ok svg{width:16px;height:16px}
 .ak-geri,.ak-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--akc);background:transparent;color:var(--akm);font:600 17px/1 system-ui,sans-serif;padding:0}
 .ak-sh .hvf-alt .btn.ana{background:linear-gradient(180deg,#d8b45a,#b98d2e);border-color:#b98d2e;color:#fff}.ak-sh .ak-sek,.ak-sh .ak-tur{background:var(--akk)}
+.ak-cek{width:100%;min-height:42px;margin:0 0 10px;border-radius:12px;font-weight:600}.ak-fy{font-style:normal;font-weight:700;color:var(--akd);margin-left:6px;font-size:13.5px}.ak-o[role=button]{cursor:pointer}.ak-ay-oz .ak-tl{color:var(--akd);font-weight:600}
 .ak-not{font-size:13px;color:var(--soluk);margin:-4px 0 10px}
 .ak-form{display:flex;flex-direction:column;gap:8px}
 .ak-fr{display:flex;align-items:center;gap:10px}.ak-fr>span:not(.ak-coin){flex:1;min-width:0;display:flex;flex-direction:column}.ak-fr>span small{font-size:11.5px;color:var(--soluk)}.ak-fr .inp{width:118px;flex:none}.ak-fr i{font-style:normal;color:var(--soluk);font-size:13px}
@@ -1351,7 +1352,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.21';
+const SURUM='5.22';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1973,10 +1974,10 @@ function akAylikHtml(){const a=akD(),bu=akAyK(new Date()),ay=U.akAy||bu,d=new Da
   let h='<div class="ak-aylar" id="akAylar">'+aylar.map(k=>{const n=a.kayit.filter(x=>x.ay===k).length,[y,m]=k.split('-');
     return '<button class="'+(k===ay?'on':'')+(k===bu?' bu':'')+'" data-ay="'+k+'" onclick="A.akAy(\''+k+'\')">'+AK_AY[+m-1].slice(0,3)+(y!==bu.slice(0,4)?' '+y.slice(2):'')+(n?'<i>'+n+'</i>':'')+'</button>'}).join('')+'</div>';
   const l=a.kayit.filter(x=>x.ay===ay),pl=l.filter(x=>x.durum!=='alindi'),al=l.filter(x=>x.durum==='alindi'),hs=x=>N(x.adet)*akHas(x.tur);
-  const pH=pl.reduce((s,x)=>s+hs(x),0),aH=al.reduce((s,x)=>s+hs(x),0);
-  h+='<div class="ak-ay-oz"><span><small>'+akAyAd(ay)+' · alınan</small><b>'+akGr(aH)+' gr</b></span><span><small>planlanan</small><b>'+akGr(pH)+' gr</b></span></div>';
+  const pH=pl.reduce((s,x)=>s+hs(x),0),aH=al.reduce((s,x)=>s+hs(x),0),aTL=al.reduce((s,x)=>s+N(x.fiyat)*N(x.adet),0);
+  h+='<div class="ak-ay-oz"><span><small>'+akAyAd(ay)+' · alınan</small><b>'+akGr(aH)+' gr</b>'+(aTL>0?'<small class="ak-tl">'+Ti(aTL)+' TL ödendi</small>':'')+'</span><span><small>planlanan</small><b>'+akGr(pH)+' gr</b></span></div>';
   h+='<div class="ak-dg"><button class="btn ana" onclick="A.akEkle(\'plan\')">'+nkSvg('<path d="M12 5v14M5 12h14"/>').replace('<svg','<svg class="ic"')+'Alacağım ekle</button><button class="btn" onclick="A.akEkle(\'alindi\')">'+nkSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>').replace('<svg','<svg class="ic"')+'Aldım ekle</button></div>';
-  const kap=U.akKap||{},sat=(x,pln)=>'<div class="ak-r'+(pln?'':' al')+'">'+akCoin(x.tur)+'<span class="ak-o"><b>'+esc(String(x.adet))+' × '+akAd(x.tur)+'</b><small>'+akGr(hs(x))+' gr has'+(x.not?' · '+esc(x.not):'')+(!pln&&x.tarih?' · '+esc(trTarih(x.tarih)):'')+'</small></span>'+
+  const kap=U.akKap||{},sat=(x,pln)=>'<div class="ak-r'+(pln?'':' al')+'">'+akCoin(x.tur)+'<span class="ak-o" role="button" tabindex="0" onclick="A.akDuz(\''+x.id+'\')"><b>'+esc(String(x.adet))+' × '+akAd(x.tur)+(!pln&&N(x.fiyat)>0?' <em class="ak-fy">'+T0(N(x.fiyat)*N(x.adet))+' TL</em>':'')+'</b><small>'+akGr(hs(x))+' gr has'+(!pln&&N(x.fiyat)>0?' · '+T0(x.fiyat)+' TL/adet':'')+(x.not?' · '+esc(x.not):'')+(!pln&&x.tarih?' · '+esc(trTarih(x.tarih)):'')+'</small></span>'+
     (pln?'<button class="ak-ok" onclick="A.akAl(\''+x.id+'\')" aria-label="Alındı işaretle">'+nkSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'<span>Alındı</span></button>':'<button class="ak-geri" onclick="A.akGeri(\''+x.id+'\')" aria-label="Alınmadı yap (geri al)" title="Geri al">↶</button>')+
     '<button class="ak-x" onclick="A.akSil(\''+x.id+'\')" aria-label="Sil">×</button></div>';
   h+=akBas('plan','Alacaklarım',pl.length);
@@ -1985,7 +1986,8 @@ function akAylikHtml(){const a=akD(),bu=akAyK(new Date()),ay=U.akAy||bu,d=new Da
   if(!kap.alindi)h+='<div class="ak-l">'+(al.map(x=>sat(x,0)).join('')||'<div class="hv-bos">Bu ay henüz alım yok.</div>')+'</div>';
   return h}
 function akKurSheet(){const a=akD();
-  sheet('<div class="ak ak-sh"><h3 class="ul-h">Kur düzenle</h3><p class="ak-not">Bir adetin TL alış fiyatı. Kurlar elle girilir (internetten çekilmez).'+(a.kurTarih?' Son güncelleme: '+esc(trTarih(a.kurTarih))+'.':'')+'</p>'+
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">Kur düzenle</h3><p class="ak-not">Bir adetin TL fiyatı. "Alındı" işaretlenince o günün piyasa satış fiyatı otomatik yazılır; burada elle de değiştirebilirsin.'+(a.kurTarih?' Son güncelleme: '+esc(trTarih(a.kurTarih))+(a.kurKaynak?' (kaynak saati '+esc(a.kurKaynak)+')':'')+'.':'')+'</p>'+
+    '<button class="btn ak-cek" onclick="A.akKurCek()">⟳ Güncel fiyatları çek</button>'+
     '<div class="ak-form">'+AK_TUR.map(([t,ad,,f])=>'<label class="ak-fr">'+akCoin(t)+'<span><b>'+ad+'</b><small>'+akGr(f)+' gr has</small></span><input class="inp sag" inputmode="decimal" id="akKur_'+t+'" placeholder="0" value="'+esc(tl(a.kur[t]))+'"><i>TL</i></label>').join('')+'</div>'+
     '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akKurKaydet()">✓ Kaydet</button></div></div>')}
 function akHedefSheet(){const a=akD();
@@ -1998,7 +2000,32 @@ function akEkleSheet(durum){U.akTur=U.akTur||'ceyrek';const ay=U.akAy||akAyK(new
     '<div class="ak-adet"><button type="button" onclick="A.akAdet(-1)" aria-label="Azalt">−</button><input class="inp" id="akAdet" inputmode="numeric" value="1" aria-label="Adet"><button type="button" onclick="A.akAdet(1)" aria-label="Artır">+</button><span>adet</span></div>'+
     '<input class="inp" id="akNot" placeholder="Not (isteğe bağlı) — ör. düğün hediyesi" autocomplete="off">'+
     '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akEkleKaydet(\''+durum+'\')">✓ Ekle</button></div></div>')}
+/* 5.22: güncel altın fiyatı — ücretsiz, anahtarsız kaynak: Truncgil Finans (finans.truncgil.com/v4/today.json). Sitenin "satış" fiyatı alınır.
+   Önce doğrudan, olmazsa Android uygulamasının köprüsüyle (CORS'suz) okunur; 10 dk önbellek. Geçmiş gün fiyatı yok: yalnız bugünün fiyatı. */
+const AK_KAY='https://finans.truncgil.com/v4/today.json',AK_ANAH={gram:'GRA',ceyrek:'CEYREKALTIN',yarim:'YARIMALTIN',tam:'TAMALTIN'};let AK_ON=null;
+async function akFiyatlar(){if(AK_ON&&Date.now()-AK_ON.z<6e5)return AK_ON;let j=null;
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);const r=await fetch(AK_KAY,{cache:'no-store',signal:c.signal});clearTimeout(t);if(r.ok)j=await r.json()}catch(e){}
+  if(!j&&ulOto()){try{const x=await ulAg(AK_KAY);j=JSON.parse(x.html||'null')}catch(e){}}
+  if(!j||typeof j!=='object')return null;const f={};Object.entries(AK_ANAH).forEach(([t,k])=>{const o=j[k]||{},v=sayi(o.Selling!=null&&o.Selling!==''?o.Selling:o.Buying);if(v!==''&&v>0)f[t]=v});
+  if(!Object.keys(f).length)return null;AK_ON={f,t:String(j.Update_Date||''),z:Date.now()};return AK_ON}
+async function akFiyatYaz(id){const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const o=await akFiyatlar();
+  if(!o||!o.f[x.tur]){toast('Güncel fiyat alınamadı · kayda dokunup elle yazabilirsin');return}
+  if(x.fiyat==null||x.fiyat===''){x.fiyat=o.f[x.tur];x.fiyatK='oto'}Object.assign(a.kur,o.f);a.kurTarih=bugunISO();a.kurKaynak=o.t;kaydet(true);const y=scrollY;ciz();scrollTo(0,y);
+  toast(akAd(x.tur)+' '+T0(o.f[x.tur])+' TL yazıldı · kur güncellendi')}
+function akDuzSheet(id){const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const al=x.durum==='alindi';
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">'+esc(String(x.adet))+' × '+akAd(x.tur)+(al?' · alındı':' · plan')+'</h3>'+
+    '<div class="ak-form"><label class="ak-fr"><span><b>Adet</b></span><input class="inp sag" id="akDA" inputmode="numeric" value="'+N(x.adet)+'"></label>'+
+    (al?'<label class="ak-fr"><span><b>Birim fiyat</b><small>'+(x.fiyatK==='oto'?'Alındığı gün otomatik yazıldı (piyasa satış)':'Elle')+'</small></span><input class="inp sag" id="akDF" inputmode="decimal" placeholder="0" value="'+esc(tl(x.fiyat))+'"><i>TL</i></label>'+
+      '<label class="ak-fr"><span><b>Tarih</b></span><input class="inp" id="akDT" type="date" value="'+esc(x.tarih||'')+'" style="width:150px"></label>':'')+
+    '<input class="inp" id="akDN" placeholder="Not" value="'+esc(x.not||'')+'"></div>'+
+    '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akDuzKaydet(\''+id+'\')">✓ Kaydet</button></div></div>')}
 const AK_A={
+  akDuz:id=>akDuzSheet(id),
+  akDuzKaydet:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const ad=Math.max(1,parseInt(($('#akDA')||{}).value,10)||1);
+    if(x.durum==='alindi'){a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet)+ad);const f=sayi(($('#akDF')||{}).value);if(f===''){delete x.fiyat;delete x.fiyatK}else if(f!==x.fiyat){x.fiyat=f;x.fiyatK='elle'}x.tarih=($('#akDT')||{}).value||x.tarih}
+    x.adet=ad;x.not=(($('#akDN')||{}).value||'').trim();kaydet(true);kapat();const y=scrollY;ciz();scrollTo(0,y);toast('Kaydedildi')},
+  akKurCek:async()=>{toast('Güncel fiyatlar alınıyor…');AK_ON=null;const o=await akFiyatlar();if(!o){toast('Fiyatlar alınamadı (internet / kaynak)');return}
+    AK_TUR.forEach(([t])=>{const i=$('#akKur_'+t);if(i&&o.f[t])i.value=tl(o.f[t])});toast('Güncel fiyatlar yazıldı · ✓ Kaydet ile kaydet')},
   akSek:s=>{U.akSek=s==='aylik'?'aylik':'kumbara';uiKaydet();ciz();if(U.akSek==='aylik')setTimeout(()=>{const b=document.querySelector('#akAylar .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},30)},
   akSayfa:s=>{U.hSayfa=s==='altin'?'altin':'';uiKaydet();ciz()},
   akKapa:k=>{U.akKap=U.akKap||{};U.akKap[k]=!U.akKap[k];ciz()},
@@ -2012,10 +2039,10 @@ const AK_A={
   akAdet:d=>{const i=$('#akAdet');if(!i)return;i.value=Math.max(1,(parseInt(i.value,10)||1)+d)},
   akEkleKaydet:durum=>{const a=akD(),adet=Math.max(1,parseInt(($('#akAdet')||{}).value,10)||1),t=U.akTur||'ceyrek',ay=U.akAy||akAyK(new Date());
     const x={id:yid('AK'),ay,tur:t,adet,durum:durum==='alindi'?'alindi':'plan',not:(($('#akNot')||{}).value||'').trim()};
-    if(x.durum==='alindi'){x.tarih=bugunISO();a.mevcut[t]=N(a.mevcut[t])+adet}a.kayit.push(x);kaydet(true);kapat();ciz();toast(x.durum==='alindi'?'Kumbaraya eklendi: '+adet+' × '+akAd(t):'Alacaklarıma eklendi')},
+    if(x.durum==='alindi'){x.tarih=bugunISO();a.mevcut[t]=N(a.mevcut[t])+adet}a.kayit.push(x);kaydet(true);kapat();ciz();toast(x.durum==='alindi'?'Kumbaraya eklendi: '+adet+' × '+akAd(t):'Alacaklarıma eklendi');if(x.durum==='alindi')akFiyatYaz(x.id)},
   akAl:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x||x.durum==='alindi')return;x.durum='alindi';x.tarih=bugunISO();a.mevcut[x.tur]=N(a.mevcut[x.tur])+N(x.adet);kaydet(true);const y=scrollY;ciz();scrollTo(0,y);
-    toast('Alındı · kumbaraya +'+x.adet+' '+akAd(x.tur),'Geri al',()=>A.akGeri(id))},
-  akGeri:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x||x.durum!=='alindi')return;x.durum='plan';delete x.tarih;a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Alacaklarıma geri alındı')},
+    toast('Alındı · kumbaraya +'+x.adet+' '+akAd(x.tur),'Geri al',()=>A.akGeri(id));akFiyatYaz(id)},
+  akGeri:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x||x.durum!=='alindi')return;x.durum='plan';delete x.tarih;if(x.fiyatK==='oto'){delete x.fiyat;delete x.fiyatK}a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Alacaklarıma geri alındı')},
   akSil:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const al=x.durum==='alindi';if(!confirm(al?'Bu alım silinsin mi? Kumbaradan da '+x.adet+' '+akAd(x.tur)+' düşülür.':'Bu plan silinsin mi?'))return;
     if(al)a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));a.kayit=a.kayit.filter(z=>z!==x);kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Silindi')}
 };

@@ -7,6 +7,13 @@
 
 
 
+## 162 (15.12.2026) · Altın Kumbaram: alındığı günün fiyatı otomatik (Bütçe & Hedef 5.22)
+- **✓ Alındı** ya da **Aldım ekle** yapılınca o anki **piyasa satış fiyatı** ücretsiz, anahtarsız kaynaktan (Truncgil Finans, finans.truncgil.com) çekilir: kayda **birim fiyat** ve **toplam TL** yazılır, **Kur** dört tür için güncellenir (kaynak saati tutulur). Önce doğrudan, olmazsa Android uygulamasının köprüsüyle okunur; 10 dk önbellek.
+- Fiyat alınamazsa (internet yok / kaynak kapalı) kayıt yine yapılır, bildirim çıkar; kayda dokunup elle yazılır.
+- Kayda dokununca düzenleme: adet, **birim fiyat** (otomatik mi elle mi yazıldığı görünür), tarih, not. Kuyumcu fiyatı farklıysa buradan düzeltilir.
+- Kur düzenle'de **⟳ Güncel fiyatları çek** düğmesi. Ay özetinde o ay ödenen TL toplamı. Geri alınan kaydın otomatik fiyatı silinir.
+- Sınır: kaynak yalnız bugünün fiyatını verir; geçmiş tarihli alımın fiyatı elle yazılır.
+
 ## 161 (15.12.2026) · Hedef › Altın Kumbaram (Bütçe & Hedef 5.21)
 - Hedef sekmesinin üstünde sayfa seçici: **Hedeflerim · Altın Kumbaram** (seçim hatırlanır). Pastel krem / altın tema; koyu temada uyumlu.
 - **Kumbara:** toplam **has altın** karşılığı (Gram 0,995 · Çeyrek 1,6066 · Yarım 3,2133 · Tam 6,4267 gr has), girilen kurlara göre **≈ TL değeri**, hedefe göre yüzde çubuğu. **Kur düzenle** (adet başı TL alış; elle girilir, internetten çekilmez, son güncelleme tarihi tutulur) ve **Hedefler** (her tür için Var / Hedef adet). **Hedeflerim** akordiyonunda 4 ilerleme kartı: has ve TL karşılığı, kalan adet, yüzde, hızlı **− / +**.
