@@ -7,6 +7,13 @@
 
 
 
+## 163 (15.12.2026) · Hedef › Birikimlerim (Altın + Döviz) · Borçlarım · Net durum (Bütçe & Hedef 5.23)
+- Hedef sekmesinin üst seçicisi: **Hedeflerim · Birikimlerim · Borçlarım**. "Altın Kumbaram" artık **Birikimlerim**'in içinde: alt sekmeler **Altın · Döviz · Aylık Takip**.
+- **Net durum kartı** (Birikimlerim ve Borçlarım'ın üstünde): **Birikim** (altın + döviz, TL) − **Borç** (ödenmemiş) = **Net**.
+- **Döviz:** Dolar, Euro, Sterlin miktarı; her birinin TL karşılığı ve toplam. Kurlar altınla aynı ücretsiz kaynaktan (Truncgil, satış); gün değişince sayfa açılınca **kendiliğinden yenilenir** (altın kuru da). **Miktarlar** (miktar + kur, ⟳ güncel kurları çek, ✓ Kaydet) ve **⟳ Kurları yenile**.
+- **Borçlarım:** üstte kalan borç, bu ay ödenecek (gecikenler dahil), bekleyen/geciken sayısı. **Borç / ödeme ekle:** kime/nereye, tutar, son ödeme tarihi, **taksit sayısı** (her ay aynı gün, 1/12 etiketli), not. Listeler: **Gecikenler** (kırmızı, kaç gün geçtiği), **Ödenecekler** (tarih sırası, 7 gün içindekiler vurgulu, kaç gün kaldığı), **Ödenenler** (soluk, varsayılan kapalı). Tek dokunuş **✓ Ödendi** (Geri al), satıra dokununca düzenle / sil (taksitliyse kalan taksitleri birlikte silme seçeneği).
+- Bütçe sekmesindeki aylık ödemeler yerinde; Borçlarım bir defalık/taksitli borçlar için. Veri bu cihazda (D.doviz, D.borclar), yedeğe girer.
+
 ## 162 (15.12.2026) · Altın Kumbaram: alındığı günün fiyatı otomatik (Bütçe & Hedef 5.22)
 - **✓ Alındı** ya da **Aldım ekle** yapılınca o anki **piyasa satış fiyatı** ücretsiz, anahtarsız kaynaktan (Truncgil Finans, finans.truncgil.com) çekilir: kayda **birim fiyat** ve **toplam TL** yazılır, **Kur** dört tür için güncellenir (kaynak saati tutulur). Önce doğrudan, olmazsa Android uygulamasının köprüsüyle okunur; 10 dk önbellek.
 - Fiyat alınamazsa (internet yok / kaynak kapalı) kayıt yine yapılır, bildirim çıkar; kayda dokunup elle yazılır.

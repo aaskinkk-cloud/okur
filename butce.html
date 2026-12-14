@@ -1109,6 +1109,25 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.23: net durum, döviz, borçlar */
+.ak-net{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:9px 10px;border-radius:16px;background:var(--akk);border:1px solid var(--akc);color:var(--aky)}
+.ak-net span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}.ak-net small{font-size:11px;color:var(--akm)}.ak-net b{font:700 15px Georgia,serif;white-space:nowrap}.ak-net b em{font:600 10.5px system-ui,sans-serif;font-style:normal;color:var(--akm)}
+.ak-net i{font-style:normal;color:var(--akm);font-weight:700}.ak-net .n{background:linear-gradient(180deg,#fbf0cf,#f3e0ad);border-radius:11px;padding:3px 4px}:root[data-theme="dark"] .ak-net .n{background:#3d3420}
+.ak .kir{color:#b3402f}
+.ak-coin.dv-coin{background:radial-gradient(circle at 35% 30%,#f2f7f3,#b9cfc0 60%,#86a592);color:#2f4a3a;font-family:system-ui,sans-serif}
+.dv-s{flex:none;display:flex;flex-direction:column;align-items:flex-end}.dv-s b{font:700 16px Georgia,serif}.dv-s small{font-size:12px;color:var(--akm)}
+.ak-hero.dv-hero{background:radial-gradient(120% 90% at 100% 0,#eef6ef 0,transparent 60%),linear-gradient(160deg,#f6f2e6,#e9e6d2)}
+.ak-hero.br-hero{background:radial-gradient(120% 90% at 100% 0,#fdecea 0,transparent 60%),linear-gradient(160deg,#fbf3ec,#f1e2d6);border-color:#ead4c4}.ak-hero.br-hero::after{display:none}
+:root[data-theme="dark"] .ak-hero.br-hero,:root[data-theme="dark"] .ak-hero.dv-hero{background:linear-gradient(160deg,#3a2f26,#2c241c)}
+.ak-dg.tek{grid-template-columns:1fr}
+.br-r{gap:10px}.br-tar{flex:none;width:44px;height:46px;border-radius:12px;background:var(--akz);border:1px solid var(--akc);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.br-tar b{font:700 18px Georgia,serif}.br-tar small{font:600 10.5px system-ui,sans-serif;color:var(--akm);text-transform:uppercase}
+.br-t{flex:none;font:700 15px Georgia,serif;white-space:nowrap}.br-t small{font:600 10.5px system-ui,sans-serif;color:var(--akm)}
+.br-tk{font-style:normal;font-size:11px;font-weight:700;color:var(--akd);background:var(--akz);border:1px solid var(--akc);border-radius:8px;padding:0 5px;margin-left:4px}
+.br-r.gec{border-color:#e3b4aa;background:linear-gradient(90deg,#fdeeea,var(--akk) 60%)}.br-r.gec .br-tar{background:#f6d5cd;border-color:#e3b4aa}.br-r.gec .ak-o small{color:#b3402f;font-weight:600}
+.br-r.yak .br-tar{border-color:var(--akg)}.br-r.yak .ak-o small{color:var(--akd);font-weight:600}
+:root[data-theme="dark"] .br-r.gec{background:#3a2520}
+.br-r .ak-ok{padding:0 10px}
 /* 5.21: Altın Kumbaram — pastel krem / altın */
 .ak-sayfa{margin:0 0 10px}.ak-sayfa .ak-mini{color:#d4a72c;margin-right:5px;font-size:10px;vertical-align:1px}.ak-sayfa button.on .ak-mini{color:#ffe7a3}
 .ak{--akz:#fbf5e6;--akk:#fffaf0;--akg:#c9a043;--akd:#8a6a1f;--aky:#3d3020;--akm:#9b8a6a;--akc:#eadcb8}
@@ -1352,7 +1371,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.22';
+const SURUM='5.23';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1951,10 +1970,10 @@ function akOzet(){const a=akD();let has=0,hHas=0,tl=0,kurVar=false;
   AK_TUR.forEach(([t,,,f])=>{const m=N(a.mevcut[t]),h=N(a.hedef[t]);has+=m*f;hHas+=Math.max(h,0)*f;const k=N(a.kur[t]);if(k>0){tl+=m*k;kurVar=true}});
   return {has,hHas,tl,kurVar,y:hHas>0?Math.min(100,Math.round(has/hHas*100)):0}}
 function akCoin(t,k){const x=AK_TUR.find(z=>z[0]===t);return '<span class="ak-coin ak-c-'+t+(k?' '+k:'')+'" aria-hidden="true">'+(x?x[2]:'?')+'</span>'}
-function altinHtml(){const a=akD(),sek=U.akSek==='aylik'?'aylik':'kumbara';
-  let h='<div class="ak">';
-  h+='<div class="hv-sek ak-sek" role="tablist">'+[['kumbara','Kumbara'],['aylik','Aylık Takip']].map(([x,ad])=>'<button role="tab" class="'+(sek===x?'on':'')+'" aria-selected="'+(sek===x)+'" onclick="A.akSek(\''+x+'\')">'+ad+'</button>').join('')+'</div>';
-  return h+(sek==='aylik'?akAylikHtml():akKumbaraHtml())+'</div>'}
+function altinHtml(){const a=akD(),sek=/^(aylik|doviz)$/.test(U.akSek)?U.akSek:'kumbara';setTimeout(()=>bkOtoKur(),60);
+  let h='<div class="ak">'+netKart();
+  h+='<div class="hv-sek ak-sek" role="tablist">'+[['kumbara','Altın'],['doviz','Döviz'],['aylik','Aylık Takip']].map(([x,ad])=>'<button role="tab" class="'+(sek===x?'on':'')+'" aria-selected="'+(sek===x)+'" onclick="A.akSek(\''+x+'\')">'+ad+'</button>').join('')+'</div>';
+  return h+(sek==='aylik'?akAylikHtml():sek==='doviz'?dovizHtml():akKumbaraHtml())+'</div>'}
 function akKumbaraHtml(){const a=akD(),o=akOzet();
   let h='<div class="ak-hero"><span class="ak-h-et">Toplam has altın</span><b class="ak-h-has">'+akGr(o.has)+' <small>gr</small></b>'+
     '<span class="ak-h-tl">'+(o.kurVar?'≈ '+Ti(o.tl)+' TL':'TL karşılığı için kurları gir')+'</span>'+
@@ -2007,7 +2026,8 @@ async function akFiyatlar(){if(AK_ON&&Date.now()-AK_ON.z<6e5)return AK_ON;let j=
   try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);const r=await fetch(AK_KAY,{cache:'no-store',signal:c.signal});clearTimeout(t);if(r.ok)j=await r.json()}catch(e){}
   if(!j&&ulOto()){try{const x=await ulAg(AK_KAY);j=JSON.parse(x.html||'null')}catch(e){}}
   if(!j||typeof j!=='object')return null;const f={};Object.entries(AK_ANAH).forEach(([t,k])=>{const o=j[k]||{},v=sayi(o.Selling!=null&&o.Selling!==''?o.Selling:o.Buying);if(v!==''&&v>0)f[t]=v});
-  if(!Object.keys(f).length)return null;AK_ON={f,t:String(j.Update_Date||''),z:Date.now()};return AK_ON}
+  const dv={};['USD','EUR','GBP'].forEach(k=>{const o=j[k]||{},v=sayi(o.Selling!=null&&o.Selling!==''?o.Selling:o.Buying);if(v!==''&&v>0)dv[k]=v});
+  if(!Object.keys(f).length&&!Object.keys(dv).length)return null;AK_ON={f,dv,t:String(j.Update_Date||''),z:Date.now()};return AK_ON}
 async function akFiyatYaz(id){const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const o=await akFiyatlar();
   if(!o||!o.f[x.tur]){toast('Güncel fiyat alınamadı · kayda dokunup elle yazabilirsin');return}
   if(x.fiyat==null||x.fiyat===''){x.fiyat=o.f[x.tur];x.fiyatK='oto'}Object.assign(a.kur,o.f);a.kurTarih=bugunISO();a.kurKaynak=o.t;kaydet(true);const y=scrollY;ciz();scrollTo(0,y);
@@ -2026,8 +2046,8 @@ const AK_A={
     x.adet=ad;x.not=(($('#akDN')||{}).value||'').trim();kaydet(true);kapat();const y=scrollY;ciz();scrollTo(0,y);toast('Kaydedildi')},
   akKurCek:async()=>{toast('Güncel fiyatlar alınıyor…');AK_ON=null;const o=await akFiyatlar();if(!o){toast('Fiyatlar alınamadı (internet / kaynak)');return}
     AK_TUR.forEach(([t])=>{const i=$('#akKur_'+t);if(i&&o.f[t])i.value=tl(o.f[t])});toast('Güncel fiyatlar yazıldı · ✓ Kaydet ile kaydet')},
-  akSek:s=>{U.akSek=s==='aylik'?'aylik':'kumbara';uiKaydet();ciz();if(U.akSek==='aylik')setTimeout(()=>{const b=document.querySelector('#akAylar .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},30)},
-  akSayfa:s=>{U.hSayfa=s==='altin'?'altin':'';uiKaydet();ciz()},
+  akSek:s=>{U.akSek=/^(aylik|doviz)$/.test(s)?s:'kumbara';uiKaydet();ciz();if(U.akSek==='aylik')setTimeout(()=>{const b=document.querySelector('#akAylar .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},30)},
+  akSayfa:s=>{U.hSayfa=/^(altin|borc)$/.test(s)?s:'';uiKaydet();ciz()},
   akKapa:k=>{U.akKap=U.akKap||{};U.akKap[k]=!U.akKap[k];ciz()},
   akArt:(t,d)=>{const a=akD(),v=Math.max(0,N(a.mevcut[t])+d);a.mevcut[t]=v;kaydet(true);const y=scrollY;ciz();scrollTo(0,y)},
   akKur:()=>akKurSheet(),akHedef:()=>akHedefSheet(),
@@ -2046,10 +2066,83 @@ const AK_A={
   akSil:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const al=x.durum==='alindi';if(!confirm(al?'Bu alım silinsin mi? Kumbaradan da '+x.adet+' '+akAd(x.tur)+' düşülür.':'Bu plan silinsin mi?'))return;
     if(al)a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));a.kayit=a.kayit.filter(z=>z!==x);kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Silindi')}
 };
+/* ===== 5.23: Birikimlerim (Altın + Döviz) · Borçlarım · Net durum =====
+   Döviz: Dolar, Euro, Sterlin miktarı; kur altınla aynı ücretsiz kaynaktan (Truncgil, satış) — gün değişince sayfa açılınca kendiliğinden yenilenir.
+   Borçlarım: kime/nereye, tutar, son ödeme tarihi, isteğe bağlı taksit (aylık); ✓ Ödendi; gecikenler kırmızı, ödenenler soluk.
+   Net durum: Birikim (altın + döviz, TL) − Ödenmemiş borç. Veri D.doviz, D.borclar (bu cihazda, yedeğe girer). */
+const DV_TUR=[['USD','Dolar','$'],['EUR','Euro','€'],['GBP','Sterlin','£']];
+function dvD(){if(!D.doviz||typeof D.doviz!=='object')D.doviz={};const d=D.doviz;['miktar','kur'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]={}});return d}
+function brL(){if(!Array.isArray(D.borclar))D.borclar=[];return D.borclar}
+function dvTL(){const d=dvD();let t=0,var_=false;DV_TUR.forEach(([k])=>{const m=N(d.miktar[k]),r=N(d.kur[k]);if(m&&r){t+=m*r;var_=true}});return {t,var_}}
+function brKalan(){return brL().filter(b=>!b.odendi).reduce((s,b)=>s+N(b.tutar),0)}
+function netKart(){const a=akOzet(),dv=dvTL(),bir=a.tl+dv.t,br=brKalan(),net=bir-br;
+  return '<div class="ak-net"><span><small>Birikim</small><b>'+Ti(bir)+'</b></span><i>−</i><span><small>Borç</small><b class="kir">'+Ti(br)+'</b></span><i>=</i><span class="n"><small>Net</small><b class="'+(net<0?'kir':'')+'">'+Ti(net)+' <em>TL</em></b></span></div>'}
+/* kur yenile (altın + döviz): gün değiştiyse sessizce */
+async function bkOtoKur(zorla){const a=akD(),d=dvD(),bg=bugunISO();if(!zorla&&a.kurTarih===bg&&d.kurTarih===bg)return false;if(bkOtoKur.k||(!zorla&&Date.now()-(bkOtoKur.son||0)<6e5))return false;bkOtoKur.k=1;bkOtoKur.son=Date.now();
+  try{AK_ON=zorla?null:AK_ON;const o=await akFiyatlar();if(!o)return false;Object.assign(a.kur,o.f);a.kurTarih=bg;a.kurKaynak=o.t;
+    if(o.dv)Object.assign(d.kur,o.dv);d.kurTarih=bg;d.kurKaynak=o.t;kaydet(true);if(U.tab==='hedef'&&U.hSayfa){const y=scrollY;ciz();scrollTo(0,y)}return true}finally{bkOtoKur.k=0}}
+function dovizHtml(){const d=dvD(),dv=dvTL();
+  let h='<div class="ak-hero dv-hero"><span class="ak-h-et">Döviz toplamı</span><b class="ak-h-has">'+(dv.var_?Ti(dv.t):'0')+' <small>TL</small></b><span class="ak-h-tl">'+
+    DV_TUR.map(([k,,s])=>N(d.miktar[k])?s+' '+tl(d.miktar[k]):'').filter(Boolean).join(' · ')+'</span><span class="ak-h-alt">'+(d.kurTarih?'Kur: '+esc(trTarih(d.kurTarih))+(d.kurKaynak?' '+esc(String(d.kurKaynak).slice(11,16)):'')+' · piyasa satış':'Kurlar ilk açılışta otomatik gelir')+'</span></div>';
+  h+='<div class="ak-dg"><button class="btn ana" onclick="A.dvDuz()">'+nkSvg('<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>').replace('<svg','<svg class="ic"')+'Miktarlar</button><button class="btn" onclick="A.bkKurYenile()">⟳ Kurları yenile</button></div>';
+  h+='<div class="ak-l" style="margin-top:12px">'+DV_TUR.map(([k,ad,s])=>{const m=N(d.miktar[k]),r=N(d.kur[k]);
+    return '<div class="ak-k" role="button" tabindex="0" onclick="A.dvDuz()"><span class="ak-coin dv-coin" aria-hidden="true">'+s+'</span><span class="ak-o"><b>'+ad+'</b><small>'+(r?'1 '+k+' = '+tl(r)+' TL':'kur yok')+'</small></span><span class="dv-s"><b>'+tl(m,'0')+' '+s+'</b><small>'+(m&&r?'≈ '+Ti(m*r)+' TL':'')+'</small></span></div>'}).join('')+'</div>';
+  return h}
+function dvDuzSheet(){const d=dvD();
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">Döviz</h3><p class="ak-not">Elindeki miktar ve 1 birimin TL kuru (kur otomatik gelir, istersen değiştir).</p><button class="btn ak-cek" onclick="A.dvKurCek()">⟳ Güncel kurları çek</button>'+
+    '<div class="ak-form">'+DV_TUR.map(([k,ad,s])=>'<div class="ak-fr ak-fr2"><span class="ak-coin dv-coin" aria-hidden="true">'+s+'</span><span><b>'+ad+'</b></span><label><small>Miktar</small><input class="inp sag" inputmode="decimal" id="dvM_'+k+'" value="'+esc(tl(d.miktar[k]))+'" placeholder="0"></label><label><small>Kur (TL)</small><input class="inp sag" inputmode="decimal" id="dvK_'+k+'" value="'+esc(tl(d.kur[k]))+'" placeholder="0"></label></div>').join('')+'</div>'+
+    '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.dvKaydet()">✓ Kaydet</button></div></div>')}
+/* Borçlarım */
+const brGun=v=>{if(!v)return null;const a=new Date(v+'T00:00:00'),b=new Date(bugunISO()+'T00:00:00');return Math.round((a-b)/864e5)};
+function brSatir(b){const g=brGun(b.vade),gec=!b.odendi&&g!=null&&g<0,yak=!b.odendi&&g!=null&&g>=0&&g<=7;
+  const ne=b.odendi?(b.odemeTarih?'ödendi '+trTarih(b.odemeTarih):'ödendi'):g==null?'tarih yok':g===0?'bugün':g>0?g+' gün kaldı':(-g)+' gün gecikti';
+  return '<div class="ak-r br-r'+(b.odendi?' al':gec?' gec':yak?' yak':'')+'"><span class="br-tar"><b>'+(b.vade?b.vade.slice(8,10):'—')+'</b><small>'+(b.vade?AK_AY[+b.vade.slice(5,7)-1].slice(0,3):'')+'</small></span>'+
+    '<span class="ak-o" role="button" tabindex="0" onclick="A.brDuz(\''+b.id+'\')"><b>'+esc(b.kime||'Borç')+(b.tk?' <em class="br-tk">'+b.tk+'</em>':'')+'</b><small>'+esc(ne)+(b.not?' · '+esc(b.not):'')+'</small></span>'+
+    '<b class="br-t">'+T0(b.tutar)+' <small>TL</small></b>'+
+    (b.odendi?'<button class="ak-geri" onclick="A.brOde(\''+b.id+'\')" aria-label="Ödenmedi yap" title="Geri al">↶</button>':'<button class="ak-ok" onclick="A.brOde(\''+b.id+'\')" aria-label="Ödendi işaretle">'+nkSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'<span>Ödendi</span></button>')+'</div>'}
+function borcHtml(){const L=brL(),ac=L.filter(b=>!b.odendi).sort((x,y)=>(x.vade||'9')<(y.vade||'9')?-1:1),od=L.filter(b=>b.odendi).sort((x,y)=>(y.odemeTarih||'')<(x.odemeTarih||'')?-1:1);
+  const gec=ac.filter(b=>{const g=brGun(b.vade);return g!=null&&g<0}),yak=ac.filter(b=>!gec.includes(b)),ay=bugunISO().slice(0,7),buAy=ac.filter(b=>(b.vade||'').slice(0,7)===ay||gec.includes(b)).reduce((s,b)=>s+N(b.tutar),0);
+  let h=netKart();
+  h+='<div class="ak-hero br-hero"><span class="ak-h-et">Kalan borç</span><b class="ak-h-has">'+Ti(brKalan())+' <small>TL</small></b><span class="ak-h-tl">Bu ay (gecikenler dahil): '+Ti(buAy)+' TL</span>'+
+    '<span class="ak-h-alt">'+ac.length+' ödeme bekliyor'+(gec.length?' · <b class="kir">'+gec.length+' gecikmiş</b>':'')+'</span></div>';
+  h+='<div class="ak-dg tek"><button class="btn ana" onclick="A.brEkle()">'+nkSvg('<path d="M12 5v14M5 12h14"/>').replace('<svg','<svg class="ic"')+'Borç / ödeme ekle</button></div>';
+  const kap=U.akKap||{};
+  if(gec.length){h+=akBas('brgec','Gecikenler',gec.length);if(!kap.brgec)h+='<div class="ak-l">'+gec.map(brSatir).join('')+'</div>'}
+  h+=akBas('bryak','Ödenecekler',yak.length);if(!kap.bryak)h+='<div class="ak-l">'+(yak.map(brSatir).join('')||'<div class="hv-bos">Bekleyen ödeme yok.</div>')+'</div>';
+  if(od.length){const k=kap.brod!==false;h+='<button class="hv-grp ak-bas'+(k?' kapali':'')+'" aria-expanded="'+!k+'" onclick="A.brOdKap()">'+nkSvg('<path d="M6 9l6 6 6-6"/>').replace('<svg','<svg class="ic"')+'Ödenenler <small>'+od.length+' · '+Ti(od.reduce((s,b)=>s+N(b.tutar),0))+' TL</small></button>';if(!k)h+='<div class="ak-l">'+od.map(brSatir).join('')+'</div>'}
+  return h}
+function brSheet(id){const b=id?brL().find(x=>x.id===id):null;
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">'+(b?'Borcu düzenle':'Borç / ödeme ekle')+'</h3><div class="ak-form">'+
+    '<input class="inp" id="brK" placeholder="Kime / nereye (ör. Ziraat kredi kartı, Ahmet abi)" value="'+(b?esc(b.kime||''):'')+'" autocomplete="off">'+
+    '<label class="ak-fr"><span><b>'+(b?'Tutar':'Tutar')+'</b><small id="brTl">'+(b?'':'Taksitliyse bir taksitin tutarı')+'</small></span><input class="inp sag" id="brT" inputmode="decimal" placeholder="0" value="'+(b?esc(tl(b.tutar)):'')+'"><i>TL</i></label>'+
+    '<label class="ak-fr"><span><b>Son ödeme tarihi</b></span><input class="inp" id="brV" type="date" value="'+esc(b?b.vade||'':bugunISO())+'" style="width:150px"></label>'+
+    (b?'':'<label class="ak-fr"><span><b>Taksit sayısı</b><small>1 = tek ödeme · fazlası her ay aynı gün</small></span><input class="inp sag" id="brN" inputmode="numeric" value="1" style="width:70px"></label>')+
+    '<input class="inp" id="brNot" placeholder="Not (isteğe bağlı)" value="'+(b?esc(b.not||''):'')+'"></div>'+
+    '<div class="hvf-alt">'+(b?'<button class="btn hvf-sil" onclick="A.brSil(\''+b.id+'\')" aria-label="Sil" title="Sil">×</button>':'')+'<button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.brKaydet(\''+(b?b.id:'')+'\')">✓ Kaydet</button></div></div>');
+  if(!b)setTimeout(()=>{const i=$('#brK');if(i)i.focus()},80)}
+const ayEkle=(iso,n)=>{const [y,m,g]=iso.split('-').map(Number),d=new Date(y,m-1+n,1),son=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(g,son));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const BK_A={
+  dvDuz:()=>dvDuzSheet(),
+  dvKaydet:()=>{const d=dvD();DV_TUR.forEach(([k])=>{const m=sayi(($('#dvM_'+k)||{}).value),r=sayi(($('#dvK_'+k)||{}).value);if(m===''||m<=0)delete d.miktar[k];else d.miktar[k]=m;if(r===''||r<=0)delete d.kur[k];else d.kur[k]=r});kaydet(true);kapat();ciz();toast('Döviz kaydedildi')},
+  dvKurCek:async()=>{toast('Güncel kurlar alınıyor…');AK_ON=null;const o=await akFiyatlar();if(!o||!o.dv){toast('Kurlar alınamadı (internet / kaynak)');return}DV_TUR.forEach(([k])=>{const i=$('#dvK_'+k);if(i&&o.dv[k])i.value=tl(o.dv[k])});toast('Güncel kurlar yazıldı · ✓ Kaydet ile kaydet')},
+  bkKurYenile:async()=>{toast('Kurlar yenileniyor…');const ok=await bkOtoKur(true);toast(ok?'Altın ve döviz kurları güncellendi':'Kurlar alınamadı (internet / kaynak)')},
+  brEkle:()=>brSheet(''),brDuz:id=>brSheet(id),
+  brKaydet:id=>{const L=brL(),kime=(($('#brK')||{}).value||'').replace(/\s+/g,' ').trim(),t=sayi(($('#brT')||{}).value),v=($('#brV')||{}).value||'',not=(($('#brNot')||{}).value||'').trim();
+    if(t===''||t<=0){toast('Tutar yaz');const i=$('#brT');if(i)i.focus();return}
+    if(id){const b=L.find(x=>x.id===id);if(b){b.kime=kime;b.tutar=t;b.vade=v;b.not=not}}
+    else{const n=Math.min(120,Math.max(1,parseInt(($('#brN')||{}).value,10)||1)),g=n>1?yid('BG'):'';for(let i=0;i<n;i++)L.push({id:yid('BR'),kime,tutar:t,vade:v?ayEkle(v,i):'',not,odendi:false,grup:g||undefined,tk:n>1?(i+1)+'/'+n:undefined})}
+    kaydet(true);kapat();ciz();toast(id?'Kaydedildi':'Eklendi')},
+  brOde:id=>{const b=brL().find(x=>x.id===id);if(!b)return;b.odendi=!b.odendi;if(b.odendi)b.odemeTarih=bugunISO();else delete b.odemeTarih;kaydet(true);const y=scrollY;ciz();scrollTo(0,y);
+    toast(b.odendi?'Ödendi · '+T0(b.tutar)+' TL':'Ödenmedi olarak geri alındı',b.odendi?'Geri al':'',b.odendi?()=>A.brOde(id):null)},
+  brSil:id=>{const b=brL().find(x=>x.id===id);if(!b)return;const grp=b.grup&&brL().filter(x=>x.grup===b.grup&&!x.odendi).length>1;
+    const hep=grp&&confirm('Bu borcun ödenmemiş diğer taksitleri de silinsin mi?\nTamam: hepsi · İptal: yalnız bu');if(!hep&&!confirm('Bu ödeme silinsin mi?'))return;
+    D.borclar=brL().filter(x=>hep?!(x.grup===b.grup&&!x.odendi):x!==b);kaydet(true);kapat();ciz();toast('Silindi')},
+  brOdKap:()=>{U.akKap=U.akKap||{};U.akKap.brod=U.akKap.brod===false;ciz()}
+};
 function hedefHtml(){
   /* 5.21: Hedef sekmesinin üstünde sayfa seçici: Hedeflerim · Altın Kumbaram */
-  const altin=U.hSayfa==='altin',ss='<div class="hv-sek ak-sayfa" role="tablist">'+[['','Hedeflerim'],['altin','Altın Kumbaram']].map(([x,ad])=>'<button role="tab" class="'+((altin?'altin':'')===x?'on':'')+'" aria-selected="'+((altin?'altin':'')===x)+'" onclick="A.akSayfa(\''+x+'\')">'+(x?'<span class="ak-mini">●</span>':'')+ad+'</button>').join('')+'</div>';
-  if(altin)return ss+altinHtml();
+  const sy=/^(altin|borc)$/.test(U.hSayfa)?U.hSayfa:'',ss='<div class="hv-sek ak-sayfa" role="tablist">'+[['','Hedeflerim'],['altin','Birikimlerim'],['borc','Borçlarım']].map(([x,ad])=>'<button role="tab" class="'+(sy===x?'on':'')+'" aria-selected="'+(sy===x)+'" onclick="A.akSayfa(\''+x+'\')">'+(x==='altin'?'<span class="ak-mini">●</span>':'')+ad+'</button>').join('')+'</div>';
+  if(sy==='altin')return ss+altinHtml();if(sy==='borc')return ss+'<div class="ak">'+borcHtml()+'</div>';
   return ss+hedefHtml0()}
 function hedefHtml0(){
   const f=U.hf||'hepsi',kart=U.hGor==='kart',bolum=U.hGor==='bolum',r=hHesap(),l=D.hedefler.filter(k=>f==='hepsi'||(f==='alinan'?k.alindi:!k.alindi));
@@ -2798,7 +2891,7 @@ window.__kayitBitti=(ad,uygulama)=>{U.sonDosya=ad;
     (uygulama?'':'<div class="ipucu" style="margin-top:8px">Tarayıcıda klasör açılamaz; Chrome › ⋮ › İndirilenler\'den de ulaşabilirsin.</div>'))};
 A.dosyaAc=()=>{kapat();try{if(window.OkurAndroid&&OkurAndroid.ac){OkurAndroid.ac();return}}catch(e){}if(U.sonBlob)window.open(U.sonBlob,'_blank');else toast('Dosya açılamadı; İndirilenler klasörüne bak')};
 A.klasorAc=()=>{kapat();try{if(window.OkurAndroid&&OkurAndroid.klasor){OkurAndroid.klasor();return}}catch(e){}toast('Klasör yalnız Android uygulamasında açılabilir')};
-Object.assign(A,AK_A);window.A=A;
+Object.assign(A,AK_A,BK_A);window.A=A;
 
 /* Tam ekran: tarayıcı ilk dokunuştan önce izin vermez; her dokunuşta gerekiyorsa açılır */
 function tamEkran(){
@@ -3420,7 +3513,7 @@ window.bhZikirAc=id=>{if(!D.zikirler.some(z=>z.id===id)){toast('Bu zikir silinmi
 /* ---------- Başlat ---------- */
 (function(){
   let u={};try{u=JSON.parse(localStorage.getItem(UKEY)||'{}')}catch(e){}
-  U={tab:SEKMELER.some(s=>s[0]===u.tab)?u.tab:'butce',tema:u.tema||'auto',suz:{},zKat:'hepsi',zAra:'',aKat:'hepsi',aAra:'',hf:'hepsi',hSayfa:u.hSayfa==='altin'?'altin':'',akSek:u.akSek==='aylik'?'aylik':'kumbara',hGor:u.h56&&/^(kart|liste|bolum|vitrin)$/.test(u.hGor)?u.hGor:'vitrin',zAcik:false,aAcik:false,duzen:null,anaAdres:typeof u.anaAdres==='string'?u.anaAdres:'',bRenk:u.bRenk==='pastel'?'pastel':'klasik',aGrup:/^(kat|yazar|kitap)$/.test(u.aGrup)?u.aGrup:'kat',aSec:'hepsi',dGor:u.dGor==='tablo'?'tablo':'bolum',dGrup:/^(yil|kisi|yon|tur)$/.test(u.dGrup)?u.dGrup:'yil',dKapali:{}};
+  U={tab:SEKMELER.some(s=>s[0]===u.tab)?u.tab:'butce',tema:u.tema||'auto',suz:{},zKat:'hepsi',zAra:'',aKat:'hepsi',aAra:'',hf:'hepsi',hSayfa:/^(altin|borc)$/.test(u.hSayfa)?u.hSayfa:'',akSek:/^(aylik|doviz)$/.test(u.akSek)?u.akSek:'kumbara',hGor:u.h56&&/^(kart|liste|bolum|vitrin)$/.test(u.hGor)?u.hGor:'vitrin',zAcik:false,aAcik:false,duzen:null,anaAdres:typeof u.anaAdres==='string'?u.anaAdres:'',bRenk:u.bRenk==='pastel'?'pastel':'klasik',aGrup:/^(kat|yazar|kitap)$/.test(u.aGrup)?u.aGrup:'kat',aSec:'hepsi',dGor:u.dGor==='tablo'?'tablo':'bolum',dGrup:/^(yil|kisi|yon|tur)$/.test(u.dGrup)?u.dGrup:'yil',dKapali:{}};
   temaUygula();U.tamEkran=u.tamEkran!==false;
   document.addEventListener('pointerup',e=>{if(e.target&&e.target.closest&&e.target.closest('input[type=file],#yedekIn'))return;tamEkran()},{passive:true});
   tamEkran();
