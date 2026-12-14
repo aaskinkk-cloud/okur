@@ -1109,6 +1109,48 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.21: Altın Kumbaram — pastel krem / altın */
+.ak-sayfa{margin:0 0 10px}.ak-sayfa .ak-mini{color:#d4a72c;margin-right:5px;font-size:10px;vertical-align:1px}.ak-sayfa button.on .ak-mini{color:#ffe7a3}
+.ak{--akz:#fbf5e6;--akk:#fffaf0;--akg:#c9a043;--akd:#8a6a1f;--aky:#3d3020;--akm:#9b8a6a;--akc:#eadcb8}
+:root[data-theme="dark"] .ak{--akz:#2a2519;--akk:#332c1e;--akg:#d9b45a;--akd:#e7c977;--aky:#f1e6cc;--akm:#b8a882;--akc:#4a3f28}
+.ak .ak-sek{margin:0 0 12px;background:var(--akk);border-color:var(--akc)}.ak .hv-sek button{color:var(--akm)}.ak .hv-sek button.on{background:linear-gradient(180deg,#d8b45a,#b98d2e);color:#fff}
+.ak-hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 14px;background:radial-gradient(120% 90% at 100% 0,#fff4cf 0,transparent 60%),linear-gradient(160deg,#fbf1d6,#f3e2b4);border:1px solid #ead7a4;color:#4a3917;box-shadow:0 10px 26px -16px rgba(140,100,20,.55);display:flex;flex-direction:column;gap:2px}
+:root[data-theme="dark"] .ak-hero{background:linear-gradient(160deg,#3a311d,#2c2515);border-color:#55472a;color:#f3e3b8}
+.ak-hero::after{content:"";position:absolute;right:-26px;top:-26px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#e2b94e 55%,#b88a26);opacity:.55;box-shadow:inset -6px -8px 14px rgba(120,80,10,.35)}
+.ak-h-et{font:600 12.5px system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase;opacity:.7;position:relative}
+.ak-h-has{font:700 34px/1.15 Georgia,serif;letter-spacing:-.5px;position:relative}.ak-h-has small{font-size:16px;opacity:.7}
+.ak-h-tl{font:600 14.5px system-ui,sans-serif;opacity:.8;position:relative}
+.ak-bar{height:9px;border-radius:99px;background:rgba(160,120,40,.16);overflow:hidden;margin-top:10px;position:relative}.ak-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e6c25e,#c08f22)}
+.ak-bar.ince{height:6px;margin-top:6px}
+.ak-h-alt{font:600 12px system-ui,sans-serif;opacity:.7;margin-top:4px;position:relative}
+.ak-dg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 2px}.ak-dg .btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:14px;font-weight:600;background:var(--akk);border:1px solid var(--akc);color:var(--aky)}
+.ak-dg .btn.ana{background:linear-gradient(180deg,#d8b45a,#b98d2e);border-color:#b98d2e;color:#fff}.ak-dg .ic{width:18px;height:18px}
+.ak .ak-bas{color:var(--akm)}.ak .ak-bas small{color:var(--akg)}
+.ak-l{display:flex;flex-direction:column;gap:8px}
+.ak-k,.ak-r{display:flex;align-items:center;gap:11px;padding:11px 10px 11px 11px;border-radius:16px;background:var(--akk);border:1px solid var(--akc);color:var(--aky)}
+.ak-k.tam{background:linear-gradient(135deg,#fff8e2,#fbefc9)}:root[data-theme="dark"] .ak-k.tam{background:#3b3220}
+.ak-coin{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 16px Georgia,serif;color:#7a5a12;background:radial-gradient(circle at 35% 30%,#fff6cf,#ecc75f 55%,#c3962f);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset -3px -4px 6px rgba(130,90,10,.3),0 2px 6px -2px rgba(120,85,10,.5)}
+.ak-c-gram{border-radius:9px;width:36px;height:44px;font-size:14px}.ak-c-yarim{width:46px;height:46px}.ak-c-tam{width:50px;height:50px;font-size:18px}
+.ak-o{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ak-o b{font-size:15px}.ak-o small{font-size:12px;color:var(--akm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ak-o .ak-hd{margin-top:3px}
+.ak-step{flex:none;display:flex;align-items:center;gap:4px}
+.ak-step button{width:34px;height:34px;border-radius:50%;border:1px solid var(--akc);background:var(--akz);color:var(--akd);font:600 20px/1 system-ui,sans-serif;padding:0;display:grid;place-items:center}
+.ak-step button:disabled{opacity:.35}.ak-step b{min-width:40px;text-align:center;font:700 17px Georgia,serif;cursor:pointer}.ak-step b small{font:600 11px system-ui,sans-serif;color:var(--akm)}
+.ak-aylar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ak-aylar::-webkit-scrollbar{display:none}
+.ak-aylar button{flex:none;position:relative;min-width:58px;padding:9px 12px;border-radius:999px;border:1px solid var(--akc);background:var(--akk);color:var(--aky);font:600 13.5px system-ui,sans-serif}
+.ak-aylar button.bu{border-color:var(--akg)}.ak-aylar button.on{background:linear-gradient(180deg,#d8b45a,#b98d2e);border-color:#b98d2e;color:#fff}
+.ak-aylar button i{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:#c0392b;color:#fff;font:700 10px/17px system-ui,sans-serif;font-style:normal;padding:0 4px}
+.ak-ay-oz{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.ak-ay-oz span{padding:10px 12px;border-radius:14px;background:var(--akk);border:1px solid var(--akc);display:flex;flex-direction:column}
+.ak-ay-oz small{font-size:11.5px;color:var(--akm)}.ak-ay-oz b{font:700 19px Georgia,serif;color:var(--akd)}
+.ak-r .ak-coin{width:36px;height:36px;font-size:14px}.ak-r .ak-c-gram{width:30px;height:38px}.ak-r.al{opacity:.62;filter:grayscale(.6)}
+.ak-ok{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:12px;border:0;background:linear-gradient(180deg,#d8b45a,#b98d2e);color:#fff;font:700 13px system-ui,sans-serif}.ak-ok svg{width:16px;height:16px}
+.ak-geri,.ak-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--akc);background:transparent;color:var(--akm);font:600 17px/1 system-ui,sans-serif;padding:0}
+.ak-sh .hvf-alt .btn.ana{background:linear-gradient(180deg,#d8b45a,#b98d2e);border-color:#b98d2e;color:#fff}.ak-sh .ak-sek,.ak-sh .ak-tur{background:var(--akk)}
+.ak-not{font-size:13px;color:var(--soluk);margin:-4px 0 10px}
+.ak-form{display:flex;flex-direction:column;gap:8px}
+.ak-fr{display:flex;align-items:center;gap:10px}.ak-fr>span:not(.ak-coin){flex:1;min-width:0;display:flex;flex-direction:column}.ak-fr>span small{font-size:11.5px;color:var(--soluk)}.ak-fr .inp{width:118px;flex:none}.ak-fr i{font-style:normal;color:var(--soluk);font-size:13px}
+.ak-fr2 label{display:flex;flex-direction:column;align-items:flex-end}.ak-fr2 label small{font-size:11px;color:var(--soluk)}.ak-fr2 .inp{width:74px}
+.ak-tur{margin:0 0 10px}
+.ak-adet{display:flex;align-items:center;gap:8px;margin:0 0 10px}.ak-adet button{width:44px;height:44px;border-radius:50%;border:1px solid var(--kenar);background:var(--kart);font:600 22px/1 system-ui,sans-serif;padding:0}.ak-adet .inp{width:72px;text-align:center;font-size:18px;font-weight:700}.ak-adet span{color:var(--soluk)}
 /* 5.19: Zikir/Alıntı akordiyon */
 .zk-ak .zk-ust{cursor:pointer;-webkit-tap-highlight-color:transparent;align-items:center}
 .zk-ak .zk-ok{flex:none;width:20px;height:20px;color:var(--soluk);transition:transform .18s}
@@ -1309,7 +1351,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.20';
+const SURUM='5.21';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1391,7 +1433,7 @@ function kaydet(hemen){
   const f=()=>{const ic=icImza();if(ic===kaydet._son&&!kaydet.tohum)return;kaydet._son=ic;if(!kaydet.tohum&&D.meta)D.meta.tohum=false;try{D.meta.son=Date.now();localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!kaydet.uyardi&&!Kopru.bagli){kaydet.uyardi=1;toast('Kaydedilemedi: bu ortamda kalıcı depolama yok ya da dolu. Menü → Yedek indir')}}try{if(!kaydet.tohum)Kopru.gonder(hemen)}catch(e){}};
   if(hemen)f();else kT=setTimeout(f,150);
 }
-function uiKaydet(){try{localStorage.setItem(UKEY,JSON.stringify({tab:U.tab,tema:U.tema,tamEkran:U.tamEkran!==false,anaAdres:U.anaAdres||'',bRenk:U.bRenk||'klasik',aGrup:U.aGrup||'kat',dGor:U.dGor||'bolum',dGrup:U.dGrup||'yil',hGor:U.hGor||'vitrin',h53:1,h56:1}))}catch(e){}}
+function uiKaydet(){try{localStorage.setItem(UKEY,JSON.stringify({tab:U.tab,tema:U.tema,tamEkran:U.tamEkran!==false,anaAdres:U.anaAdres||'',bRenk:U.bRenk||'klasik',aGrup:U.aGrup||'kat',dGor:U.dGor||'bolum',dGrup:U.dGrup||'yil',hGor:U.hGor||'vitrin',h53:1,h56:1,hSayfa:U.hSayfa||'',akSek:U.akSek||'kumbara'}))}catch(e){}}
 /* Geri alma: silmeden önce anlık kopya */
 let geriKopya=null;
 function anlik(){geriKopya=JSON.stringify(D)}
@@ -1892,7 +1934,97 @@ async function klKaydet(){const u=ulUrl(($('#klUrl')||{}).value);if(!u){toast('G
     if(v.url&&/^https?:\/\/(ty\.gl|hb\.gl|amzn\.to|a\.co|tinyurl|bit\.ly|app\.|link\.)/i.test(u))k.link=v.url;
     kaydet();ciz();toast(al.length?'Alındı: '+al.join(', '):'Bu sayfadan bilgi okunamadı · elle yazabilirsin')}
   catch(e){toast('Ürün bilgisi alınamadı: '+(e&&e.message||'bağlantı hatası'))}}
+/* ===== 5.21: Hedef › Altın Kumbaram — Gram, Çeyrek, Yarım, Tam altın hedefleri =====
+   Kumbara: toplam has altın karşılığı, TL değeri (kur elle girilir; ücretsiz, internetten çekilmez), hedef ilerleme kartları, hızlı +/−.
+   Aylık Takip: ay hapları, Alacaklarım (planlanan) ve Aldıklarım (tamamlanan); tek dokunuşla "✓ Alındı" → kumbaraya eklenir.
+   Veri D.altin içinde (bu cihazda kalıcı, yedeğe girer). */
+const AK_TUR=[['gram','Gram','G',.995],['ceyrek','Çeyrek','Ç',1.6066],['yarim','Yarım','Y',3.2133],['tam','Tam','T',6.4267]];
+const AK_AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function akD(){if(!D.altin||typeof D.altin!=='object')D.altin={};const a=D.altin;['mevcut','hedef','kur'].forEach(k=>{if(!a[k]||typeof a[k]!=='object')a[k]={}});if(!Array.isArray(a.kayit))a.kayit=[];return a}
+const akHas=t=>(AK_TUR.find(x=>x[0]===t)||[0,0,0,0])[3];
+const akAd=t=>(AK_TUR.find(x=>x[0]===t)||[0,'?'])[1];
+const akGr=n=>(Math.round(n*100)/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const akAyK=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const akAyAd=k=>{const [y,m]=k.split('-');return AK_AY[+m-1]+' '+y};
+function akOzet(){const a=akD();let has=0,hHas=0,tl=0,kurVar=false;
+  AK_TUR.forEach(([t,,,f])=>{const m=N(a.mevcut[t]),h=N(a.hedef[t]);has+=m*f;hHas+=Math.max(h,0)*f;const k=N(a.kur[t]);if(k>0){tl+=m*k;kurVar=true}});
+  return {has,hHas,tl,kurVar,y:hHas>0?Math.min(100,Math.round(has/hHas*100)):0}}
+function akCoin(t,k){const x=AK_TUR.find(z=>z[0]===t);return '<span class="ak-coin ak-c-'+t+(k?' '+k:'')+'" aria-hidden="true">'+(x?x[2]:'?')+'</span>'}
+function altinHtml(){const a=akD(),sek=U.akSek==='aylik'?'aylik':'kumbara';
+  let h='<div class="ak">';
+  h+='<div class="hv-sek ak-sek" role="tablist">'+[['kumbara','Kumbara'],['aylik','Aylık Takip']].map(([x,ad])=>'<button role="tab" class="'+(sek===x?'on':'')+'" aria-selected="'+(sek===x)+'" onclick="A.akSek(\''+x+'\')">'+ad+'</button>').join('')+'</div>';
+  return h+(sek==='aylik'?akAylikHtml():akKumbaraHtml())+'</div>'}
+function akKumbaraHtml(){const a=akD(),o=akOzet();
+  let h='<div class="ak-hero"><span class="ak-h-et">Toplam has altın</span><b class="ak-h-has">'+akGr(o.has)+' <small>gr</small></b>'+
+    '<span class="ak-h-tl">'+(o.kurVar?'≈ '+Ti(o.tl)+' TL':'TL karşılığı için kurları gir')+'</span>'+
+    '<div class="ak-bar"><i style="width:'+o.y+'%"></i></div><span class="ak-h-alt">'+(o.hHas>0?'Hedef '+akGr(o.hHas)+' gr has · %'+o.y:'Henüz hedef yok — Hedefleri düzenle')+'</span></div>';
+  h+='<div class="ak-dg"><button class="btn" onclick="A.akKur()">'+nkSvg('<path d="M4 7h11M4 7l3-3M4 7l3 3M20 17H9M20 17l-3-3M20 17l-3 3"/>').replace('<svg','<svg class="ic"')+'Kur düzenle</button>'+
+    '<button class="btn" onclick="A.akHedef()">'+nkSvg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>').replace('<svg','<svg class="ic"')+'Hedefler</button></div>';
+  const kap=U.akKap||{};
+  h+=akBas('hedef','Hedeflerim',AK_TUR.filter(([t])=>N(a.mevcut[t])||N(a.hedef[t])).length+'/4');
+  if(!kap.hedef)h+='<div class="ak-l">'+AK_TUR.map(([t,ad,,f])=>{const m=N(a.mevcut[t]),hd=N(a.hedef[t]),y=hd>0?Math.min(100,Math.round(m/hd*100)):0,k=N(a.kur[t]);
+    return '<div class="ak-k'+(hd>0&&m>=hd?' tam':'')+'">'+akCoin(t)+'<span class="ak-o"><b>'+ad+' altın</b><small>'+akGr(m*f)+' gr has'+(k>0?' · '+Ti(m*k)+' TL':'')+'</small>'+
+      '<span class="ak-bar ince"><i style="width:'+(hd>0?y:0)+'%"></i></span><small class="ak-hd">'+(hd>0?(m>=hd?'Hedefe ulaşıldı ✓':(hd-m)+' adet kaldı · %'+y):'Hedef yok')+'</small></span>'+
+      '<span class="ak-step"><button onclick="A.akArt(\''+t+'\',-1)" aria-label="'+ad+' bir azalt"'+(m<=0?' disabled':'')+'>−</button><b onclick="A.akHedef()" title="Hedefleri düzenle">'+m+(hd>0?'<small>/'+hd+'</small>':'')+'</b><button onclick="A.akArt(\''+t+'\',1)" aria-label="'+ad+' bir artır">+</button></span></div>'}).join('')+'</div>';
+  return h}
+function akBas(k,ad,say){const kap=!!(U.akKap||{})[k];return '<button class="hv-grp ak-bas'+(kap?' kapali':'')+'" aria-expanded="'+!kap+'" onclick="A.akKapa(\''+k+'\')">'+nkSvg('<path d="M6 9l6 6 6-6"/>').replace('<svg','<svg class="ic"')+ad+(say!=null?' <small>'+say+'</small>':'')+'</button>'}
+function akAylikHtml(){const a=akD(),bu=akAyK(new Date()),ay=U.akAy||bu,d=new Date();d.setDate(1);d.setMonth(d.getMonth()-6);const aylar=[];
+  for(let i=0;i<13;i++){aylar.push(akAyK(d));d.setMonth(d.getMonth()+1)}if(!aylar.includes(ay))aylar.push(ay);aylar.sort();
+  let h='<div class="ak-aylar" id="akAylar">'+aylar.map(k=>{const n=a.kayit.filter(x=>x.ay===k).length,[y,m]=k.split('-');
+    return '<button class="'+(k===ay?'on':'')+(k===bu?' bu':'')+'" data-ay="'+k+'" onclick="A.akAy(\''+k+'\')">'+AK_AY[+m-1].slice(0,3)+(y!==bu.slice(0,4)?' '+y.slice(2):'')+(n?'<i>'+n+'</i>':'')+'</button>'}).join('')+'</div>';
+  const l=a.kayit.filter(x=>x.ay===ay),pl=l.filter(x=>x.durum!=='alindi'),al=l.filter(x=>x.durum==='alindi'),hs=x=>N(x.adet)*akHas(x.tur);
+  const pH=pl.reduce((s,x)=>s+hs(x),0),aH=al.reduce((s,x)=>s+hs(x),0);
+  h+='<div class="ak-ay-oz"><span><small>'+akAyAd(ay)+' · alınan</small><b>'+akGr(aH)+' gr</b></span><span><small>planlanan</small><b>'+akGr(pH)+' gr</b></span></div>';
+  h+='<div class="ak-dg"><button class="btn ana" onclick="A.akEkle(\'plan\')">'+nkSvg('<path d="M12 5v14M5 12h14"/>').replace('<svg','<svg class="ic"')+'Alacağım ekle</button><button class="btn" onclick="A.akEkle(\'alindi\')">'+nkSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>').replace('<svg','<svg class="ic"')+'Aldım ekle</button></div>';
+  const kap=U.akKap||{},sat=(x,pln)=>'<div class="ak-r'+(pln?'':' al')+'">'+akCoin(x.tur)+'<span class="ak-o"><b>'+esc(String(x.adet))+' × '+akAd(x.tur)+'</b><small>'+akGr(hs(x))+' gr has'+(x.not?' · '+esc(x.not):'')+(!pln&&x.tarih?' · '+esc(trTarih(x.tarih)):'')+'</small></span>'+
+    (pln?'<button class="ak-ok" onclick="A.akAl(\''+x.id+'\')" aria-label="Alındı işaretle">'+nkSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'<span>Alındı</span></button>':'<button class="ak-geri" onclick="A.akGeri(\''+x.id+'\')" aria-label="Alınmadı yap (geri al)" title="Geri al">↶</button>')+
+    '<button class="ak-x" onclick="A.akSil(\''+x.id+'\')" aria-label="Sil">×</button></div>';
+  h+=akBas('plan','Alacaklarım',pl.length);
+  if(!kap.plan)h+='<div class="ak-l">'+(pl.map(x=>sat(x,1)).join('')||'<div class="hv-bos">Bu ay planlanan alım yok.</div>')+'</div>';
+  h+=akBas('alindi','Aldıklarım',al.length);
+  if(!kap.alindi)h+='<div class="ak-l">'+(al.map(x=>sat(x,0)).join('')||'<div class="hv-bos">Bu ay henüz alım yok.</div>')+'</div>';
+  return h}
+function akKurSheet(){const a=akD();
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">Kur düzenle</h3><p class="ak-not">Bir adetin TL alış fiyatı. Kurlar elle girilir (internetten çekilmez).'+(a.kurTarih?' Son güncelleme: '+esc(trTarih(a.kurTarih))+'.':'')+'</p>'+
+    '<div class="ak-form">'+AK_TUR.map(([t,ad,,f])=>'<label class="ak-fr">'+akCoin(t)+'<span><b>'+ad+'</b><small>'+akGr(f)+' gr has</small></span><input class="inp sag" inputmode="decimal" id="akKur_'+t+'" placeholder="0" value="'+esc(tl(a.kur[t]))+'"><i>TL</i></label>').join('')+'</div>'+
+    '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akKurKaydet()">✓ Kaydet</button></div></div>')}
+function akHedefSheet(){const a=akD();
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">Hedefleri düzenle</h3><p class="ak-not">Her tür için hedef adet ve kumbarada şu an olan adet.</p>'+
+    '<div class="ak-form">'+AK_TUR.map(([t,ad])=>'<div class="ak-fr ak-fr2">'+akCoin(t)+'<span><b>'+ad+'</b></span><label><small>Var</small><input class="inp sag" inputmode="numeric" id="akM_'+t+'" value="'+N(a.mevcut[t])+'"></label><label><small>Hedef</small><input class="inp sag" inputmode="numeric" id="akH_'+t+'" value="'+(N(a.hedef[t])||'')+'" placeholder="0"></label></div>').join('')+'</div>'+
+    '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akHedefKaydet()">✓ Kaydet</button></div></div>')}
+function akEkleSheet(durum){U.akTur=U.akTur||'ceyrek';const ay=U.akAy||akAyK(new Date());
+  sheet('<div class="ak ak-sh"><h3 class="ul-h">'+(durum==='alindi'?'Aldım':'Alacağım')+' · '+akAyAd(ay)+'</h3>'+
+    '<div class="hv-sek ak-tur">'+AK_TUR.map(([t,ad])=>'<button type="button" class="'+(U.akTur===t?'on':'')+'" onclick="A.akTurSec(\''+t+'\',this)">'+ad+'</button>').join('')+'</div>'+
+    '<div class="ak-adet"><button type="button" onclick="A.akAdet(-1)" aria-label="Azalt">−</button><input class="inp" id="akAdet" inputmode="numeric" value="1" aria-label="Adet"><button type="button" onclick="A.akAdet(1)" aria-label="Artır">+</button><span>adet</span></div>'+
+    '<input class="inp" id="akNot" placeholder="Not (isteğe bağlı) — ör. düğün hediyesi" autocomplete="off">'+
+    '<div class="hvf-alt"><button class="btn" onclick="A.kapat()">Vazgeç</button><button class="btn ana" onclick="A.akEkleKaydet(\''+durum+'\')">✓ Ekle</button></div></div>')}
+const AK_A={
+  akSek:s=>{U.akSek=s==='aylik'?'aylik':'kumbara';uiKaydet();ciz();if(U.akSek==='aylik')setTimeout(()=>{const b=document.querySelector('#akAylar .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},30)},
+  akSayfa:s=>{U.hSayfa=s==='altin'?'altin':'';uiKaydet();ciz()},
+  akKapa:k=>{U.akKap=U.akKap||{};U.akKap[k]=!U.akKap[k];ciz()},
+  akArt:(t,d)=>{const a=akD(),v=Math.max(0,N(a.mevcut[t])+d);a.mevcut[t]=v;kaydet(true);const y=scrollY;ciz();scrollTo(0,y)},
+  akKur:()=>akKurSheet(),akHedef:()=>akHedefSheet(),
+  akKurKaydet:()=>{const a=akD();AK_TUR.forEach(([t])=>{const v=sayi(($('#akKur_'+t)||{}).value);if(v===''||v<0)delete a.kur[t];else a.kur[t]=v});a.kurTarih=bugunISO();kaydet(true);kapat();ciz();toast('Kurlar kaydedildi')},
+  akHedefKaydet:()=>{const a=akD(),tam=v=>{v=sayi(v);return v===''?0:Math.max(0,Math.round(v))};AK_TUR.forEach(([t])=>{a.mevcut[t]=tam(($('#akM_'+t)||{}).value);const h=tam(($('#akH_'+t)||{}).value);if(h)a.hedef[t]=h;else delete a.hedef[t]});kaydet(true);kapat();ciz();toast('Hedefler kaydedildi')},
+  akAy:k=>{U.akAy=k;const y=scrollY;ciz();scrollTo(0,y);const b=document.querySelector('#akAylar .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},
+  akEkle:d=>akEkleSheet(d),
+  akTurSec:(t,b)=>{U.akTur=t;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
+  akAdet:d=>{const i=$('#akAdet');if(!i)return;i.value=Math.max(1,(parseInt(i.value,10)||1)+d)},
+  akEkleKaydet:durum=>{const a=akD(),adet=Math.max(1,parseInt(($('#akAdet')||{}).value,10)||1),t=U.akTur||'ceyrek',ay=U.akAy||akAyK(new Date());
+    const x={id:yid('AK'),ay,tur:t,adet,durum:durum==='alindi'?'alindi':'plan',not:(($('#akNot')||{}).value||'').trim()};
+    if(x.durum==='alindi'){x.tarih=bugunISO();a.mevcut[t]=N(a.mevcut[t])+adet}a.kayit.push(x);kaydet(true);kapat();ciz();toast(x.durum==='alindi'?'Kumbaraya eklendi: '+adet+' × '+akAd(t):'Alacaklarıma eklendi')},
+  akAl:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x||x.durum==='alindi')return;x.durum='alindi';x.tarih=bugunISO();a.mevcut[x.tur]=N(a.mevcut[x.tur])+N(x.adet);kaydet(true);const y=scrollY;ciz();scrollTo(0,y);
+    toast('Alındı · kumbaraya +'+x.adet+' '+akAd(x.tur),'Geri al',()=>A.akGeri(id))},
+  akGeri:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x||x.durum!=='alindi')return;x.durum='plan';delete x.tarih;a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Alacaklarıma geri alındı')},
+  akSil:id=>{const a=akD(),x=a.kayit.find(z=>z.id===id);if(!x)return;const al=x.durum==='alindi';if(!confirm(al?'Bu alım silinsin mi? Kumbaradan da '+x.adet+' '+akAd(x.tur)+' düşülür.':'Bu plan silinsin mi?'))return;
+    if(al)a.mevcut[x.tur]=Math.max(0,N(a.mevcut[x.tur])-N(x.adet));a.kayit=a.kayit.filter(z=>z!==x);kaydet(true);const y=scrollY;ciz();scrollTo(0,y);toast('Silindi')}
+};
 function hedefHtml(){
+  /* 5.21: Hedef sekmesinin üstünde sayfa seçici: Hedeflerim · Altın Kumbaram */
+  const altin=U.hSayfa==='altin',ss='<div class="hv-sek ak-sayfa" role="tablist">'+[['','Hedeflerim'],['altin','Altın Kumbaram']].map(([x,ad])=>'<button role="tab" class="'+((altin?'altin':'')===x?'on':'')+'" aria-selected="'+((altin?'altin':'')===x)+'" onclick="A.akSayfa(\''+x+'\')">'+(x?'<span class="ak-mini">●</span>':'')+ad+'</button>').join('')+'</div>';
+  if(altin)return ss+altinHtml();
+  return ss+hedefHtml0()}
+function hedefHtml0(){
   const f=U.hf||'hepsi',kart=U.hGor==='kart',bolum=U.hGor==='bolum',r=hHesap(),l=D.hedefler.filter(k=>f==='hepsi'||(f==='alinan'?k.alindi:!k.alindi));
   const suz='<div class="bol-arac">'+[['hepsi','Tümü'],['alinacak','○ Alınacak'],['alinan','✓ Alınan']].map(x=>'<button class="'+(f===x[0]?'on':'')+'" onclick="A.hf(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
   const vit=U.hGor==='vitrin';
@@ -2639,7 +2771,7 @@ window.__kayitBitti=(ad,uygulama)=>{U.sonDosya=ad;
     (uygulama?'':'<div class="ipucu" style="margin-top:8px">Tarayıcıda klasör açılamaz; Chrome › ⋮ › İndirilenler\'den de ulaşabilirsin.</div>'))};
 A.dosyaAc=()=>{kapat();try{if(window.OkurAndroid&&OkurAndroid.ac){OkurAndroid.ac();return}}catch(e){}if(U.sonBlob)window.open(U.sonBlob,'_blank');else toast('Dosya açılamadı; İndirilenler klasörüne bak')};
 A.klasorAc=()=>{kapat();try{if(window.OkurAndroid&&OkurAndroid.klasor){OkurAndroid.klasor();return}}catch(e){}toast('Klasör yalnız Android uygulamasında açılabilir')};
-window.A=A;
+Object.assign(A,AK_A);window.A=A;
 
 /* Tam ekran: tarayıcı ilk dokunuştan önce izin vermez; her dokunuşta gerekiyorsa açılır */
 function tamEkran(){
@@ -3261,7 +3393,7 @@ window.bhZikirAc=id=>{if(!D.zikirler.some(z=>z.id===id)){toast('Bu zikir silinmi
 /* ---------- Başlat ---------- */
 (function(){
   let u={};try{u=JSON.parse(localStorage.getItem(UKEY)||'{}')}catch(e){}
-  U={tab:SEKMELER.some(s=>s[0]===u.tab)?u.tab:'butce',tema:u.tema||'auto',suz:{},zKat:'hepsi',zAra:'',aKat:'hepsi',aAra:'',hf:'hepsi',hGor:u.h56&&/^(kart|liste|bolum|vitrin)$/.test(u.hGor)?u.hGor:'vitrin',zAcik:false,aAcik:false,duzen:null,anaAdres:typeof u.anaAdres==='string'?u.anaAdres:'',bRenk:u.bRenk==='pastel'?'pastel':'klasik',aGrup:/^(kat|yazar|kitap)$/.test(u.aGrup)?u.aGrup:'kat',aSec:'hepsi',dGor:u.dGor==='tablo'?'tablo':'bolum',dGrup:/^(yil|kisi|yon|tur)$/.test(u.dGrup)?u.dGrup:'yil',dKapali:{}};
+  U={tab:SEKMELER.some(s=>s[0]===u.tab)?u.tab:'butce',tema:u.tema||'auto',suz:{},zKat:'hepsi',zAra:'',aKat:'hepsi',aAra:'',hf:'hepsi',hSayfa:u.hSayfa==='altin'?'altin':'',akSek:u.akSek==='aylik'?'aylik':'kumbara',hGor:u.h56&&/^(kart|liste|bolum|vitrin)$/.test(u.hGor)?u.hGor:'vitrin',zAcik:false,aAcik:false,duzen:null,anaAdres:typeof u.anaAdres==='string'?u.anaAdres:'',bRenk:u.bRenk==='pastel'?'pastel':'klasik',aGrup:/^(kat|yazar|kitap)$/.test(u.aGrup)?u.aGrup:'kat',aSec:'hepsi',dGor:u.dGor==='tablo'?'tablo':'bolum',dGrup:/^(yil|kisi|yon|tur)$/.test(u.dGrup)?u.dGrup:'yil',dKapali:{}};
   temaUygula();U.tamEkran=u.tamEkran!==false;
   document.addEventListener('pointerup',e=>{if(e.target&&e.target.closest&&e.target.closest('input[type=file],#yedekIn'))return;tamEkran()},{passive:true});
   tamEkran();

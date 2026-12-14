@@ -7,6 +7,12 @@
 
 
 
+## 161 (15.12.2026) · Hedef › Altın Kumbaram (Bütçe & Hedef 5.21)
+- Hedef sekmesinin üstünde sayfa seçici: **Hedeflerim · Altın Kumbaram** (seçim hatırlanır). Pastel krem / altın tema; koyu temada uyumlu.
+- **Kumbara:** toplam **has altın** karşılığı (Gram 0,995 · Çeyrek 1,6066 · Yarım 3,2133 · Tam 6,4267 gr has), girilen kurlara göre **≈ TL değeri**, hedefe göre yüzde çubuğu. **Kur düzenle** (adet başı TL alış; elle girilir, internetten çekilmez, son güncelleme tarihi tutulur) ve **Hedefler** (her tür için Var / Hedef adet). **Hedeflerim** akordiyonunda 4 ilerleme kartı: has ve TL karşılığı, kalan adet, yüzde, hızlı **− / +**.
+- **Aylık Takip:** ay hapları (6 ay geri – 6 ay ileri, kayıt sayısı rozetli, bu ay vurgulu), ay özeti (alınan / planlanan gr has), **Alacağım ekle** ve **Aldım ekle** (tür, adet, not). **Alacaklarım** listesinde tek dokunuş **✓ Alındı** → kayıt Aldıklarım'a geçer ve kumbaraya eklenir (Geri al ile döner). **Aldıklarım**'da ↶ geri al; silince kumbaradan da düşer (onay sorulur).
+- Veri bu cihazda kalıcı (D.altin, localStorage) ve uygulamanın yedeğine girer.
+
 ## 160 (13.12.2026) · Okur: yazı rengi paleti, yazı ayarları bir arada
 - **Gri · Literata** temasında çizgili arka plan kaldırıldı; sayfa düz açık gri (tema adı "Gri").
 - Görünüm › **Yazı: boyut, renk, yazı tipi** bölümünde ilgili bütün ayarlar bir arada: **Yazı boyutu A− / % / A+** ve kaydırıcı, sayfaya göre otomatik boyut, sayfa yoğunluğu, **Yazı rengi** paleti ve yazı tipleri. (A−/A+ üstteki hızlı satırdan buraya taşındı; PDF'de "Yakınlık" yerinde kalır.)
