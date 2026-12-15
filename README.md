@@ -7,6 +7,12 @@
 
 
 
+## 173 (15.12.2026) · HEDEFLER: krediler her ay, altın adet ve hedef ilerlemesi (Bütçe & Hedef 5.33)
+- **Borçlar ödenene kadar her ay görünür:** tek borç/kredi (tarihsiz ya da ileri tarihli de olsa) her dönemde listede; taksitlide o aya kadar vadesi gelen taksitler, yoksa sıradaki ilk taksit. Ödenen borç yalnız ödendiği ayda görünür.
+- **Altın adet üzerinden:** "Aralık 2026'da alınan altın" kutusunda başlık "+2 gram · 1 çeyrek", satırlarda "1 adet Çeyrek" ve ödenen TL; yeni **Hedefe ilerleme** bölümü: her tür için "3 / 12 adet", ilerleme çubuğu ve yüzde, üstte genel yüzde (has ağırlıklı); hedef yoksa "hedef gir →". Ay sonu toplam adetle (2 gram · 3 çeyrek), altında has gr ve ≈ TL.
+- Altın kutusu: hedef yüzdesi ve "bu ay +n adet". Borç kutusu "Borç · TL" (tutar sığar).
+- Satırdaki yönlendirme etiketi kısa ve tek satır (Aylık Takip / Döviz / Borçlarım / Hedeflerim).
+
 ## 172 (15.12.2026) · HEDEFLER'de seçili ayın altın alımları ve ay sonu toplamı (Bütçe & Hedef 5.32)
 - Bütçe'de dönem (ör. Aralık 2026) seçilince HEDEFLER'de **"Aralık 2026'da alınan altın"** kutusu: o ay Aylık Takip'te "Alındı" işaretli altınlar tek tek (adet × tür, tarih, birim fiyat, gram) ve **ay sonu toplam** (gr · ≈ TL). Kasım seçilince Kasım alımları ve Kasım sonu toplamı görünür.
 - Altın kutusu da seçili ayın sonundaki toplamı gösterir (bu ay +… gr).
