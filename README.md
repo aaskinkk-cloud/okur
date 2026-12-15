@@ -7,6 +7,9 @@
 
 
 
+## 177 (15.12.2026) · Bölümler arası boşluk arttı (Bütçe & Hedef 5.37)
+- Bütçe ve Fındık bölümleri arasındaki boşluk 8-12 px'ten 20 px'e çıkarıldı (her iki görünümde).
+
 ## 176 (15.12.2026) · Alışveriş ve HEDEFLER'de sağdaki kalın çizgi alta (Bütçe & Hedef 5.36)
 - "Σ dışı" bölümlerin sağındaki kalın çizgi Alışveriş ve HEDEFLER'de kaldırıldı, çizgi alt kenarda (koyu temada da). Diğer bölümler değişmedi.
 

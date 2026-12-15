@@ -1124,6 +1124,8 @@ html.gr-kd .bol.alis .bol-bas{padding-left:12px}
 html.gr-kd .bol.alis .bol-ic{margin:0 6px 12px 6px}
 .bol.alis .kalem.kb{padding-left:2px!important;padding-right:4px!important}
 .bol.alis{border-left-width:1px!important;border-bottom:5px solid var(--sf)!important}
+/* 5.37: bölümler arası boşluk arttırıldı (8-12 px → 20 px) */
+.bol,html.gr-kd .bol{margin-top:20px;margin-bottom:20px}
 /* 5.36: "Σ dışı" işareti olan sağdaki kalın çizgi Alışveriş ve HEDEFLER'de alta alındı (sağda çizgi yok) */
 .bol.alis.plan,.bol.bh.plan{border-right:1px solid var(--kenar)!important;border-bottom:5px solid var(--sf)!important}
 html.gr-kd .bol.alis.plan,html.gr-kd .bol.bh.plan{border-right:0!important}
@@ -1505,7 +1507,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.36';
+const SURUM='5.37';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
