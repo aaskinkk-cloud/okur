@@ -436,7 +436,8 @@ body{font-size:16px}
 .tut{border:0;background:none;color:var(--sf,var(--soluk));opacity:.38;font:700 12px/1 system-ui;letter-spacing:-3px;touch-action:none;cursor:grab;padding:0;height:36px;width:16px}
 .kalem.surukle{position:relative;z-index:6;background:var(--kart);box-shadow:0 10px 26px -10px rgba(0,0,0,.45);border-radius:10px;opacity:.95}.kalem.surukle .tut{opacity:1;cursor:grabbing}
 .kalem.yeni-tas{animation:tasP .8s ease-out}@keyframes tasP{from{background:color-mix(in srgb,var(--sf,#888) 22%,transparent)}to{background:transparent}}
-.bol .bol-arac{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bol .bol-arac::-webkit-scrollbar{display:none}.bol .bol-arac button{flex:none;white-space:nowrap;padding-left:10px;padding-right:10px}
+/* 5.26: araç satırı tek sıra, hizalı ızgara — ekrana sığar, ⋯ dışarı taşmaz (büyük yazıda da) */
+.bol .bol-arac{display:flex;flex-wrap:nowrap;gap:4px;overflow:visible}.bol .bol-arac button{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:3px;padding-right:3px}.bol .bol-arac button:last-child{flex:0 0 36px;padding:0}
 .bol-arac .sigma{font-weight:600}.bol-arac .sigma.dis{border-style:solid!important;opacity:.75;color:var(--soluk)}
 .rsil{border:0!important;background:none!important;color:var(--soluk)!important;opacity:.42;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;flex:0 0 40px;margin:0}
 .rsil:hover,.rsil:focus-visible{opacity:.85;color:var(--kirmizi)!important}.rsil .ic{width:18px;height:18px}
@@ -1110,11 +1111,12 @@ html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
 /* 5.25: kredi kartı limit / kalan */
-.kk-sat{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin:2px 0 8px}
-.kk-a{display:flex;flex-direction:column;min-width:0;padding:6px 10px;border-radius:12px;background:var(--kart);border:1px solid var(--kenar)}
-.kk-a small{font-size:11.5px;color:var(--soluk);font-weight:600}.kk-a .inp{border:0;background:transparent;padding:0;height:26px;font:700 17px/1 system-ui,sans-serif;width:100%;min-width:0;box-shadow:none}
-.kk-k b{font:700 17px/26px system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums;color:var(--yesil)}.kk-k.eksi b{color:var(--kirmizi)}
-.kk-bar{grid-column:1/-1;height:5px;border-radius:9px;background:color-mix(in srgb,var(--soluk) 18%,transparent);overflow:hidden;margin-top:-2px}.kk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yesil),#e0a63a,var(--kirmizi));background-size:300% 100%;border-radius:inherit}
+.kk-sat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;margin:10px 10px 4px}
+.kk-a{display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;box-sizing:border-box;padding:7px 11px;border-radius:12px;background:var(--kart);border:1px solid var(--kenar)}
+.kk-a small{font-size:12px;line-height:1.2;color:var(--soluk);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk-a .inp{border:0;background:transparent;padding:0;margin:0;min-height:0;height:auto;line-height:1.25;font:700 18px/1.25 system-ui,sans-serif;width:100%;min-width:0;box-shadow:none;text-align:right}
+.kk-k b{font:700 18px/1.25 system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums;color:var(--yesil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kk-k.eksi b{color:var(--kirmizi)}
+.kk-bar{grid-column:1/-1;height:5px;border-radius:9px;background:color-mix(in srgb,var(--soluk) 18%,transparent);overflow:hidden;margin-top:0}.kk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yesil),#e0a63a,var(--kirmizi));background-size:300% 100%;border-radius:inherit}
 /* 5.23: net durum, döviz, borçlar */
 .ak-net{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:9px 10px;border-radius:16px;background:var(--akk);border:1px solid var(--akc);color:var(--aky)}
 .ak-net span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}.ak-net small{font-size:11px;color:var(--akm)}.ak-net b{font:700 15px Georgia,serif;white-space:nowrap}.ak-net b em{font:600 10.5px system-ui,sans-serif;font-style:normal;color:var(--akm)}
@@ -1377,7 +1379,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.25';
+const SURUM='5.26';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -7,6 +7,11 @@
 
 
 
+## 166 (15.12.2026) · Bütçe: kredi kartı satırı ve araç satırı düzeni (Bütçe & Hedef 5.26)
+- **Kök neden — limit/kalan kutuları kaymıştı:** genel giriş kutusu kuralı (en az 42 px yükseklik + iç boşluk) limit kutusunu uzatıyor, kutular alttan hizalandığı için "Kalan" aşağı kayıyordu; satırın kenar boşluğu da yoktu. Artık iki kutu aynı boyda, aynı hizada, bölüm kenarından içeride.
+- **Bölüm araç satırı** (Tümü · ✓ Hepsi · ☐ Kaldır · Σ · ⋯) artık kaydırmalı değil: tek sıra, ekrana sığar; ⋯ dışarı taşmaz (büyük yazıda da). Bütün bölümlerde geçerli.
+- 360 px büyük yazı ve 400 px'te ölçüldü: taşma yok, yazı kesilmiyor.
+
 ## 165 (15.12.2026) · Bütçe: kredi kartı limit / kalan (Bütçe & Hedef 5.25)
 - **KREDİ KARTI** bölümünün başlığının altında tek satır: **Toplam limit** (yazılır) · **Kalan** (= limit − işaretlenen harcamalar). Kalem işaretlendikçe ya da tutar değiştikçe kalan anında güncellenir; limit aşılırsa kırmızı. Altında ince doluluk çubuğu.
 - Limit bölümde saklanır ve yeni aya geçerken taşınır. Limit boşsa kalan "—".
