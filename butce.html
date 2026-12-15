@@ -1371,7 +1371,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.23';
+const SURUM='5.24';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1638,7 +1638,7 @@ function bolumHtml(b){
     '<button onclick="A.hepsiIsaret(\''+b.id+'\')" title="Hepsini işaretle">✓ Hepsi</button><button onclick="A.isaretKaldir(\''+b.id+'\')" title="İşaretleri kaldır">☐ Kaldır</button>'+
     '<button class="sigma'+(plan?' dis':'')+'" onclick="A.bolPlan(\''+b.id+'\')" title="Genel toplama dahil mi?">'+(plan?'Σ dışı':'Σ dahil')+'</button>'+
     '<button onclick="A.bolMenu(\''+b.id+'\')" aria-label="Bölüm işlemleri">⋯</button></div>'+
-    (altaAl(kal,k=>k.odendi).map(k=>kalemHtml(b,k)).join('')||'<div class="bos">'+(b.kalemler.length?'Süzgece uyan kalem yok':'Kalem yok')+'</div>')+
+    (altaAl(kal,k=>!k.odendi).map(k=>kalemHtml(b,k))   /* 5.24: Bütçe'de ödenmeyenler (işaretlenmeyenler) daima altta */.join('')||'<div class="bos">'+(b.kalemler.length?'Süzgece uyan kalem yok':'Kalem yok')+'</div>')+
     (alisMi(b)?'<div class="hk-ekler"><button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button><button class="ekle ul-ekle" onclick="A.kLink(\''+b.id+'\')"><svg class="ic"><use href="#i-link"/></svg>Link ekle</button></div>':'<button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button>')+'</div></section>';
 }
 /* 5.11: tamamlananlar (ödendi / alındı / yapıldı / tahsil) listenin altına iner ve mat görünür; yapılmayanlar üstte, canlı.

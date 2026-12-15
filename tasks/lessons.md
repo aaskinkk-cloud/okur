@@ -9,3 +9,4 @@ Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunu
 - **Kapanışta yazı kaybolmasın:** Giriş kutusunda bekleyen yazı, pencere kapanınca/arka plana geçince kaydedilmeli; boş sayılıp not silinmemeli. (04.12.2026)
 - **Kaydırma titremesi:** Yapışkan (sticky) öğenin yüksekliği kaydırmayla değişiyorsa akış yüksekliğini sabit tut (telafi boşluğu + histerezis); yoksa tarayıcının kaydırma sabitlemesi sayfayı geri çeker. (04.12.2026)
 - **Doku/desen:** Ekran görüntüsündeki arka plan dokusunu birebir taklit etme; telefonda "çizik çizik" görünebilir. Düz renk varsayılan olsun, doku istenirse ayrı seçenek. (13.12.2026, 159 → 160)
+- **Bütçe sırası:** Bütçe bölümlerinde ödenen (işaretli) kalemler üstte, ödenmeyenler daima altta. Diğer listelerde (Hedef, Fındık, Notlar) tamamlananlar altta kalır; Bütçe'yi bunlarla aynı kurala çekme. (15.12.2026, 149 → 164)

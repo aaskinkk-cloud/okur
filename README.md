@@ -7,6 +7,9 @@
 
 
 
+## 164 (15.12.2026) · Bütçe: ödenmeyenler altta (Bütçe & Hedef 5.24)
+- Bütçe bölümlerinde **ödenmeyen (işaretlenmeyen) kalemler daima altta**, ödenenler üstte (mat görünümü korunur). Yeni eklenen kalem en altta açılır ve odaklanır. Hedef, Fındık ve Notlar'da tamamlananlar eskisi gibi altta.
+
 ## 163 (15.12.2026) · Hedef › Birikimlerim (Altın + Döviz) · Borçlarım · Net durum (Bütçe & Hedef 5.23)
 - Hedef sekmesinin üst seçicisi: **Hedeflerim · Birikimlerim · Borçlarım**. "Altın Kumbaram" artık **Birikimlerim**'in içinde: alt sekmeler **Altın · Döviz · Aylık Takip**.
 - **Net durum kartı** (Birikimlerim ve Borçlarım'ın üstünde): **Birikim** (altın + döviz, TL) − **Borç** (ödenmemiş) = **Net**.
