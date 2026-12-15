@@ -7,6 +7,9 @@
 
 
 
+## 174 (15.12.2026) · HEDEFLER satırları ince ve dar (Bütçe & Hedef 5.34)
+- Satır yazıları inceltildi (başlık 600, alt yazı 400), satır yüksekliği daraltıldı; tutar, onay kutusu, tarih dairesi, simge ve yönlendirme etiketi küçültüldü.
+
 ## 173 (15.12.2026) · HEDEFLER: krediler her ay, altın adet ve hedef ilerlemesi (Bütçe & Hedef 5.33)
 - **Borçlar ödenene kadar her ay görünür:** tek borç/kredi (tarihsiz ya da ileri tarihli de olsa) her dönemde listede; taksitlide o aya kadar vadesi gelen taksitler, yoksa sıradaki ilk taksit. Ödenen borç yalnız ödendiği ayda görünür.
 - **Altın adet üzerinden:** "Aralık 2026'da alınan altın" kutusunda başlık "+2 gram · 1 çeyrek", satırlarda "1 adet Çeyrek" ve ödenen TL; yeni **Hedefe ilerleme** bölümü: her tür için "3 / 12 adet", ilerleme çubuğu ve yüzde, üstte genel yüzde (has ağırlıklı); hedef yoksa "hedef gir →". Ay sonu toplam adetle (2 gram · 3 çeyrek), altında has gr ve ≈ TL.
