@@ -796,7 +796,8 @@ html.gr-kd .donem-sec{background:#1f6b45;color:#fff;border:0;border-radius:999px
 html.gr-kd .donem-sec option{color:#1d2a22;background:#fff}
 html.gr-kd .donem-maas{display:flex;align-items:center;gap:10px}
 html.gr-kd .donem-maas::before{content:"";flex:none;width:46px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 42'%3E%3Cg stroke='%23b8860b' stroke-width='1'%3E%3Cellipse cx='16' cy='34' rx='12' ry='4' fill='%23e9b730'/%3E%3Crect x='4' y='26' width='24' height='8' fill='%23f2c94c'/%3E%3Cellipse cx='16' cy='26' rx='12' ry='4' fill='%23ffd965'/%3E%3Cellipse cx='16' cy='22' rx='12' ry='4' fill='%23e9b730'/%3E%3Crect x='4' y='14' width='24' height='8' fill='%23f2c94c'/%3E%3Cellipse cx='16' cy='14' rx='12' ry='4' fill='%23ffd965'/%3E%3C/g%3E%3Cpath d='M22 36 C30 34 36 28 40 16' stroke='%232a8a4a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M35 15l6-2 0 7' stroke='%232a8a4a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-html.gr-kd .donem-maas span{font-weight:600;color:#3d3a33}
+html.gr-kd .donem-maas span{font-weight:600;color:#3d3a33;white-space:normal;line-height:1.1;max-width:4.6em}  /* 5.27: dar ekranda etiket iki satır, tutara yer kalır */
+@media (max-width:380px){html.gr-kd .donem-maas::before{width:34px;height:31px;background-size:contain}html.gr-kd .donem-maas{gap:7px}}
 html.gr-kd .donem-maas input{font-size:30px!important;font-weight:800;color:#163e27;letter-spacing:-.01em}
 html.gr-kd .donem-maas em{font-weight:800;color:#163e27}
 /* özet kartı */
@@ -1379,7 +1380,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.26';
+const SURUM='5.27';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1502,8 +1503,15 @@ function ciz(){try{document.documentElement.classList.toggle('nt-sekme',U.tab===
   if(U.tab==='sifre'){sifreCiz();return}
   const f={butce:butceHtml,findik:findikHtml,hedef:hedefHtml,dugun:dugunHtml,zikir:zikirHtml,alinti:alintiHtml,notlar:notlarHtml}[U.tab]||butceHtml;
   $('#v').innerHTML=f()+'<div class="surum">Bütçe &amp; Hedef · sürüm '+SURUM+'</div>';
-  try{ozetKucult()}catch(e){}
+  try{ozetKucult()}catch(e){}try{sigdirHepsi()}catch(e){}
 }
+/* 5.27: kök neden — bazı temalarda (Karadeniz) tutar kutusunun yazısı sabit büyük (30 px); uzun tutar kutuya sığmayıp kesiliyordu.
+   Artık tutar kutuya sığana kadar yazı küçülür (en az 14 px); yazdıkça ve ekran döndükçe yeniden ölçülür. */
+function sigdir(el){if(!el||!el.isConnected)return;el.style.removeProperty('font-size');let fs=parseFloat(getComputedStyle(el).fontSize)||18,n=0;
+  while(el.scrollWidth>el.clientWidth+1&&fs>14&&n++<40){fs-=1;el.style.setProperty('font-size',fs+'px','important')}}
+function sigdirHepsi(){document.querySelectorAll('.donem-maas input').forEach(sigdir)}
+document.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('.donem-maas input'))sigdir(e.target)});
+window.addEventListener('resize',()=>{try{sigdirHepsi()}catch(e){}});
 
 /* ==================== ŞİFRELER (3.3) ====================
    Şifre Kasası ayrı bir sayfadır (sifre.html) ve bu sekmede çerçeve içinde açılır.

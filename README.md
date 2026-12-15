@@ -7,6 +7,11 @@
 
 
 
+## 167 (15.12.2026) · Bütçe: maaş tutarı kesilmiyor (Bütçe & Hedef 5.27)
+- **Kök neden:** Karadeniz temasında Gelir / Maaş tutarının yazısı sabit 30 px'ti; telefon yazı boyutu büyükken ya da tutar uzunken kutuya sığmayıp kesiliyordu ("85.70").
+- Artık tutar **kutuya sığana kadar yazı küçülür** (en az 14 px); yazdıkça ve ekran döndükçe yeniden ölçülür. Dar ekranda "Gelir / Maaş" etiketi iki satıra iner, simge küçülür. Bütün temalarda geçerli.
+- Ölçüldü: 360 px büyük yazıda 1.250.000 sığıyor (20 px), 85.700 → 28 px; 400 px'te 30 px.
+
 ## 166 (15.12.2026) · Bütçe: kredi kartı satırı ve araç satırı düzeni (Bütçe & Hedef 5.26)
 - **Kök neden — limit/kalan kutuları kaymıştı:** genel giriş kutusu kuralı (en az 42 px yükseklik + iç boşluk) limit kutusunu uzatıyor, kutular alttan hizalandığı için "Kalan" aşağı kayıyordu; satırın kenar boşluğu da yoktu. Artık iki kutu aynı boyda, aynı hizada, bölüm kenarından içeride.
 - **Bölüm araç satırı** (Tümü · ✓ Hepsi · ☐ Kaldır · Σ · ⋯) artık kaydırmalı değil: tek sıra, ekrana sığar; ⋯ dışarı taşmaz (büyük yazıda da). Bütün bölümlerde geçerli.
