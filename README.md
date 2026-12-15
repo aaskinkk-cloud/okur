@@ -7,6 +7,9 @@
 
 
 
+## 176 (15.12.2026) · Alışveriş ve HEDEFLER'de sağdaki kalın çizgi alta (Bütçe & Hedef 5.36)
+- "Σ dışı" bölümlerin sağındaki kalın çizgi Alışveriş ve HEDEFLER'de kaldırıldı, çizgi alt kenarda (koyu temada da). Diğer bölümler değişmedi.
+
 ## 175 (15.12.2026) · HEDEFLER kart görünümü (Bütçe & Hedef 5.35)
 - Kullanıcının örnek görseline göre (alt sekmeler hariç) yeni **kart görünümü** varsayılan: simgeli özet kartları (Planlanan · Gerçekleşen · Kalan; Altın · Döviz · Borç), "… alınan altın" ve **Hedefe İlerleme** ayrı beyaz kartlar (yeşil çubuk, büyük yüzde, › Ay sonu toplam), satırlar sol renk şeritli ayrı kartlar (altın sarı, döviz turkuaz, borç kırmızı, ürün yeşil), tutar ile onay kutusu arasında ince çizgi.
 - Eski görünüm seçenek olarak duruyor: bölümün altındaki görünüm düğmesi (kart ⇄ klasik).

@@ -1124,6 +1124,11 @@ html.gr-kd .bol.alis .bol-bas{padding-left:12px}
 html.gr-kd .bol.alis .bol-ic{margin:0 6px 12px 6px}
 .bol.alis .kalem.kb{padding-left:2px!important;padding-right:4px!important}
 .bol.alis{border-left-width:1px!important;border-bottom:5px solid var(--sf)!important}
+/* 5.36: "Σ dışı" işareti olan sağdaki kalın çizgi Alışveriş ve HEDEFLER'de alta alındı (sağda çizgi yok) */
+.bol.alis.plan,.bol.bh.plan{border-right:1px solid var(--kenar)!important;border-bottom:5px solid var(--sf)!important}
+html.gr-kd .bol.alis.plan,html.gr-kd .bol.bh.plan{border-right:0!important}
+:root[data-theme="dark"] .bol.alis.plan,:root[data-theme="dark"] .bol.bh.plan{border-bottom-color:color-mix(in srgb,var(--sf) 55%,#fff)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bol.alis.plan,:root:not([data-theme="light"]) .bol.bh.plan{border-bottom-color:color-mix(in srgb,var(--sf) 55%,#fff)!important}}
 /* 5.25: kredi kartı limit / kalan */
 .kk-sat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;margin:10px 10px 4px}
 .kk-a{display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;box-sizing:border-box;padding:7px 11px;border-radius:12px;background:var(--kart);border:1px solid var(--kenar)}
@@ -1500,7 +1505,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.35';
+const SURUM='5.36';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
