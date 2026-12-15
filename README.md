@@ -7,6 +7,10 @@
 
 
 
+## 165 (15.12.2026) · Bütçe: kredi kartı limit / kalan (Bütçe & Hedef 5.25)
+- **KREDİ KARTI** bölümünün başlığının altında tek satır: **Toplam limit** (yazılır) · **Kalan** (= limit − işaretlenen harcamalar). Kalem işaretlendikçe ya da tutar değiştikçe kalan anında güncellenir; limit aşılırsa kırmızı. Altında ince doluluk çubuğu.
+- Limit bölümde saklanır ve yeni aya geçerken taşınır. Limit boşsa kalan "—".
+
 ## 164 (15.12.2026) · Bütçe: ödenmeyenler altta (Bütçe & Hedef 5.24)
 - Bütçe bölümlerinde **ödenmeyen (işaretlenmeyen) kalemler daima altta**, ödenenler üstte (mat görünümü korunur). Yeni eklenen kalem en altta açılır ve odaklanır. Hedef, Fındık ve Notlar'da tamamlananlar eskisi gibi altta.
 

@@ -1109,6 +1109,12 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.25: kredi kartı limit / kalan */
+.kk-sat{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin:2px 0 8px}
+.kk-a{display:flex;flex-direction:column;min-width:0;padding:6px 10px;border-radius:12px;background:var(--kart);border:1px solid var(--kenar)}
+.kk-a small{font-size:11.5px;color:var(--soluk);font-weight:600}.kk-a .inp{border:0;background:transparent;padding:0;height:26px;font:700 17px/1 system-ui,sans-serif;width:100%;min-width:0;box-shadow:none}
+.kk-k b{font:700 17px/26px system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums;color:var(--yesil)}.kk-k.eksi b{color:var(--kirmizi)}
+.kk-bar{grid-column:1/-1;height:5px;border-radius:9px;background:color-mix(in srgb,var(--soluk) 18%,transparent);overflow:hidden;margin-top:-2px}.kk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yesil),#e0a63a,var(--kirmizi));background-size:300% 100%;border-radius:inherit}
 /* 5.23: net durum, döviz, borçlar */
 .ak-net{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:9px 10px;border-radius:16px;background:var(--akk);border:1px solid var(--akc);color:var(--aky)}
 .ak-net span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}.ak-net small{font-size:11px;color:var(--akm)}.ak-net b{font:700 15px Georgia,serif;white-space:nowrap}.ak-net b em{font:600 10.5px system-ui,sans-serif;font-style:normal;color:var(--akm)}
@@ -1371,7 +1377,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.24';
+const SURUM='5.25';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1583,7 +1589,8 @@ addEventListener('scroll',()=>{if(ozetKucult._r)return;ozetKucult._r=requestAnim
 function toplamTazele(){
   const o=$('#ozet');if(o)o.outerHTML=ozetHtml();try{ozetKucult()}catch(e){}
   ay().bolumler.forEach(b=>{let it=0,io=0;b.kalemler.forEach(k=>{const t=N(k.tutar);it+=t;if(k.odendi)io+=t});
-    const x=document.getElementById('bo-'+b.id),y=document.getElementById('bt-'+b.id);if(x)x.textContent=T0(io);if(y)y.textContent=T0(it)});
+    const x=document.getElementById('bo-'+b.id),y=document.getElementById('bt-'+b.id);if(x)x.textContent=T0(io);if(y)y.textContent=T0(it);
+    const kk=document.getElementById('kk-'+b.id);if(kk&&N(b.limit)>0){const k=kkKalan(b,io);kk.textContent=T0(k);kk.parentNode.classList.toggle('eksi',k<0);const kb=document.getElementById('kkb-'+b.id);if(kb)kb.style.width=Math.max(0,Math.min(100,Math.round(io/N(b.limit)*100)))+'%'}});
 }
 /* Rastgele zikir & alıntı (bütçe her açıldığında yenilenir) */
 function rKay(t){try{const v=JSON.parse(localStorage.getItem('bh.rKay')||'{}')[t];return v==='hepsi'?'hepsi':'favori'}catch(e){return 'favori'}}
@@ -1627,6 +1634,13 @@ function butceHtml(){
   h+=maasHesapHtml();
   return h;
 }
+/* 5.25: Kredi kartı bölümü — başlığın altında tek satır: Toplam limit (girilir) · Kalan (= limit − işaretli harcamalar).
+   Limit bölümde saklanır, yeni aya geçerken taşınır. */
+const kkKalan=(b,io)=>N(b.limit)-io;
+function kkSatir(b,io){const k=kkKalan(b,io),y=N(b.limit)>0?Math.max(0,Math.min(100,Math.round(io/N(b.limit)*100))):0;
+  return '<div class="kk-sat"><label class="kk-a"><small>Toplam limit</small><input class="inp sag" inputmode="decimal" placeholder="0" value="'+esc(tl(b.limit))+'" onchange="A.kkLimit(\''+b.id+'\',this.value)" aria-label="Toplam kredi kartı limiti"></label>'+
+    '<span class="kk-a kk-k'+(N(b.limit)>0&&k<0?' eksi':'')+'"><small>Kalan</small><b id="kk-'+b.id+'">'+(N(b.limit)>0?T0(k):'—')+'</b></span>'+
+    (N(b.limit)>0?'<span class="kk-bar" aria-hidden="true"><i id="kkb-'+b.id+'" style="width:'+y+'%"></i></span>':'')+'</div>'}
 function bolumHtml(b){
   const bix=Math.max(0,ay().bolumler.indexOf(b));
   const plan=planMi(b),suz=b.suz||'hepsi';let it=0,io=0;
@@ -1634,7 +1648,7 @@ function bolumHtml(b){
   const kal=b.kalemler.filter(k=>suz==='hepsi'||(suz==='isaretli'?k.odendi:!k.odendi));
   return '<section class="bol '+(U.bRenk==='pastel'?'c-p'+(bix%12):(renk(b.ad)||'c-p'+(bix%12)))+(b.kapali?' kapali':'')+(plan?' plan':'')+'" data-bid="'+b.id+'"><div class="bol-bas" onclick="A.bolAc(\''+b.id+'\')"><span class="ok">▸</span><b class="bol-ad">'+esc(b.ad)+'</b>'+
     (plan?'<span class="rozet">plan</span>':'')+'<span class="bol-top"><b id="bo-'+b.id+'">'+T0(io)+'</b><i>/ <span id="bt-'+b.id+'">'+T0(it)+'</span></i></span></div>'+
-    '<div class="bol-ic"><div class="bol-arac"><button onclick="A.suz(\''+b.id+'\')" title="Süz">'+{hepsi:'Tümü',isaretli:'✓ İşaretli',isaretsiz:'○ İşaretsiz'}[suz]+'</button>'+
+    '<div class="bol-ic">'+(renk(b.ad)==='c-kredi'?kkSatir(b,io):'')+'<div class="bol-arac"><button onclick="A.suz(\''+b.id+'\')" title="Süz">'+{hepsi:'Tümü',isaretli:'✓ İşaretli',isaretsiz:'○ İşaretsiz'}[suz]+'</button>'+
     '<button onclick="A.hepsiIsaret(\''+b.id+'\')" title="Hepsini işaretle">✓ Hepsi</button><button onclick="A.isaretKaldir(\''+b.id+'\')" title="İşaretleri kaldır">☐ Kaldır</button>'+
     '<button class="sigma'+(plan?' dis':'')+'" onclick="A.bolPlan(\''+b.id+'\')" title="Genel toplama dahil mi?">'+(plan?'Σ dışı':'Σ dahil')+'</button>'+
     '<button onclick="A.bolMenu(\''+b.id+'\')" aria-label="Bölüm işlemleri">⋯</button></div>'+
@@ -2623,7 +2637,7 @@ const A={
     const a=ay(),ad=prompt('Yeni dönemin adı:\n(Bölümler ve kalemler kopyalanır; geçen ay ödenenler yeşil zeminle gösterilir.)',sonrakiAd(a.ad));
     if(ad==null)return;const ad2=ad.trim()||sonrakiAd(a.ad);
     if(D.aylar.some(x=>x.ad.toLocaleLowerCase('tr')===ad2.toLocaleLowerCase('tr'))&&!confirm('"'+ad2+'" adında dönem zaten var. Yine de eklensin mi?'))return;
-    const y={id:yid('A'),ad:ad2,maas:a.maas,bolumler:a.bolumler.map(b=>({id:yid('B'),ad:b.ad,kapali:b.kapali,plan:b.plan,kalemler:b.kalemler.map(k=>({id:yid('K'),ad:k.ad,tutar:k.tutar,odendi:false,yesil:!!k.odendi}))}))};
+    const y={id:yid('A'),ad:ad2,maas:a.maas,bolumler:a.bolumler.map(b=>({id:yid('B'),ad:b.ad,kapali:b.kapali,plan:b.plan,limit:b.limit,kalemler:b.kalemler.map(k=>({id:yid('K'),ad:k.ad,tutar:k.tutar,odendi:false,yesil:!!k.odendi}))}))};
     D.aylar.push(y);D.aktifAy=y.id;kaydet();ciz();toast(ad2+' oluşturuldu');
   },
   ayMenu:()=>sheet('<h3>'+esc(ay().ad)+'</h3><div class="liste"><button onclick="A.ayAd()"><svg class="ic"><use href="#i-kalem"/></svg>Dönemi yeniden adlandır</button><button onclick="A.yesilTemizle()"><svg class="ic"><use href="#i-temizle"/></svg>Yeşil zeminleri temizle</button>'+
@@ -3414,6 +3428,7 @@ function ntSeciciAc(ifade,degis){NTS.ifade=ifade;NTS.degis=degis;NTS.ara='';
 const NTA={
   /* 5.4: Kutucuk modu (Keep gibi) — metnin satırları onay kutusuna döner, metin alanı gizlenir; tekrar dokun = maddeler metne döner (tamamlananlar "✓ " ile) */
   zenToggle:()=>zenToggle(),
+  kkLimit:(bid,v)=>{const b=bol(bid);if(!b)return;const n=sayi(v);if(n===''||n<=0)delete b.limit;else b.limit=n;kaydet(true);const y=scrollY;ciz();scrollTo(0,y)},
   zkAc:(id,b)=>{const k=b.closest('.zk');if(!k)return;const ac=k.classList.toggle('kapali')===false;if(ac)ZK_AC.add(id);else ZK_AC.delete(id);b.setAttribute('aria-expanded',ac)},
   ntKapakSec:id=>{id=id||NOT.duz;if(!id)return;const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(f)ntKapakYukle(id,f)};i.click()},
   ntKapakSil:id=>{id=id||NOT.duz;if(!id||!confirm('Kapak resmi kaldırılsın mı?'))return;ntRDb('delete','not:'+id).then(()=>{if(NT_KAP[id])URL.revokeObjectURL(NT_KAP[id]);delete NT_KAP[id];const n=ntBul(id);if(n){delete n.kapak;kaydet(true)}ntKapakTazele(id);toast('Kapak resmi kaldırıldı')})},
