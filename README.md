@@ -7,6 +7,12 @@
 
 
 
+## 168 (15.12.2026) · Alışveriş kalemleri geniş, bağlantılar düzgün (Bütçe & Hedef 5.28)
+- **Alışveriş bölümü:** kalem adı alanı genişledi ve **3 satıra kadar** kayar (uzun ürün adları tam okunur); bağlantı çipi ve bağlantı düğmesi adın altında. Tutar sütunu daraltıldı, iç boşluklar azaltıldı (400 px'te ad sütunu 165 → 213 px).
+- **Kalın renk çizgisi** Alışveriş bölümünde soldan **alta** alındı.
+- **Bağlantılar:** site koruma sayfasının başlığı ("Just a moment…", "Access Denied"…) artık ürün adı olarak yazılmaz; adres de ad olmaz. Paylaşılan metinde bağlantının yanındaki yazı (ör. "Kazak … https://ty.gl/x") ürün adı olur, yoksa site adı. Var olan bu tür bozuk adlar açılışta site adıyla düzeltilir.
+- **Bölüm araç satırı** sığsın diye simge: Tümü · ☑ (hepsini işaretle) · ☐ (işaretleri kaldır) · Σ / Σ dışı · ⋯ (uzun basınca açıklama).
+
 ## 167 (15.12.2026) · Bütçe: maaş tutarı kesilmiyor (Bütçe & Hedef 5.27)
 - **Kök neden:** Karadeniz temasında Gelir / Maaş tutarının yazısı sabit 30 px'ti; telefon yazı boyutu büyükken ya da tutar uzunken kutuya sığmayıp kesiliyordu ("85.70").
 - Artık tutar **kutuya sığana kadar yazı küçülür** (en az 14 px); yazdıkça ve ekran döndükçe yeniden ölçülür. Dar ekranda "Gelir / Maaş" etiketi iki satıra iner, simge küçülür. Bütün temalarda geçerli.

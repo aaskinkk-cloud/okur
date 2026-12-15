@@ -1111,6 +1111,19 @@ html.nt-sekme .ust-grup>.nt-ara-b i{top:5px;right:5px;width:8px;height:8px}
 html.gr-kd.nt-sekme .ust-grup{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.92)}
 html.gr-kd.nt-sekme .ust-grup>.ib{color:#1f2a24!important}
 html.nt-sekme header.top{gap:6px}
+/* 5.28: Alışveriş kalemi — ad geniş, 3 satıra kadar kayar; bağlantı altta */
+.bol.alis .kalem.kb,html.gr-kd .bol.alis .kalem.kb{grid-template-columns:14px minmax(0,1fr) auto 30px 16px!important;align-items:start;padding-top:6px;padding-bottom:6px}
+.bol.alis .kalem.kb>.tut,.bol.alis .kalem.kb>.ck,.bol.alis .kalem.kb>.x{margin-top:4px}
+.bol.alis .kalem.kb>.tutar{width:4.2em!important;min-width:0!important;max-width:4.2em;margin-top:2px;padding-left:2px;padding-right:2px}
+.kad-t{display:block;width:100%;resize:none;overflow:hidden;line-height:1.3;min-height:0;height:auto;padding:4px 6px;font:inherit;white-space:pre-wrap;word-break:break-word;background:transparent}
+.kad-l{display:flex;align-items:center;gap:6px;min-width:0;margin:1px 0 0 4px}.kad-l .klnk{margin:0;flex:0 1 auto}
+.kad-l .klb{width:auto;height:22px;padding:0 6px;gap:4px;display:inline-flex;align-items:center;font:600 11px system-ui,sans-serif;opacity:.75}.kad-l .klb span{white-space:nowrap}
+/* Alışveriş bölümü: kalın renk çizgisi solda değil altta */
+html.gr-kd .bol.alis::before{top:auto;bottom:0;left:0;right:0;width:auto;height:6px}
+html.gr-kd .bol.alis .bol-bas{padding-left:12px}
+html.gr-kd .bol.alis .bol-ic{margin:0 6px 12px 6px}
+.bol.alis .kalem.kb{padding-left:2px!important;padding-right:4px!important}
+.bol.alis{border-left-width:1px!important;border-bottom:5px solid var(--sf)!important}
 /* 5.25: kredi kartı limit / kalan */
 .kk-sat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;margin:10px 10px 4px}
 .kk-a{display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;box-sizing:border-box;padding:7px 11px;border-radius:12px;background:var(--kart);border:1px solid var(--kenar)}
@@ -1380,7 +1393,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.27';
+const SURUM='5.28';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1503,12 +1516,17 @@ function ciz(){try{document.documentElement.classList.toggle('nt-sekme',U.tab===
   if(U.tab==='sifre'){sifreCiz();return}
   const f={butce:butceHtml,findik:findikHtml,hedef:hedefHtml,dugun:dugunHtml,zikir:zikirHtml,alinti:alintiHtml,notlar:notlarHtml}[U.tab]||butceHtml;
   $('#v').innerHTML=f()+'<div class="surum">Bütçe &amp; Hedef · sürüm '+SURUM+'</div>';
-  try{ozetKucult()}catch(e){}try{sigdirHepsi()}catch(e){}
+  try{ozetKucult()}catch(e){}try{sigdirHepsi()}catch(e){}try{document.querySelectorAll('textarea.kad-t').forEach(kadBoy)}catch(e){}
 }
 /* 5.27: kök neden — bazı temalarda (Karadeniz) tutar kutusunun yazısı sabit büyük (30 px); uzun tutar kutuya sığmayıp kesiliyordu.
    Artık tutar kutuya sığana kadar yazı küçülür (en az 14 px); yazdıkça ve ekran döndükçe yeniden ölçülür. */
 function sigdir(el){if(!el||!el.isConnected)return;el.style.removeProperty('font-size');let fs=parseFloat(getComputedStyle(el).fontSize)||18,n=0;
   while(el.scrollWidth>el.clientWidth+1&&fs>14&&n++<40){fs-=1;el.style.setProperty('font-size',fs+'px','important')}}
+/* 5.28: alışveriş kalem adı yüksekliği içeriğe göre (en çok 3 satır) */
+function alisAdOnar(){let d=0;(D.aylar||[]).forEach(a=>(a.bolumler||[]).forEach(b=>(b.kalemler||[]).forEach(k=>{const ad=String(k.ad||'').trim();
+  if(k.link&&(/^https?:\/\//i.test(ad)||/^(just a moment|attention required|access denied|bir dakika)/i.test(ad))){k.ad=ulSite(k.link)||'';d=1}})));if(d)kaydet(true)}
+setTimeout(()=>{try{alisAdOnar();if(U.tab==='butce')ciz()}catch(e){}},0);
+function kadBoy(t){t.style.height='auto';const lh=parseFloat(getComputedStyle(t).lineHeight)||20;t.style.height=Math.min(t.scrollHeight,Math.ceil(lh*3)+6)+'px';t.style.overflowY=t.scrollHeight>lh*3+8?'auto':'hidden'}
 function sigdirHepsi(){document.querySelectorAll('.donem-maas input').forEach(sigdir)}
 document.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('.donem-maas input'))sigdir(e.target)});
 window.addEventListener('resize',()=>{try{sigdirHepsi()}catch(e){}});
@@ -1656,11 +1674,11 @@ function bolumHtml(b){
   const plan=planMi(b),suz=b.suz||'hepsi';let it=0,io=0;
   b.kalemler.forEach(k=>{const t=N(k.tutar);it+=t;if(k.odendi)io+=t});
   const kal=b.kalemler.filter(k=>suz==='hepsi'||(suz==='isaretli'?k.odendi:!k.odendi));
-  return '<section class="bol '+(U.bRenk==='pastel'?'c-p'+(bix%12):(renk(b.ad)||'c-p'+(bix%12)))+(b.kapali?' kapali':'')+(plan?' plan':'')+'" data-bid="'+b.id+'"><div class="bol-bas" onclick="A.bolAc(\''+b.id+'\')"><span class="ok">▸</span><b class="bol-ad">'+esc(b.ad)+'</b>'+
+  return '<section class="bol '+(U.bRenk==='pastel'?'c-p'+(bix%12):(renk(b.ad)||'c-p'+(bix%12)))+(b.kapali?' kapali':'')+(plan?' plan':'')+(alisMi(b)?' alis':'')+'" data-bid="'+b.id+'"><div class="bol-bas" onclick="A.bolAc(\''+b.id+'\')"><span class="ok">▸</span><b class="bol-ad">'+esc(b.ad)+'</b>'+
     (plan?'<span class="rozet">plan</span>':'')+'<span class="bol-top"><b id="bo-'+b.id+'">'+T0(io)+'</b><i>/ <span id="bt-'+b.id+'">'+T0(it)+'</span></i></span></div>'+
     '<div class="bol-ic">'+(renk(b.ad)==='c-kredi'?kkSatir(b,io):'')+'<div class="bol-arac"><button onclick="A.suz(\''+b.id+'\')" title="Süz">'+{hepsi:'Tümü',isaretli:'✓ İşaretli',isaretsiz:'○ İşaretsiz'}[suz]+'</button>'+
-    '<button onclick="A.hepsiIsaret(\''+b.id+'\')" title="Hepsini işaretle">✓ Hepsi</button><button onclick="A.isaretKaldir(\''+b.id+'\')" title="İşaretleri kaldır">☐ Kaldır</button>'+
-    '<button class="sigma'+(plan?' dis':'')+'" onclick="A.bolPlan(\''+b.id+'\')" title="Genel toplama dahil mi?">'+(plan?'Σ dışı':'Σ dahil')+'</button>'+
+    '<button onclick="A.hepsiIsaret(\''+b.id+'\')" title="Hepsini işaretle" aria-label="Hepsini işaretle">☑</button><button onclick="A.isaretKaldir(\''+b.id+'\')" title="İşaretleri kaldır" aria-label="İşaretleri kaldır">☐</button>'+
+    '<button class="sigma'+(plan?' dis':'')+'" onclick="A.bolPlan(\''+b.id+'\')" title="Genel toplama '+(plan?'dahil değil':'dahil')+' — dokun: değiştir" aria-label="Genel toplama '+(plan?'dahil değil':'dahil')+'">'+(plan?'Σ dışı':'Σ')+'</button>'+
     '<button onclick="A.bolMenu(\''+b.id+'\')" aria-label="Bölüm işlemleri">⋯</button></div>'+
     (altaAl(kal,k=>!k.odendi).map(k=>kalemHtml(b,k))   /* 5.24: Bütçe'de ödenmeyenler (işaretlenmeyenler) daima altta */.join('')||'<div class="bos">'+(b.kalemler.length?'Süzgece uyan kalem yok':'Kalem yok')+'</div>')+
     (alisMi(b)?'<div class="hk-ekler"><button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button><button class="ekle ul-ekle" onclick="A.kLink(\''+b.id+'\')"><svg class="ic"><use href="#i-link"/></svg>Link ekle</button></div>':'<button class="ekle" onclick="A.kalemEkle(\''+b.id+'\')">+ Kalem ekle</button>')+'</div></section>';
@@ -1670,7 +1688,8 @@ function bolumHtml(b){
 const altaAl=(l,f)=>l.filter(x=>!f(x)).concat(l.filter(f));
 function kalemHtml(b,k){
   return '<div class="kalem kb'+(k.odendi?' odendi':'')+(k.yesil?' yesil':'')+'" id="k-'+k.id+'" data-kid="'+k.id+'"><button class="tut" data-bid="'+b.id+'" data-kid="'+k.id+'" aria-label="Taşı: sürükle ya da dokun">⋮⋮</button>'+
-    (alisMi(b)?'<span class="kad"><span class="kad-s">'+(k.link&&k.gorsel?'<a class="kimg" href="'+esc(k.link)+'" target="_blank" rel="noopener" aria-label="Ürün sayfasını aç"><img src="'+esc(k.gorsel)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>':'')+'<input class="hc ad" value="'+esc(k.ad)+'" placeholder="Kalem adı" onchange="A.kalemYaz(\''+b.id+'\',\''+k.id+'\',\'ad\',this.value)"><button class="klb'+(k.link?' on':'')+'" onclick="A.kLink(\''+b.id+'\',\''+k.id+'\')" aria-label="Bağlantı" title="Bağlantı"><svg class="ic"><use href="#i-link"/></svg></button></span>'+(k.link?'<a class="klnk" href="'+esc(k.link)+'" target="_blank" rel="noopener">'+esc(ulSite(k.link)||'bağlantı')+' ↗</a>':'')+'</span>':
+    (alisMi(b)?'<span class="kad"><span class="kad-s">'+(k.link&&k.gorsel?'<a class="kimg" href="'+esc(k.link)+'" target="_blank" rel="noopener" aria-label="Ürün sayfasını aç"><img src="'+esc(k.gorsel)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>':'')+'<textarea class="hc ad kad-t" rows="1" placeholder="Kalem adı" enterkeyhint="done" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur()}" oninput="kadBoy(this)" onchange="A.kalemYaz(\''+b.id+'\',\''+k.id+'\',\'ad\',this.value.replace(/\\s+/g,\' \').trim())">'+esc(k.ad)+'</textarea></span>'+
+      '<span class="kad-l">'+(k.link?'<a class="klnk" href="'+esc(k.link)+'" target="_blank" rel="noopener">'+esc(ulSite(k.link)||'bağlantı')+' ↗</a>':'')+'<button class="klb'+(k.link?' on':'')+'" onclick="A.kLink(\''+b.id+'\',\''+k.id+'\')" aria-label="'+(k.link?'Bağlantıyı düzenle':'Bağlantı ekle')+'" title="Bağlantı"><svg class="ic"><use href="#i-link"/></svg>'+(k.link?'':'<span>bağlantı</span>')+'</button></span></span>':
     '<input class="hc ad" value="'+esc(k.ad)+'" placeholder="Kalem adı" onchange="A.kalemYaz(\''+b.id+'\',\''+k.id+'\',\'ad\',this.value)">')+
     '<input class="hc tutar" inputmode="decimal" value="'+esc(tl(k.tutar))+'" placeholder="0" onchange="A.kalemYaz(\''+b.id+'\',\''+k.id+'\',\'tutar\',this.value,this)">'+
     '<input type="checkbox" class="ck" aria-label="Ödendi"'+(k.odendi?' checked':'')+' onchange="A.isaret(\''+b.id+'\',\''+k.id+'\',this.checked)">'+
@@ -1802,6 +1821,8 @@ function ulCoz(html,u){const d=new DOMParser().parseFromString(html||'','text/ht
   if(fiyat==='')fiyat=ulFiyat(m('meta[property="product:price:amount"]')||m('meta[property="og:price:amount"]')||m('meta[itemprop="price"]')||m('[itemprop="price"]'),1);
   if(fiyat===''){const r=/"(?:discountedPrice|sellingPrice|salePrice|finalPrice|currentPrice|price)"\s*:\s*\{?\s*(?:"(?:value|amount|sellingPrice|discountedPrice)"\s*:\s*)?"?(\d[\d.,]*)/i.exec(html||'');if(r)fiyat=ulFiyat(r[1],1)}
   ad=String(ad).replace(/\s+/g,' ').trim().replace(/\s*[|\-–—:]\s*(Trendyol|Hepsiburada|Amazon(\.com)?(\.tr)?|n11(\.com)?|Çiçeksepeti|Teknosa|MediaMarkt|Vatan Bilgisayar|Koçtaş|IKEA|Decathlon|Pazarama|Boyner|LC Waikiki|Migros|A101|Bim|Şok)\b.*$/i,'').replace(/^(Fiyatı|Fiyat)\s*[,:-]\s*/i,'').slice(0,160);
+  /* 5.28: koruma/robot sayfası başlığı ("Just a moment…", "Access Denied", "Attention Required"…) ürün adı sayılmaz */
+  if(/^(just a moment|attention required|access denied|forbidden|bir dakika|lütfen bekleyin|erişim engellendi|robot|captcha|security check|güvenlik kontrolü|404|page not found|sayfa bulunamadı)/i.test(ad)||/^https?:\/\//i.test(ad))ad='';
   if(gorsel){try{gorsel=new URL(gorsel,u).href}catch(e){gorsel=''}}
   return {ad,fiyat:fiyat===''?'':Math.round(fiyat*100)/100,gorsel}}
 function ulAg(u,w){return new Promise((ok,no)=>{let tok;try{tok=w?OkurAndroid.urunBaslaW(u):OkurAndroid.urunBasla(u)}catch(e){no(e);return}const bas=Date.now();
@@ -1970,10 +1991,13 @@ function klAc(bid,kid){KL.bid=bid;KL.kid=kid||null;const k=kid?bol(bid).kalemler
 function klOn(){const e=$('#klOn');if(!e)return;const u=ulUrl(($('#klUrl')||{}).value);e.innerHTML=u?'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(ulSite(u))+'&sz=32" alt="" onerror="this.remove()"><b>'+esc(ulSite(u))+'</b><small>dokun = aç ↗</small></a>':'<small>Bağlantıyı yapıştır; alan adı burada görünür.</small>'}
 async function klKaydet(){const u=ulUrl(($('#klUrl')||{}).value);if(!u){toast('Geçerli bir bağlantı gerekli');return}const b=bol(KL.bid);if(!b)return;
   let k=KL.kid?b.kalemler.find(x=>x.id===KL.kid):null;if(!k){k={id:yid('K'),ad:'',tutar:'',odendi:false,yesil:false};b.kalemler.push(k);b.kapali=false}
-  const deg=k.link!==u;k.link=u;if(!String(k.ad||'').trim())k.ad=ulSite(u);if(deg){delete k.gorsel}kaydet();kapat();ciz();
+  /* 5.28: paylaşılan metinde bağlantının yanındaki yazı ürün adı olur ("Kazak … https://ty.gl/x"); ad bir adresse ya da robot başlığıysa düzeltilir */
+  const ham=String(($('#klUrl')||{}).value||''),yazi=ham.replace(/https?:\/\/[^\s<>"'“”]+/ig,' ').replace(/\s+/g,' ').trim().replace(/^[-–—:|,]+|[-–—:|,]+$/g,'').trim();
+  const kotuAd=a=>!String(a||'').trim()||/^https?:\/\//i.test(String(a).trim())||/^(just a moment|attention required|access denied|bir dakika)/i.test(String(a).trim());
+  const deg=k.link!==u;k.link=u;if(kotuAd(k.ad))k.ad=yazi.length>2&&yazi.length<160?yazi:ulSite(u);if(deg){delete k.gorsel}kaydet();kapat();ciz();
   if(!ulOto()){toast('Bağlantı kaydedildi · görsel ve fiyat Android uygulamasında otomatik alınır');return}
   toast('Ürün bilgileri alınıyor…');
-  try{const v=await ulBilgi(u),al=[];if(v.ad&&(k.ad===ulSite(u)||!String(k.ad||'').trim())){k.ad=v.ad;al.push('ad')}
+  try{const v=await ulBilgi(u),al=[];if(v.ad&&(k.ad===ulSite(u)||kotuAd(k.ad))){k.ad=v.ad;al.push('ad')}
     if(v.gorsel){k.gorsel=v.gorsel;al.push('görsel')}if(v.fiyat!==''&&(k.tutar===''||k.tutar==null)){k.tutar=v.fiyat;al.push('fiyat')}
     if(v.url&&/^https?:\/\/(ty\.gl|hb\.gl|amzn\.to|a\.co|tinyurl|bit\.ly|app\.|link\.)/i.test(u))k.link=v.url;
     kaydet();ciz();toast(al.length?'Alındı: '+al.join(', '):'Bu sayfadan bilgi okunamadı · elle yazabilirsin')}
