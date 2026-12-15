@@ -1430,7 +1430,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.29';
+const SURUM='5.30';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2233,7 +2233,16 @@ const BK_A={
    Varsayılan: genel toplama dahil değil (Σ dışı) — aynı borç Bütçe'de ayrıca kalem olarak varsa iki kez sayılmasın. */
 const BH_TIP=[['altin','Altın'],['doviz','Döviz'],['borc','Borç ödemesi'],['urun','Ürün']];
 function bhRef(r){if(r.tip==='altin')return akD().kayit.find(x=>x.id===r.ref);if(r.tip==='borc')return brL().find(x=>x.id===r.ref);if(r.tip==='urun')return D.hedefler.find(x=>x.id===r.ref);return r}
-function bhL(a){a=a||ay();if(!Array.isArray(a.hedefler))a.hedefler=[];const l=a.hedefler.filter(r=>r&&r.tip&&bhRef(r));if(l.length!==a.hedefler.length)a.hedefler=l;return a.hedefler}
+function bhKayitli(a){a=a||ay();if(!Array.isArray(a.hedefler))a.hedefler=[];const l=a.hedefler.filter(r=>r&&r.tip&&bhRef(r));if(l.length!==a.hedefler.length)a.hedefler=l;return a.hedefler}
+/* 5.30: Birikimlerim (Aylık Takip altın kayıtları) ve Borçlarım kendiliğinden gelir — dönemin ayına göre (dönem adı "Aralık 2026" → 2026-12; okunamazsa bugünün ayı).
+   Borç: son ödeme tarihi o ayda olanlar; dönem bu aysa önceki aylardan gecikmiş ödenmemişler de. Bu satırlar saklanmaz (kayıtlar kendi sayfalarında);
+   "kaldır" yalnız bu dönemde gizler (a.bhGizli). Elle eklenenler (a.hedefler) aynen kalır, aynı kayıt iki kez görünmez. */
+function bhDonemAy(a){const m=/^\s*(\S+)\s+(\d{4})/.exec(String(a.ad||'')),i=m?AK_AY.findIndex(x=>x.toLocaleLowerCase('tr')===m[1].toLocaleLowerCase('tr')):-1;return i>=0?m[2]+'-'+String(i+1).padStart(2,'0'):bugunISO().slice(0,7)}
+function bhOto(a){const ak=bhDonemAy(a),bu=bugunISO().slice(0,7),giz=new Set(a.bhGizli||[]),o=[];
+  akD().kayit.filter(x=>x.ay===ak).forEach(x=>o.push({id:'o'+x.id,tip:'altin',ref:x.id,oto:1}));
+  brL().filter(b=>{const v=(b.vade||'').slice(0,7);return v===ak||(ak===bu&&!b.odendi&&v&&v<ak)}).sort((x,y)=>(x.vade||'')<(y.vade||'')?-1:1).forEach(b=>o.push({id:'o'+b.id,tip:'borc',ref:b.id,oto:1}));
+  return o.filter(r=>!giz.has(r.ref))}
+function bhL(a){a=a||ay();const k=bhKayitli(a),v=new Set(k.map(r=>r.ref).filter(Boolean));return k.concat(bhOto(a).filter(r=>!v.has(r.ref)))}
 const bhTamam=r=>{const x=bhRef(r);if(!x)return false;return r.tip==='altin'?x.durum==='alindi':r.tip==='borc'?!!x.odendi:r.tip==='urun'?!!x.alindi:r.durum==='alindi'};
 const bhGitAd={altin:'Birikimlerim · Aylık Takip',doviz:'Birikimlerim · Döviz',borc:'Borçlarım',urun:'Hedeflerim'};
 function bhBilgi(r){const x=bhRef(r),t=bhTamam(r);let ad='',alt='',tut=0,ik='';
@@ -2299,7 +2308,7 @@ const BH_A={
     else if(BH.tip==='doviz'){const d=dvD(),m=sayi(($('#bhMik')||{}).value)||0,r=N(d.kur[BH.dv]);t=m*r;var_=r>0;alt=tl(m||0)+' × '+(r?tl(r):'?')+(d.kurKaynak?'<br>Truncgil · '+esc(String(d.kurKaynak).slice(11,16)):'')}
     else if(BH.tip==='borc'){const s=$('#bhBorc'),b=s&&brL().find(x=>x.id===s.value);t=b?N(b.tutar):0;alt=b&&b.tk?'taksit '+b.tk:''}
     k.innerHTML='<span><small>'+(BH.tip==='borc'?'Tutar':'Bugünkü kurla tutar')+'</small><b>'+(var_?(BH.tip==='borc'?'':'≈ ')+T0(t)+' TL':'kur yok')+'</b></span><span class="bh-k-a">'+alt+'</span>'},
-  bhKaydet:()=>{const a=ay(),L=bhL(a),t=BH.tip;let r=null;
+  bhKaydet:()=>{const a=ay(),L=bhKayitli(a),t=BH.tip;let r=null;
     if(t==='altin'){const ad=Math.max(1,parseInt(($('#bhAdet')||{}).value,10)||1),ayK=($('#bhAy')||{}).value||akAyK(new Date()),x={id:yid('AK'),ay:ayK,tur:U.akTur||'ceyrek',adet:ad,durum:'plan',not:'Bütçe hedefi'};
       akD().kayit.push(x);r={id:yid('BH'),tip:'altin',ref:x.id}}
     else if(t==='doviz'){const m=sayi(($('#bhMik')||{}).value);if(m===''||m<=0){toast('Miktar yaz');const i=$('#bhMik');if(i)i.focus();return}r={id:yid('BH'),tip:'doviz',cins:BH.dv,miktar:m,durum:'plan'}}
@@ -2323,7 +2332,7 @@ const BH_A={
   bhMenu:id=>{const r=bhL().find(x=>x.id===id);if(!r)return;const b=bhBilgi(r);
     sheet('<h3>'+b.ad.replace(/<[^>]+>/g,'')+'</h3><div class="liste"><button onclick="A.bhDuz(\''+id+'\')"><svg class="ic"><use href="#i-kalem"/></svg>Düzenle</button>'+
       '<button onclick="A.bhGit(\''+id+'\')">→ '+bhGitAd[r.tip]+'</button>'+
-      '<button class="tehlike" style="color:var(--kirmizi)" onclick="A.bhKaldir(\''+id+'\')"><svg class="ic"><use href="#i-sil"/></svg>HEDEFLER\'den kaldır</button></div>')},
+      '<button class="tehlike" style="color:var(--kirmizi)" onclick="A.bhKaldir(\''+id+'\')"><svg class="ic"><use href="#i-sil"/></svg>'+(r.oto?'Bu dönemde gizle':'HEDEFLER\'den kaldır')+'</button></div>')},
   bhDuz:id=>{const r=bhL().find(x=>x.id===id);if(!r)return;
     if(r.tip==='altin')return akDuzSheet(r.ref);if(r.tip==='borc')return brSheet(r.ref);if(r.tip==='urun')return hvForm(r.ref);
     const dv=DV_TUR.find(z=>z[0]===r.cins)||DV_TUR[0];
@@ -2332,6 +2341,7 @@ const BH_A={
   bhDvKaydet:id=>{const r=bhL().find(x=>x.id===id);if(!r)return;const m=sayi(($('#bhDM')||{}).value);if(m===''||m<=0){toast('Miktar yaz');return}
     if(bhTamam(r)){const d=dvD();d.miktar[r.cins]=Math.max(0,N(d.miktar[r.cins])-N(r.miktar)+m)}r.miktar=m;kaydet(true);kapat();const y=scrollY;ciz();scrollTo(0,y);toast('Kaydedildi')},
   bhKaldir:id=>{const a=ay(),r=bhL(a).find(x=>x.id===id);if(!r)return;const t=bhTamam(r);
+    if(r.oto){if(!confirm('Bu dönemin HEDEFLER listesinde gizlensin mi?\n'+(r.tip==='altin'?'Aylık Takip':'Borçlarım')+'\'taki kayıt kalır.'))return;a.bhGizli=(a.bhGizli||[]).concat(r.ref);kaydet(true);kapat();const y=scrollY;ciz();scrollTo(0,y);toast('Gizlendi');return}
     const not=r.tip==='altin'?(t?'Kumbaradaki alım kaydı kalır.':'Aylık Takip\'teki plan da silinir.'):r.tip==='doviz'?(t?'Döviz miktarı değişmez.':''):(r.tip==='borc'?'Borçlarım\'daki kayıt kalır.':'Hedeflerim\'deki kayıt kalır.');
     if(!confirm('HEDEFLER\'den kaldırılsın mı?'+(not?'\n'+not:'')))return;
     if(r.tip==='altin'&&!t){const k=akD();k.kayit=k.kayit.filter(z=>z.id!==r.ref)}
@@ -2824,7 +2834,7 @@ const A={
     if(D.aylar.some(x=>x.ad.toLocaleLowerCase('tr')===ad2.toLocaleLowerCase('tr'))&&!confirm('"'+ad2+'" adında dönem zaten var. Yine de eklensin mi?'))return;
     const y={id:yid('A'),ad:ad2,maas:a.maas,bolumler:a.bolumler.map(b=>({id:yid('B'),ad:b.ad,kapali:b.kapali,plan:b.plan,limit:b.limit,kalemler:b.kalemler.map(k=>({id:yid('K'),ad:k.ad,tutar:k.tutar,odendi:false,yesil:!!k.odendi}))}))};
     /* 5.29: HEDEFLER'de tamamlanmayanlar yeni döneme geçer; tamamlananlar eski dönemde kalır */
-    const bhE=bhL(a);y.hedefler=bhE.filter(r=>!bhTamam(r));a.hedefler=bhE.filter(bhTamam);y.bhSigma=a.bhSigma;y.bhKapali=a.bhKapali;
+    const bhE=bhKayitli(a);y.hedefler=bhE.filter(r=>!bhTamam(r));a.hedefler=bhE.filter(bhTamam);y.bhSigma=a.bhSigma;y.bhKapali=a.bhKapali;
     D.aylar.push(y);D.aktifAy=y.id;kaydet();ciz();toast(ad2+' oluşturuldu');
   },
   ayMenu:()=>sheet('<h3>'+esc(ay().ad)+'</h3><div class="liste"><button onclick="A.ayAd()"><svg class="ic"><use href="#i-kalem"/></svg>Dönemi yeniden adlandır</button><button onclick="A.yesilTemizle()"><svg class="ic"><use href="#i-temizle"/></svg>Yeşil zeminleri temizle</button>'+

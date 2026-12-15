@@ -7,6 +7,12 @@
 
 
 
+## 170 (15.12.2026) · HEDEFLER'e Birikimlerim ve Borçlarım kendiliğinden gelir (Bütçe & Hedef 5.30)
+- Bütçe › HEDEFLER bölümü artık elle eklemeden doldurulur: **Aylık Takip'teki altın kayıtları** (Alacaklarım + Aldıklarım) ve **son ödeme tarihi o ayda olan borçlar** dönemin ayına göre (dönem adı "Aralık 2026" → Aralık) kendiliğinden görünür. İçinde bulunulan dönemde önceki aylardan **gecikmiş ödenmemiş borçlar** da gelir.
+- Bu satırlar kayıtların kendisidir (ayrı kopya yok): ✓ ile Alındı / Ödendi olur, kendi sayfalarında yapılan değişiklik yansır. Aynı kayıt elle de eklendiyse bir kez görünür.
+- Otomatik satırda menü "Bu dönemde gizle" der: yalnız bu dönemin listesinden gizler, kayıt kendi sayfasında kalır.
+- Döviz'de tarihli kayıt olmadığı için döviz hedefleri yine "+ Hedef ekle" ile eklenir.
+
 ## 169 (15.12.2026) · Bütçe › HEDEFLER bağlantılı bölüm (Bütçe & Hedef 5.29)
 - Bütçe'nin altında yeni **HEDEFLER** bölümü (açılır-kapanır): Planlanan · Gerçekleşen · Kalan özeti, **Tümü / Altın / Döviz / Borç / Ürün** süzgeci.
 - **Tek kayıt, iki görünüm:** satırlar Birikimlerim, Borçlarım ve Hedeflerim kayıtlarına bağlı. ✓ işaretleyince ilgili yere işlenir: altın → Aylık Takip'te "Alındı", kumbaraya eklenir, o günün fiyatı yazılır; döviz → döviz miktarı artar; borç → Borçlarım'da "Ödendi"; ürün → Hedeflerim'de "Alındı". İşaret kaldırılınca hepsi geri alınır; oralarda yapılan değişiklik buraya yansır.
