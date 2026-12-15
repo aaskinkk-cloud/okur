@@ -7,6 +7,11 @@
 
 
 
+## 172 (15.12.2026) · HEDEFLER'de seçili ayın altın alımları ve ay sonu toplamı (Bütçe & Hedef 5.32)
+- Bütçe'de dönem (ör. Aralık 2026) seçilince HEDEFLER'de **"Aralık 2026'da alınan altın"** kutusu: o ay Aylık Takip'te "Alındı" işaretli altınlar tek tek (adet × tür, tarih, birim fiyat, gram) ve **ay sonu toplam** (gr · ≈ TL). Kasım seçilince Kasım alımları ve Kasım sonu toplamı görünür.
+- Altın kutusu da seçili ayın sonundaki toplamı gösterir (bu ay +… gr).
+- Ay sonu toplamı = bugünkü kumbara − o aydan sonra alınanlar; kumbaradaki hızlı +/- ile girilenler tarihsiz olduğu için her ayın toplamında sayılır.
+
 ## 171 (15.12.2026) · HEDEFLER'de Altın · Döviz · Borç toplamları (Bütçe & Hedef 5.31)
 - Bütçe › HEDEFLER'in üstünde her dönemde üç ayrı kutu: **Altın** (kumbaradaki toplam has gram, ≈ TL, o ay alınan), **Döviz** (toplam TL, $ € £ miktarları), **Borç** (kalan toplam borç, ödeme sayısı, o ay ödenecek + gecikmiş). Dokununca ilgili sayfa açılır.
 - Aylık Takip'teki tek tek altın kayıtları artık HEDEFLER listesine kendiliğinden gelmez (elle eklenenler kalır). Borçlarım'daki o ayın ödemeleri gelmeye devam eder.

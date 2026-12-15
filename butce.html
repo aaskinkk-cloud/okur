@@ -1228,6 +1228,11 @@ html.gr-kd .bol.bh .ak{--akz:#fbf5e6;--akk:#fffaf0;--akg:#c9a043;--akd:#8a6a1f;-
 .bh-d small{font-size:11.5px;font-weight:700;color:var(--akm)}.bh-d b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-variant-numeric:tabular-nums}.bh-d em{font-style:normal;font-size:11px;line-height:1.3;color:var(--akm);overflow-wrap:anywhere;max-width:100%}
 .bh-d.al{background:linear-gradient(160deg,#fff6d6,#f6e3ad);border-color:#e6cf8f}.bh-d.al b{color:#7a5a12}.bh-d.dv{background:linear-gradient(160deg,#eef6f0,#dcebe1);border-color:#c6dccd}.bh-d.dv b{color:#2f5a40}.bh-d.br{background:linear-gradient(160deg,#fdf0ec,#f6dcd5);border-color:#ebc3b8}.bh-d.br b{color:#9c3a28}
 :root[data-theme="dark"] .bh-d{filter:brightness(.82)}html.gr-kd .bol.bh .bh-d{filter:none}
+.bh-aa{margin:0 0 10px;padding:8px 10px;border-radius:13px;background:linear-gradient(160deg,#fffaea,#f8ecc6);border:1px solid #e6cf8f;color:#3d3020;font-family:system-ui,sans-serif}
+.bh-aa-b,.bh-aa-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bh-aa-b b{font-size:13.5px}.bh-aa-b span{font-weight:700;color:#7a5a12;white-space:nowrap}
+.bh-aa-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e2cf98}.bh-aa-r .ak-coin{flex:none;transform:scale(.8);margin:-3px -2px}.bh-aa-r span{flex:1;min-width:0;display:flex;flex-direction:column}.bh-aa-r b{font-size:14px}.bh-aa-r small{font-size:11.5px;color:#8a7650}.bh-aa-r i{font-style:normal;font-weight:700;white-space:nowrap;color:#7a5a12}
+.bh-aa-y{font-size:12.5px;color:#8a7650;padding:6px 0;border-bottom:1px dashed #e2cf98}.bh-aa-t{padding-top:6px}.bh-aa-t span{font-size:12.5px;color:#8a7650}.bh-aa-t b{font-size:14px;text-align:right}
+:root[data-theme="dark"] .bh-aa{filter:brightness(.85)}html.gr-kd .bol.bh .bh-aa{filter:none}
 .bh-alt{display:flex;align-items:center;gap:8px;margin-top:6px;border-top:1px solid color-mix(in srgb,var(--sf) 22%,transparent)}.bol.bh .bh-alt .bh-ekle{flex:1;border-top:0;margin:0}
 .bh-alt .sigma{flex:none;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--akc);background:var(--akk);color:var(--sf);font:700 13px system-ui,sans-serif}.bh-alt .sigma.dis{color:var(--akm);border-style:dashed}
 .ak-form{display:flex;flex-direction:column;gap:8px}
@@ -1435,7 +1440,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.31';
+const SURUM='5.32';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2262,9 +2267,18 @@ function bhBilgi(r){const x=bhRef(r),t=bhTamam(r);let ad='',alt='',tut=0,ik='';
     ik=x.gorsel?'<span class="bh-img" aria-hidden="true"><img src="'+esc(x.gorsel)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>':'<span class="bh-tar bh-u" aria-hidden="true">◎</span>'}
   return {ad,alt,tut,ik,t}}
 /* 5.31: her dönemde ayrı ayrı: alınan toplam altın (kumbara), döviz toplamı, kalan borç — dokununca ilgili sayfa */
-function bhDurumHtml(a){const o=akOzet(),d=dvD(),dv=dvTL(),ak=bhDonemAy(a),buAl=akD().kayit.filter(x=>x.ay===ak&&x.durum==='alindi').reduce((t,x)=>t+N(x.adet)*akHas(x.tur),0),
+/* 5.32: seçili dönemin ayı için altın — o ay alınanlar (Aylık Takip'te "Alındı") ve o ayın sonundaki toplam.
+   Ay sonu toplamı = bugünkü kumbara − o aydan SONRA alınanlar (hızlı +/- ile girilenler tarihsiz olduğu için bugünkü toplamda sayılır). */
+function bhAltinAy(ak){const o=akOzet(),al=akD().kayit.filter(x=>x.durum==='alindi'),has=x=>N(x.adet)*akHas(x.tur),
+  bu=al.filter(x=>x.ay===ak),sonra=al.filter(x=>x.ay>ak).reduce((t,x)=>t+has(x),0),top=Math.max(0,o.has-sonra);
+  return {bu,buHas:bu.reduce((t,x)=>t+has(x),0),top,tl:o.has>0&&o.kurVar?top*o.tl/o.has:0}}
+function bhAltinListe(a){const ak=bhDonemAy(a),r=bhAltinAy(ak),ad=AK_AY[+ak.slice(5,7)-1]+' '+ak.slice(0,4);
+  return '<div class="bh-aa"><div class="bh-aa-b"><b>'+ad+'\'da alınan altın</b><span>'+(r.buHas?'+'+akGr(r.buHas)+' gr':'yok')+'</span></div>'+
+    (r.bu.length?r.bu.map(x=>'<div class="bh-aa-r">'+akCoin(x.tur)+'<span><b>'+esc(String(x.adet))+' × '+akAd(x.tur)+'</b><small>'+(x.tarih?trTarih(x.tarih):'')+(N(x.fiyat)>0?' · '+T0(x.fiyat)+' TL/adet':'')+'</small></span><i>'+akGr(N(x.adet)*akHas(x.tur))+' gr</i></div>').join(''):'<div class="bh-aa-y">Bu ay Aylık Takip\'te "Alındı" işaretli altın yok.</div>')+
+    '<div class="bh-aa-t"><span>Ay sonu toplam</span><b>'+akGr(r.top)+' gr'+(r.tl?' · ≈ '+T0(Math.round(r.tl))+' TL':'')+'</b></div></div>'}
+function bhDurumHtml(a){const o=akOzet(),d=dvD(),dv=dvTL(),ak=bhDonemAy(a),aa=bhAltinAy(ak),buAl=aa.buHas,
   L=brL().filter(b=>!b.odendi),buBr=L.filter(b=>(b.vade||'').slice(0,7)<=ak&&b.vade).reduce((t,b)=>t+N(b.tutar),0);
-  return '<div class="bh-dr"><button class="bh-d al" onclick="A.bhSayfa(\'altin\',\'kumbara\')"><small>Altın</small><b>'+akGr(o.has)+' gr</b><em>'+(o.kurVar?'≈ '+T0(Math.round(o.tl))+' TL':'kur yok')+'</em><em>'+(buAl?'bu ay +'+akGr(buAl)+' gr':'bu ay alım yok')+'</em></button>'+
+  return '<div class="bh-dr"><button class="bh-d al" onclick="A.bhSayfa(\'altin\',\'kumbara\')"><small>Altın</small><b>'+akGr(aa.top)+' gr</b><em>'+(aa.tl?'≈ '+T0(Math.round(aa.tl))+' TL':o.kurVar?'0 TL':'kur yok')+'</em><em>'+(buAl?'bu ay +'+akGr(buAl)+' gr':'bu ay alım yok')+'</em></button>'+
     '<button class="bh-d dv" onclick="A.bhSayfa(\'altin\',\'doviz\')"><small>Döviz</small><b>'+(dv.var_?T0(Math.round(dv.t))+' TL':'0 TL')+'</b><em>'+(DV_TUR.map(([k,,sb])=>N(d.miktar[k])?sb+' '+tl(d.miktar[k]):'').filter(Boolean).join(' · ')||'—')+'</em></button>'+
     '<button class="bh-d br" onclick="A.bhSayfa(\'borc\')"><small>Borç</small><b>'+T0(Math.round(brKalan()))+' TL</b><em>'+L.length+' ödeme</em><em>'+(buBr?'bu ay '+T0(Math.round(buBr))+' TL':'bu ay ödeme yok')+'</em></button></div>'}
 function bhHesap(a){let pl=0,ge=0;bhL(a).forEach(r=>{const b=bhBilgi(r);pl+=b.tut;if(b.t)ge+=b.tut});return {pl,ge,kalan:pl-ge}}
@@ -2276,7 +2290,7 @@ function bhSatir(r){const b=bhBilgi(r);
 function bhHtml(){const a=ay(),L=bhL(a),h=bhHesap(a),f=/^(altin|doviz|borc|urun)$/.test(U.bhSuz)?U.bhSuz:'',l=L.filter(r=>!f||r.tip===f),sig=!!a.bhSigma;
   return '<section class="bol c-hedef bh'+(a.bhKapali?' kapali':'')+(sig?'':' plan')+'" data-bid="bh"><div class="bol-bas" onclick="A.bhAc()"><span class="ok">▸</span><b class="bol-ad">HEDEFLER</b>'+
     '<span class="bol-top"><b>'+T0(Math.round(h.ge))+'</b><i>/ '+T0(Math.round(h.pl))+'</i></span></div>'+
-    '<div class="bol-ic"><div class="ak bh-ic"><div class="bh-oz"><span><small>Planlanan</small><b>'+T0(Math.round(h.pl))+'</b></span><span class="ge"><small>Gerçekleşen</small><b>'+T0(Math.round(h.ge))+'</b></span><span><small>Kalan</small><b>'+T0(Math.round(h.kalan))+'</b></span></div>'+bhDurumHtml(a)+
+    '<div class="bol-ic"><div class="ak bh-ic"><div class="bh-oz"><span><small>Planlanan</small><b>'+T0(Math.round(h.pl))+'</b></span><span class="ge"><small>Gerçekleşen</small><b>'+T0(Math.round(h.ge))+'</b></span><span><small>Kalan</small><b>'+T0(Math.round(h.kalan))+'</b></span></div>'+bhDurumHtml(a)+bhAltinListe(a)+
     '<div class="bh-suz">'+[['','Tümü']].concat(BH_TIP.map(([t,ad])=>[t,t==='borc'?'Borç':ad])).map(([t,ad])=>'<button class="'+(f===t?'on':'')+'" onclick="A.bhSuz(\''+t+'\')">'+ad+'</button>').join('')+'</div>'+
     '<div class="bh-l">'+(altaAl(l,bhTamam).map(bhSatir).join('')||'<div class="hv-bos">'+(L.length?'Bu türde hedef yok.':'Henüz hedef yok. Altın, döviz, borç ödemesi ya da ürün ekle; ✓ ile ilgili sayfaya işlenir.')+'</div>')+'</div>'+
     '<div class="bh-alt"><button class="ekle bh-ekle" onclick="A.bhEkle()">+ Hedef ekle</button><button class="sigma'+(sig?'':' dis')+'" onclick="A.bhSigma()" title="Genel toplama '+(sig?'dahil':'dahil değil')+' — dokun: değiştir" aria-label="Genel toplama '+(sig?'dahil':'dahil değil')+'">'+(sig?'Σ':'Σ dışı')+'</button></div></div></div></section>'}
