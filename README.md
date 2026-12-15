@@ -7,6 +7,14 @@
 
 
 
+## 169 (15.12.2026) · Bütçe › HEDEFLER bağlantılı bölüm (Bütçe & Hedef 5.29)
+- Bütçe'nin altında yeni **HEDEFLER** bölümü (açılır-kapanır): Planlanan · Gerçekleşen · Kalan özeti, **Tümü / Altın / Döviz / Borç / Ürün** süzgeci.
+- **Tek kayıt, iki görünüm:** satırlar Birikimlerim, Borçlarım ve Hedeflerim kayıtlarına bağlı. ✓ işaretleyince ilgili yere işlenir: altın → Aylık Takip'te "Alındı", kumbaraya eklenir, o günün fiyatı yazılır; döviz → döviz miktarı artar; borç → Borçlarım'da "Ödendi"; ürün → Hedeflerim'de "Alındı". İşaret kaldırılınca hepsi geri alınır; oralarda yapılan değişiklik buraya yansır.
+- **+ Hedef ekle** penceresi: Altın (tür, adet, ay; bugünkü kurla tutar), Döviz (cins, miktar; kurla tutar), Borç ödemesi (Borçlarım'daki ödenmemişlerden seç), Ürün (Hedeflerim'den seç ya da yeni ürün).
+- Satıra dokununca: Düzenle · ilgili sayfaya git · HEDEFLER'den kaldır. Satırdaki renkli çip ilgili sayfayı açar.
+- Varsayılan **Σ dışı** (genel toplama dahil değil, aynı borç Bütçe'de ayrıca kalem ise iki kez sayılmasın); alttaki Σ düğmesiyle dahil edilir.
+- Tamamlananlar altta ve mat. Yeni dönem açılınca tamamlanmayan hedefler yeni döneme geçer, tamamlananlar eski dönemde kalır. Metin çıktısına da eklendi.
+
 ## 168 (15.12.2026) · Alışveriş kalemleri geniş, bağlantılar düzgün (Bütçe & Hedef 5.28)
 - **Alışveriş bölümü:** kalem adı alanı genişledi ve **3 satıra kadar** kayar (uzun ürün adları tam okunur); bağlantı çipi ve bağlantı düğmesi adın altında. Tutar sütunu daraltıldı, iç boşluklar azaltıldı (400 px'te ad sütunu 165 → 213 px).
 - **Kalın renk çizgisi** Alışveriş bölümünde soldan **alta** alındı.
