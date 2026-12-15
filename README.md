@@ -7,6 +7,10 @@
 
 
 
+## 171 (15.12.2026) · HEDEFLER'de Altın · Döviz · Borç toplamları (Bütçe & Hedef 5.31)
+- Bütçe › HEDEFLER'in üstünde her dönemde üç ayrı kutu: **Altın** (kumbaradaki toplam has gram, ≈ TL, o ay alınan), **Döviz** (toplam TL, $ € £ miktarları), **Borç** (kalan toplam borç, ödeme sayısı, o ay ödenecek + gecikmiş). Dokununca ilgili sayfa açılır.
+- Aylık Takip'teki tek tek altın kayıtları artık HEDEFLER listesine kendiliğinden gelmez (elle eklenenler kalır). Borçlarım'daki o ayın ödemeleri gelmeye devam eder.
+
 ## 170 (15.12.2026) · HEDEFLER'e Birikimlerim ve Borçlarım kendiliğinden gelir (Bütçe & Hedef 5.30)
 - Bütçe › HEDEFLER bölümü artık elle eklemeden doldurulur: **Aylık Takip'teki altın kayıtları** (Alacaklarım + Aldıklarım) ve **son ödeme tarihi o ayda olan borçlar** dönemin ayına göre (dönem adı "Aralık 2026" → Aralık) kendiliğinden görünür. İçinde bulunulan dönemde önceki aylardan **gecikmiş ödenmemiş borçlar** da gelir.
 - Bu satırlar kayıtların kendisidir (ayrı kopya yok): ✓ ile Alındı / Ödendi olur, kendi sayfalarında yapılan değişiklik yansır. Aynı kayıt elle de eklendiyse bir kez görünür.
