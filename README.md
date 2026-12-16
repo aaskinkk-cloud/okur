@@ -7,6 +7,12 @@
 
 
 
+## 179 (16.12.2026) · "Yeni" düğmesi simge oldu; yarım ve bölünmüş alıntılar düzelir (Bütçe & Hedef 5.39)
+- Rastgele alıntı/zikir çubuğunda "Yeni … Getir" artık **Sil'in sağında simge**; sıra: ← · Sil · Yeni. Çubuk yine başta, tek satır ve sabit.
+- **Cümle ortasından başlayan alıntı:** kök neden, kitapta işaretlenen yerin cümlenin ortasından başlaması. Küçük harfle başlayan, 4+ kelimelik alıntının eksik başı kitabın kendisinden tamamlanır (EPUB ve PDF). Kısa kelime/deyim seçimlerine dokunulmaz; yeri kesin bulunamazsa alıntı olduğu gibi kalır.
+- **Bölünmüş kelime** ("ken dininkileri" → "kendininkileri"): kitabın dosyasından geliyordu; yalnız birleşik hali sözlükteyse ve parçalardan biri kelime değilse birleştirilir.
+- Kitaptaki sarı işaret ve özgün metin (`a.text`) değişmez; düzeltilmişi `a.alinti` alanında. Eski alıntılar açılıştan sonra arka planda bir kez işlenir.
+
 ## 178 (16.12.2026) · Yeni Alıntı / Yeni Zikir düğmesi üstte ve sabit, yanında Sil (Bütçe & Hedef 5.38)
 - "Yeni Alıntı Getir" ve "Yeni Zikir Getir" kartın **başında, tek satır**; uzun metinde aşağı kaydırınca ekranın üstünde sabit kalır. Alıntı ve Zikir sayfalarında, Bütçe sayfasındaki Zikir Çek ve Alıntı kartlarında aynı.
 - Aynı satırda **Sil**: onay sorar, kaydı kendi listesinden (Alıntılar / Zikirler) siler, "Geri al" çıkar. Kitaptan gelen alıntı silinince listeye geri gelmez; kitaptaki vurgu durur.
