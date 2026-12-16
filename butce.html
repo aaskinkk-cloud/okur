@@ -1018,7 +1018,7 @@ html.nt-acik .nk-fab{display:none}
 .ul-gecmis span{display:flex;justify-content:space-between;color:var(--soluk)}.ul-gecmis i{font-style:normal;font-weight:700;color:var(--yazi)}
 /* 5.2: Alıntılar sayfası (Zikir'in diliyle) — rastgele alıntı kartı ve açık yazılı "Yeni Alıntı Getir" */
 .aspot{position:relative;margin:0 0 12px;padding:14px 16px 12px;border-radius:18px;background:var(--kart);border:1px solid var(--kenar);border-left:5px solid var(--kc);box-shadow:var(--golge,0 1px 3px rgba(0,0,0,.08))}
-.aspot::after{content:"“";position:absolute;right:16px;top:44px;font:700 84px/1 Georgia,serif;color:var(--kc);opacity:.12;pointer-events:none}
+.aspot::after{content:"“";position:absolute;right:16px;top:104px;font:700 84px/1 Georgia,serif;color:var(--kc);opacity:.12;pointer-events:none}
 .aspot.bos{border-left-color:var(--kenar);color:var(--soluk);text-align:center}
 .aspot-bas{display:flex;align-items:center;gap:8px;min-height:32px}
 .aspot-et{display:inline-flex;align-items:center;gap:6px;font:800 11.5px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--kc)}
@@ -1028,20 +1028,31 @@ html.nt-acik .nk-fab{display:none}
 .aspot-k .ic{width:15px;height:15px}
 .aspot-m{position:relative;margin:10px 0 6px;font:19px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--yazi);white-space:pre-wrap;overflow-wrap:anywhere}
 .aspot-ky{margin:0 0 10px;font-style:italic;color:var(--soluk);text-align:right}
-.aspot-alt{display:grid;grid-template-columns:auto 1fr;gap:8px}
-.aspot-alt .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font-weight:700}
-.aspot-yeni{font-size:16px!important;letter-spacing:.01em}
-.aspot-yeni .ic{width:20px;height:20px}
-.aspot-geri .ic{width:16px;height:16px;transform:rotate(-90deg)}
-.aspot-geri[disabled]{opacity:.4}
 .aspot-not{margin:8px 0 0;text-align:center;font-size:12px;color:var(--soluk)}
 .aspot.gel .aspot-m,.aspot.gel .aspot-ky{animation:aGel .32s ease-out}
 @keyframes aGel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .zar.zar-y{width:auto!important;padding:0 11px!important;gap:5px;display:inline-flex!important;align-items:center;border-radius:999px!important;font:700 12.5px system-ui}
 .zar.zar-y span{line-height:1}
-.alintisat .a-yeni{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:12px;font-weight:700;white-space:nowrap}
-.alintisat .a-yeni .ic{width:17px;height:17px}
 .alintisat .a-git{height:38px;padding:0 12px;border-radius:12px;white-space:nowrap}
+/* 5.38: rastgele zikir/alıntı düğme çubuğu — kartın başında, tek satır; uzun metinde kaydırınca ekranın üstünde sabit kalır */
+.band.acik{overflow:clip}
+.band,.aspot{scroll-margin-top:calc(var(--kamera,0px) + var(--yks,0px) + 6px)}
+.rcub{position:sticky;top:calc(var(--kamera,0px) + var(--yks,0px));z-index:5;display:flex;flex-wrap:nowrap;gap:8px;padding:10px 14px 8px;background:var(--kart);border-bottom:1px solid var(--kenar)}
+.band-ic>.rcub{margin:-14px -14px 12px}
+.aspot>.rcub{margin:-14px -16px 10px;padding:10px 16px 8px;border-radius:12px 17px 0 0}
+.rcub .btn{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;min-height:0;padding:0 10px;border-radius:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.rcub .btn .ic{flex:none;width:19px;height:19px;margin:0}
+.rcub .rc-yeni{flex:1 1 0;min-width:0;font-size:16px}
+.rcub .rc-yeni span{min-width:0;overflow:hidden;white-space:nowrap}
+.rcub .rc-k{flex:0 0 46px;padding:0}
+.rcub .rc-k span{display:none}
+.rcub .rc-geri .ic{transform:rotate(-90deg)}
+.rcub .rc-k[disabled]{opacity:.4}
+.rcub .rc-sil{color:var(--kirmizi);border-color:color-mix(in srgb,var(--kirmizi) 35%,var(--kenar))}
+.band-ic>.rcub~.rys{top:72px}
+html.gr-kd .bandlar .rcub{top:calc(var(--kamera,0px) + var(--yks,0px) - 6px)} /* özetin saydam alt payından yazı görünmesin */
+@media (max-width:340px){.rcub{gap:6px}.rcub .rc-k{flex-basis:40px}.rcub .btn.rc-yeni{padding:0 6px;gap:5px}}
+@media (min-width:520px){.rcub .rc-k{flex:0 0 auto;padding:0 14px}.rcub .rc-k span{display:inline}}
 /* ===== 5.2: Notlar — tam sayfa düzenleyici, başlık satırı, tek "Araçlar" bölümü, sabitleme, pastel konu/etiket, zarif üst düğmeler ===== */
 .nt-kat.yazim{padding:0;align-items:stretch;justify-content:center}
 .nt-kat.yazim .nt-kapak{display:none}
@@ -1507,7 +1518,7 @@ html .nkg.bitti{filter:grayscale(1);opacity:.8;padding-top:6px;padding-bottom:4p
 <script>
 (function(){
 'use strict';
-const SURUM='5.37';
+const SURUM='5.38';
 const KEY='butceHedef.v1',UKEY='butceHedef.ui';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1641,7 +1652,7 @@ function alisAdOnar(){let d=0;(D.aylar||[]).forEach(a=>(a.bolumler||[]).forEach(
   if(k.link&&(/^https?:\/\//i.test(ad)||/^(just a moment|attention required|access denied|bir dakika)/i.test(ad))){k.ad=ulSite(k.link)||'';d=1}})));if(d)kaydet(true)}
 setTimeout(()=>{try{alisAdOnar();if(U.tab==='butce')ciz()}catch(e){}},0);
 function kadBoy(t){t.style.height='auto';const lh=parseFloat(getComputedStyle(t).lineHeight)||20;t.style.height=Math.min(t.scrollHeight,Math.ceil(lh*3)+6)+'px';t.style.overflowY=t.scrollHeight>lh*3+8?'auto':'hidden'}
-function sigdirHepsi(){document.querySelectorAll('.donem-maas input').forEach(sigdir)}
+function sigdirHepsi(){document.querySelectorAll('.donem-maas input,.rc-yeni span').forEach(sigdir)}
 document.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('.donem-maas input'))sigdir(e.target)});
 window.addEventListener('resize',()=>{try{sigdirHepsi()}catch(e){}});
 
@@ -1698,7 +1709,9 @@ function ozetKucult(){const y=window.scrollY;document.querySelectorAll('.yapiska
   if(ol===k){if(!k)e.style.marginBottom='';return}
   if(ol){const s=e.nextElementSibling,tp=()=>s?s.getBoundingClientRect().top+window.scrollY:0,t0=tp(),tam=e.offsetHeight;e.classList.add('kucuk','yk-an');
     let mb=Math.max(0,tam-e.offsetHeight);e.style.marginBottom=mb+'px';if(s){mb=Math.max(0,mb+t0-tp());e.style.marginBottom=mb+'px'}e.classList.remove('yk-an')}
-  else{e.classList.remove('kucuk');e.style.marginBottom=''}})}
+  else{e.classList.remove('kucuk');e.style.marginBottom=''}});
+  /* 5.38: özet üstte sabitken rastgele düğme çubuğu onun hemen altında durur */
+  const o=document.querySelector('#v .yapiskan'),yk=(o?o.offsetHeight:0)+'px';if(ozetKucult._yk!==yk){ozetKucult._yk=yk;document.documentElement.style.setProperty('--yks',yk)}}
 addEventListener('scroll',()=>{if(ozetKucult._r)return;ozetKucult._r=requestAnimationFrame(()=>{ozetKucult._r=0;ozetKucult()})},{passive:true});
 /* 2.1: kalem tutamağı — dokun: taşıma menüsü · basılı tut (0,3 sn) sonra sürükle: sırayı değiştir.
    Hemen kaydırılırsa hiçbir şey olmaz; yanlışlıkla taşınmaz. */
@@ -1752,17 +1765,24 @@ function sayacHtml(z,buyuk,ek){
   return '<span class="pill'+(ok?' tamam':'')+'" id="zp-'+z.id+'"><button onclick="A.zSay(\''+z.id+'\',-1)" aria-label="Azalt">−</button><b>'+s+(h?'/'+h:'')+'</b><button onclick="A.zSay(\''+z.id+'\',1)" aria-label="Artır">+</button></span>';
 }
 function rSilHtml(t,id){return '<button class="rsil" onclick="event.stopPropagation();A.rSil(\''+t+'\',\''+id+'\')" aria-label="Bunu sil" title="Bunu sil"><svg class="ic"><use href="#i-sil"/></svg></button>'}
+/* 5.38: ortak düğme çubuğu: (Önceki) · Yeni … Getir · Sil — t: 'z' zikir, 'a' alıntı */
+function rCubuk(t,id,yeni,geri){const ad=t==='z'?'Zikir':'Alıntı',k=ad.toLocaleLowerCase('tr');
+  return '<div class="rcub" role="group" aria-label="Rastgele '+k+'">'+(geri?'<button class="btn rc-k rc-geri" onclick="'+geri.f+'"'+(geri.var?'':' disabled')+' aria-label="Önceki '+k+'" title="Önceki '+k+'"><svg class="ic"><use href="#i-yukari"/></svg><span>Önceki</span></button>':'')+
+    '<button class="btn ana rc-yeni" onclick="'+yeni+'"><svg class="ic"><use href="#'+(t==='z'?'i-zikircek':'i-yenile')+'"/></svg><span>Yeni '+ad+' Getir</span></button>'+
+    '<button class="btn rc-k rc-sil" onclick="A.rSil(\''+t+'\',\''+id+'\')" aria-label="Bu '+(t==='z'?'zikri':'alıntıyı')+' sil" title="Bu '+(t==='z'?'zikri':'alıntıyı')+' sil"><svg class="ic"><use href="#i-sil"/></svg><span>Sil</span></button></div>'}
+/* Yeni kayıt gelince/silinince kartın başı ekranın dışında kaldıysa oraya dön */
+function basaGetir(e){if(e&&e.getBoundingClientRect().top<(parseFloat(getComputedStyle(e).scrollMarginTop)||0)-8)e.scrollIntoView({block:'start'})}
 function zBandHtml(){
   const z=D.zikirler.find(x=>x.id===U.rz);
   return '<div class="band c-zikir'+(U.zAcik?' acik':'')+'"><div class="band-bas" onclick="A.zBand()"><b><svg class="ic"><use href="#i-zikir"/></svg>ZİKİR ÇEK</b><span class="oz">'+esc(z?z.ad:'Zikir yok')+'</span>'+
     '<button class="zar" onclick="event.stopPropagation();A.zZar()" aria-label="Rastgele zikir çek" title="Rastgele zikir çek"><svg class="ic"><use href="#i-zikircek"/></svg></button></div>'+
-    '<div class="band-ic">'+(z?rYildiz('z',z)+'<div class="zbas"><span class="kat rk">'+esc(z.kat)+'</span><h3 class="okuma-bas">'+esc(z.ad)+'</h3></div><p class="okuma">'+esc(z.metin)+'</p>'+sayacHtml(z,true,rKayBtn('z')+rSilHtml('z',z.id)):'<div class="bos">Zikir sekmesinden kayıt ekle</div>')+'</div></div>';
+    '<div class="band-ic">'+(z?rCubuk('z',z.id,'A.zZar()')+rYildiz('z',z)+'<div class="zbas"><span class="kat rk">'+esc(z.kat)+'</span><h3 class="okuma-bas">'+esc(z.ad)+'</h3></div><p class="okuma">'+esc(z.metin)+'</p>'+sayacHtml(z,true,rKayBtn('z')):'<div class="bos">Zikir sekmesinden kayıt ekle</div>')+'</div></div>';
 }
 function aBandHtml(){
   const q=D.alintilar.find(x=>x.id===U.ra);if(!q)return '';
   return '<div class="band c-alis'+(U.aAcik?' acik':'')+'"><div class="band-bas" onclick="A.aBand()"><b><svg class="ic"><use href="#i-alinti"/></svg>ALINTI</b><span class="oz">'+esc(q.metin.split('\n')[0])+'</span>'+
     '<button class="zar zar-y" onclick="event.stopPropagation();A.aZar()" aria-label="Yeni alıntı getir (gösterilen silinmez)" title="Yeni alıntı getir · gösterilen silinmez"><svg class="ic"><use href="#i-yenile"/></svg><span>Yeni</span></button></div>'+
-    '<div class="band-ic">'+rYildiz('a',q)+(q.kat?'<div class="zbas"><span class="kat rk">'+esc(q.kat)+'</span></div>':'')+'<p class="okuma">'+esc(q.metin)+'</p>'+(q.kaynak?'<div class="kaynak-sat"><div class="kaynak">— '+esc(q.kaynak)+'</div></div>':'')+'<div class="sayac alintisat"><button class="btn ana a-yeni" onclick="A.aZar()"><svg class="ic"><use href="#i-yenile"/></svg>Yeni Alıntı Getir</button><span class="bosluk"></span>'+rKayBtn('a')+'<button class="btn a-git" onclick="A.sekme(\'alinti\')" title="Alıntılar sayfası">Tümü ›</button></div></div></div>';
+    '<div class="band-ic">'+rCubuk('a',q.id,'A.aZar()')+rYildiz('a',q)+(q.kat?'<div class="zbas"><span class="kat rk">'+esc(q.kat)+'</span></div>':'')+'<p class="okuma">'+esc(q.metin)+'</p>'+(q.kaynak?'<div class="kaynak-sat"><div class="kaynak">— '+esc(q.kaynak)+'</div></div>':'')+'<div class="sayac alintisat"><span class="bosluk"></span>'+rKayBtn('a')+'<button class="btn a-git" onclick="A.sekme(\'alinti\')" title="Alıntılar sayfası">Tümü ›</button></div></div></div>';
 }
 function butceHtml(){
   const a=ay();
@@ -2555,12 +2575,12 @@ function ustAracHtml(tip,kats,liste,kat,ara){
   const say=k=>k==='hepsi'?liste.length:k==='favori'?liste.filter(x=>x.fav).length:liste.filter(x=>x.kat===k).length;
   return '<div class="kart" style="padding:10px"><div class="satir"><input class="inp" style="flex:1 1 160px" type="search" placeholder="Ara…" value="'+esc(ara)+'" oninput="A.ara(\''+tip+'\',this.value)">'+
     '<button class="btn ana" onclick="A.lEkle(\''+tip+'\')">+ Yeni</button><button class="btn" onclick="A.toplu(\''+tip+'\')"><svg class="ic"><use href="#i-yapistir"/></svg>Toplu yapıştır</button>'+
-    (tip==='a'?'':'<button class="btn ikon" onclick="A.lZar(\''+tip+'\')" aria-label="'+(tip==='z'?'Rastgele zikir çek':'Rastgele alıntı')+'" title="'+(tip==='z'?'Rastgele zikir çek':'Rastgele alıntı')+'">'+(tip==='z'?'<svg class="ic"><use href="#i-zikircek"/></svg>':'<svg class="ic"><use href="#i-yenile"/></svg>')+'</button>')+'</div></div>'+
+    '</div></div>'+
     '<div class="ciplar">'+['hepsi','favori'].concat(kats).filter(k=>k==='hepsi'||k==='favori'||say(k)).map(k=>'<button class="cip'+(kat===k?' on':'')+'" onclick="A.kat(\''+tip+'\',\''+esc(k)+'\')">'+(k==='hepsi'?'Tümü':k==='favori'?'★ Favoriler':esc(k))+'<small>'+say(k)+'</small></button>').join('')+'</div>';
 }
 function zikirHtml(){
   const l=listeFiltre(D.zikirler,U.zKat,U.zAra,x=>x.ad+' '+x.metin+' '+x.kat);
-  return ustAracHtml('z',ZKAT,D.zikirler,U.zKat,U.zAra)+(U.zOne?oneCikanHtml('z'):'')+'<div id="zListe">'+(l.map(zKart).join('')||'<div class="bos">Kayıt yok</div>')+'</div>';
+  return '<div id="zSpot">'+zSpotHtml()+'</div>'+ustAracHtml('z',ZKAT,D.zikirler,U.zKat,U.zAra)+'<div id="zListe">'+(l.map(zKart).join('')||'<div class="bos">Kayıt yok</div>')+'</div>';
 }
 function aDegerler(alan){const m=new Map();D.alintilar.forEach(q=>{const v=(q[alan]||'').trim()||'—';m.set(v,(m.get(v)||0)+1)});return [...m.entries()].sort((a,b)=>a[0]==='—'?1:b[0]==='—'?-1:b[1]-a[1]||a[0].localeCompare(b[0],'tr'))}
 function aListe(ara){const g=U.aGrup||'kat',q=(ara==null?U.aAra:ara||'').toLocaleLowerCase('tr');
@@ -2584,21 +2604,22 @@ function aSpotHtml(){const tum=D.alintilar;
   let x=tum.find(y=>y.id===U.aOne);if(!x){const l=aListe(),h=l.length?l:havuz(tum);x=rast(h);U.aOne=x.id}
   const gec=(U.aGec||[]).filter(id=>tum.some(y=>y.id===id));U.aGec=gec;
   return '<section class="aspot" id="aSpot" style="--kc:'+(KRENK[x.kat]||'#b0623f')+'">'+
-    '<div class="aspot-bas"><span class="aspot-et"><svg class="ic"><use href="#i-alinti"/></svg>Rastgele alıntı</span><span class="kat">'+esc(x.kat||'')+'</span><span style="flex:1"></span>'+
+    rCubuk('a',x.id,'A.aYeniGetir()',{f:'A.aOnceki()',var:gec.length})+'<div class="aspot-bas"><span class="aspot-et"><svg class="ic"><use href="#i-alinti"/></svg>Rastgele alıntı</span><span class="kat">'+esc(x.kat||'')+'</span><span style="flex:1"></span>'+
       (x.okur?'<button class="aspot-k" onclick="A.aKitapta(\''+x.id+'\')" title="Kitapta, vurgulandığı yerde aç"><svg class="ic"><use href="#i-okur"/></svg>Kitapta</button>':'')+
       '<button class="yildiz'+(x.fav?' on':'')+'" onclick="A.fav(\'a\',\''+x.id+'\')" aria-label="'+(x.fav?'Favorilerden çıkar':'Favorilere ekle')+'">★</button></div>'+
     '<p class="aspot-m">'+esc(x.metin)+'</p>'+
     ((x.yazar||x.kitap||x.kaynak)?'<p class="aspot-ky">— '+esc([x.yazar,x.kitap].filter(Boolean).join(' · ')||x.kaynak)+'</p>':'')+
-    '<div class="aspot-alt"><button class="btn aspot-geri" onclick="A.aOnceki()"'+(gec.length?'':' disabled')+' aria-label="Önceki alıntı"><svg class="ic"><use href="#i-yukari"/></svg>Önceki</button>'+
-      '<button class="btn ana aspot-yeni" onclick="A.aYeniGetir()"><svg class="ic"><use href="#i-yenile"/></svg>Yeni Alıntı Getir</button></div>'+
-    '<p class="aspot-not">Yalnız gösterilen alıntı değişir · hiçbir alıntı silinmez'+(aListe().length!==tum.length?' · seçili filtreden':'')+'</p></section>';
+    '<p class="aspot-not">“Yeni” hiçbir alıntıyı silmez'+(aListe().length!==tum.length?' · seçili filtreden':'')+'</p></section>';
 }
-function oneCikanHtml(tip){
-  const x=(tip==='z'?D.zikirler:D.alintilar).find(y=>y.id===(tip==='z'?U.zOne:U.aOne));if(!x)return '';
-  return '<div class="band acik '+(tip==='z'?'c-zikir':'c-alis')+'"><div class="band-bas"><b>'+(tip==='z'?'<svg class="ic"><use href="#i-zikir"/></svg>ZİKİR ÇEK':'<svg class="ic"><use href="#i-alinti"/></svg>RASTGELE')+'</b><span class="oz"></span><button class="zar" onclick="A.lZar(\''+tip+'\')" aria-label="'+(tip==='z'?'Rastgele zikir çek':'Rastgele alıntı')+'">'+(tip==='z'?'<svg class="ic"><use href="#i-zikircek"/></svg>':'<svg class="ic"><use href="#i-yenile"/></svg>')+'</button></div><div class="band-ic">'+
-    (tip==='z'?'<span class="kat">'+esc(x.kat)+'</span><h3 class="okuma-bas">'+esc(x.ad)+'</h3><p class="okuma">'+esc(x.metin)+'</p>'+sayacHtml(x,true,rSilHtml(tip,x.id))
-      :'<span class="kat">'+esc(x.kat)+'</span><p class="okuma">'+esc(x.metin)+'</p><div class="kaynak-sat">'+(x.kaynak?'<div class="kaynak">— '+esc(x.kaynak)+'</div>':'<span></span>')+rSilHtml(tip,x.id)+'</div>')+'</div></div>';
-}
+/* 5.38: Zikir sayfası — Alıntı sayfasıyla aynı düzen: üstte rastgele zikir kartı */
+const zHavuz=()=>listeFiltre(D.zikirler,U.zKat,U.zAra,x=>x.ad+' '+x.metin+' '+x.kat);
+function zSpotHtml(){const tum=D.zikirler;if(!tum.length)return '';
+  let x=tum.find(y=>y.id===U.zOne);if(!x){const l=zHavuz();x=rast(l.length?l:havuz(tum));U.zOne=x.id}
+  const gec=U.zGec=(U.zGec||[]).filter(id=>tum.some(y=>y.id===id));
+  return '<div class="band acik c-zikir"><div class="band-bas" style="cursor:default"><b><svg class="ic"><use href="#i-zikir"/></svg>ZİKİR ÇEK</b><span class="oz"></span></div><div class="band-ic">'+
+    rCubuk('z',x.id,'A.lZar(\'z\')',{f:'A.zOnceki()',var:gec.length})+rYildiz('z',x)+'<div class="zbas"><span class="kat rk">'+esc(x.kat)+'</span><h3 class="okuma-bas">'+esc(x.ad)+'</h3></div><p class="okuma">'+esc(x.metin)+'</p>'+sayacHtml(x,true)+'</div></div>'}
+function zSpotCiz(){const e=$('#zSpot');if(!e){ciz();return}e.innerHTML=zSpotHtml();sigdirHepsi();basaGetir(e.firstElementChild)}
+function aSpotCiz(){const e=$('#aSpot');if(!e){ciz();return}e.outerHTML=aSpotHtml();const y=$('#aSpot');if(y)y.classList.add('gel');sigdirHepsi();basaGetir(y)}
 /* 5.19: Zikir ve Alıntı kartları akordiyon — varsayılan kapalı; açık olanlar oturum boyunca hatırlanır (yeniden çizimde kapanmaz) */
 const ZK_AC=new Set();
 function zKart(z){
@@ -3004,8 +3025,8 @@ const A={
   hesapAc:o=>{D.hesap.acik=o;kaydet()},
   hesap:(f,v)=>{D.hesap[f]=sayi(v);kaydet();const e=$('#hesapSonuc');if(e)e.innerHTML=hesapSonucHtml(maasHesap())},
   zBand:()=>{U.zAcik=!U.zAcik;ciz()},aBand:()=>{U.aAcik=!U.aAcik;ciz()},
-  zZar:()=>{const l=havuz(D.zikirler);if(l.length>1){let y;do{y=rast(l).id}while(y===U.rz);U.rz=y}U.zAcik=true;ciz()},
-  aZar:()=>{const l=havuz(D.alintilar);if(l.length>1){let y;do{y=rast(l).id}while(y===U.ra);U.ra=y}U.aAcik=true;ciz()},
+  zZar:()=>{const l=havuz(D.zikirler);if(l.length>1){let y;do{y=rast(l).id}while(y===U.rz);U.rz=y}U.zAcik=true;ciz();basaGetir(document.querySelector('.bandlar .band.c-zikir'))},
+  aZar:()=>{const l=havuz(D.alintilar);if(l.length>1){let y;do{y=rast(l).id}while(y===U.ra);U.ra=y}U.aAcik=true;ciz();basaGetir(document.querySelector('.bandlar .band.c-alis'))},
   zSay:(id,d)=>{const z=D.zikirler.find(x=>x.id===id);if(!z)return;const bg=bugunISO();if(z.tarih!==bg){z.sayac=0;z.tarih=bg}
     z.sayac=Math.max(0,(Number(z.sayac)||0)+d);kaydet();const h=Number(z.sayi)||0;
     if(h&&z.sayac===h&&d>0){try{navigator.vibrate&&navigator.vibrate([60,60,120])}catch(e){}toast('Hedef tamam: '+h)}else{try{d>0&&navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
@@ -3109,17 +3130,18 @@ const A={
   kat:(t,k)=>{if(t==='z')U.zKat=k;else U.aKat=k;ciz()},
   aGrup:g=>{U.aGrup=g;U.aSec='hepsi';uiKaydet();ciz()},
   aYeniGetir:()=>{const tum=D.alintilar,l=aListe(),h=(l.length?l:tum).filter(y=>y.id!==U.aOne);if(!h.length){toast('Başka alıntı yok');return}
-    if(U.aOne){U.aGec=(U.aGec||[]).concat(U.aOne).slice(-30)}U.aOne=rast(h).id;const e=$('#aSpot');if(e){e.outerHTML=aSpotHtml();const y=$('#aSpot');if(y){y.classList.add('gel');if(y.getBoundingClientRect().top<0)y.scrollIntoView({block:'start',behavior:'smooth'})}}else ciz()},
-  aOnceki:()=>{const g=U.aGec||[];if(!g.length)return;U.aOne=g.pop();const e=$('#aSpot');if(e){e.outerHTML=aSpotHtml();const y=$('#aSpot');if(y)y.classList.add('gel')}},
+    if(U.aOne){U.aGec=(U.aGec||[]).concat(U.aOne).slice(-30)}U.aOne=rast(h).id;aSpotCiz()},
+  aOnceki:()=>{const g=U.aGec||[];if(!g.length)return;U.aOne=g.pop();aSpotCiz()},
+  zOnceki:()=>{const g=U.zGec||[];if(!g.length)return;U.zOne=g.pop();zSpotCiz()},
   aKitapta:id=>{const q=D.alintilar.find(x=>x.id===id);if(!q||!q.okur)return;try{window.parent.OB.git('a:'+q.okur)}catch(e){toast('Kitapta açmak Okur & Bütçe uygulamasında çalışır')}},
   aGit:(g,v)=>{U.aGrup=g;U.aSec=v||'hepsi';U.aAra='';uiKaydet();ciz();window.scrollTo({top:0,behavior:'smooth'})},
-  lZar:t=>{const l=t==='z'?listeFiltre(D.zikirler,U.zKat,U.zAra,x=>x.ad+' '+x.metin):aListe();
-    if(!l.length){toast('Seçilecek kayıt yok');return}const k=t==='z'?'zOne':'aOne';let y=rast(l).id;if(l.length>1)while(y===U[k])y=rast(l).id;U[k]=y;ciz();window.scrollTo({top:0,behavior:'smooth'})},
+  lZar:t=>{if(t!=='z'){A.aYeniGetir();return}const l=zHavuz(),h=(l.length?l:D.zikirler).filter(y=>y.id!==U.zOne);if(!h.length){toast('Başka zikir yok');return}
+    if(U.zOne)U.zGec=(U.zGec||[]).concat(U.zOne).slice(-30);U.zOne=rast(h).id;zSpotCiz()},
   rSil:(t,id)=>{const k=t==='z'?'zikirler':'alintilar',x=D[k].find(y=>y.id===id);if(!x)return;anlik();
     if(t!=='z'&&x.okur&&D.okurAtla.indexOf(x.okur)<0)D.okurAtla.push(x.okur);D[k]=D[k].filter(y=>y.id!==id);
     if(t==='z'){if(U.rz===id)zSec();if(U.zOne===id){const l=listeFiltre(D.zikirler,U.zKat,U.zAra,y=>y.ad+' '+y.metin);U.zOne=l.length?rast(l).id:null}}
     else{if(U.ra===id)aSec();if(U.aOne===id){const l=aListe();U.aOne=l.length?rast(l).id:null}}
-    kaydet();const y=window.scrollY;ciz();window.scrollTo(0,y);geriAlToast((t==='z'?'Zikir':'Alıntı')+' silindi')},
+    kaydet();const y=window.scrollY;ciz();window.scrollTo(0,y);basaGetir(document.querySelector(U.tab==='butce'?'.bandlar .band.c-'+(t==='z'?'zikir':'alis'):U.tab==='zikir'?'#zSpot .band':'#aSpot'));geriAlToast((t==='z'?'Zikir':'Alıntı')+' silindi')},
   oneKapat:t=>{U[t==='z'?'zOne':'aOne']=null;ciz()},
   lEkle:t=>{const kat=(t==='z'?U.zKat:U.aKat);const okKat=kat!=='hepsi'&&kat!=='favori';
     const x=t==='z'?{id:yid('Z'),kat:okKat?kat:'Dua',ad:'',metin:'',sayi:'',fav:kat==='favori',sayac:0,tarih:''}:{id:yid('Q'),kat:okKat?kat:'Kendi notum',metin:'',yazar:'',kitap:'',kaynak:'',fav:kat==='favori'};

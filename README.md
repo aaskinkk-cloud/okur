@@ -7,6 +7,11 @@
 
 
 
+## 178 (16.12.2026) · Yeni Alıntı / Yeni Zikir düğmesi üstte ve sabit, yanında Sil (Bütçe & Hedef 5.38)
+- "Yeni Alıntı Getir" ve "Yeni Zikir Getir" kartın **başında, tek satır**; uzun metinde aşağı kaydırınca ekranın üstünde sabit kalır. Alıntı ve Zikir sayfalarında, Bütçe sayfasındaki Zikir Çek ve Alıntı kartlarında aynı.
+- Aynı satırda **Sil**: onay sorar, kaydı kendi listesinden (Alıntılar / Zikirler) siler, "Geri al" çıkar. Kitaptan gelen alıntı silinince listeye geri gelmez; kitaptaki vurgu durur.
+- Zikir sayfası Alıntı sayfasıyla aynı düzende: üstte rastgele zikir kartı, Önceki (←) düğmesi.
+
 ## 177 (15.12.2026) · Bölümler arası boşluk arttı (Bütçe & Hedef 5.37)
 - Bütçe ve Fındık bölümleri arasındaki boşluk 8-12 px'ten 20 px'e çıkarıldı (her iki görünümde).
 
