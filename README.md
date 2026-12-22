@@ -7,6 +7,10 @@
 
 
 
+## 191 (22.12.2026) · Okur: Google Play · Sepya teması; menüler yine gri
+- Hazır görünümlere **Google Play · Sepya** (yeni): ekran görüntüsünden ölçüldü — sayfa #ede2cd, yazı #51412a, Literata Normal, ~22 px yazı, satır aralığı 1,5, sola dayalı, heceleme yok, girintisiz paragraf ve paragraf arası ~0,4 satır, kenar boşlukları 28 px. Diğer hazırlar paragraf arası boşluğu varsayılana döndürür.
+- Okuma sayfasındaki üst/alt menü yine **gri (Mevcut)** varsayılan; Kâğıt kart Ekran › Menü tasarımı'nda seçenek olarak duruyor.
+
 ## 190 (22.12.2026) · Okur: ayarlar yarım ekran; Kâğıt kart menüler kitaplık temasında
 - Okurken **Görünüm ve okuma** ayarları yarım ekran açılır (en çok ekranın %56'sı): üstte kitap görünür, yapılan ayar anında izlenir. Başlıktaki ⤢ düğmesi tam ekran ⇄ yarım ekran yapar; tercih hatırlanır.
 - **Kâğıt kart** üst/alt menü artık **kitaplık (ana sayfa) temasının** renklerini alır: Turkuaz'da turkuaz, Kâğıt'ta kahve-krem, Orman'da koyu yeşil, Göl'de açık yeşil… Simgeler ve ilerleme çubuğu temanın vurgu renginde. Ana sayfa teması değişince menüler de değişir. (189'da okuma sayfası temasına bağlanmıştı; düzeltildi.)
