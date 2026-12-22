@@ -7,6 +7,11 @@
 
 
 
+## 181 (22.12.2026) · Okur: üst menü yine kaybolan, ikonlar ve alt satır soluk
+- Üst menü sürekli açık kalıyordu: "Üst bant" ayarı kayıtlı değilken varsayılan "Sabit" sayılıyordu (sıfırlama/yedekten dönüşte ayar kayboluyor). Varsayılan artık "Kaybolan"; mevcut ayar bir kez "Kaybolan"a çekildi. Üst ve alt menü ortaya dokununca birlikte açılıp kapanır. İstenirse Görünüm ayarları › Ekran › Üst bant › Sabit.
+- Üst menü ikonları ve alttaki ‹ › okları alt menü ikonları gibi soluk.
+- En alttaki satır (Bölüm … s. kaldı · kitap … s. · kalan süre) düzenli: parçalar ayrı, sığmazsa kesilmeden ikinci satıra geçer; ince ve soluk.
+
 ## 180 (22.12.2026) · Okur: alt menüde soluk künye (kitap adı · yazar)
 - Okurken ekranın ortasına dokununca açılan alt menünün en üstünde soluk, ortalı künye: kitap adı (en çok 2 satır) ve altında italik yazar adı; menüyle birlikte kaybolur.
 - Bozuk Türkçe karakterler gösterimde düzeltilir: UTF-8'in yanlış okunmuşu (Ã‡alÄ±kuÅŸu → Çalıkuşu), ISO-8859-9 bozukları (Reþat → Reşat) ve Türkçe karaktersiz yazılmış bilinen yazar/kitap adları (Bir Omur Boyunca → Bir Ömür Boyunca, Sait Faik Abasiyanik → Sait Faik Abasıyanık).
