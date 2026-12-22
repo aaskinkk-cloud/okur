@@ -7,6 +7,12 @@
 
 
 
+## 193 (22.12.2026) · Okur: kullanıcının verdiği iki kitap sayfası stili hazır görünüm oldu
+- **Garamond · Kitap** (yeni): verilen HTML/CSS birebir — kâğıt #f7f6f2, metin #202020, EB Garamond 400 (~16,8 px), satır aralığı 1,65, harf aralığı .012 em, iki yana yaslı, paragraflar boşluksuz ve 2,1 em girintili (bölüm başındaki girintisiz), 2 satırlık büyük ilk harf, bölüm numarası italik küçük harf, başlığın üstünde süs (fleuron), başlık büyük harf ve .22 em aralıklı, altında geniş boşluk; mobil kenar 20 px.
+- **Baskerville · Bodoni**: verilen CSS birebir — sayfa #f5f4f1, yazı #292725, Libre Baskerville 700, satır 1,65, harf .005 em / kelime .035 em, iki yana yaslı, girintisiz paragraf ve 20 px boşluk, başlık Bodoni Moda 400 büyük harf .105 em aralıklı, bölüm numarası Bodoni italik; masaüstü 18 px, telefon 15 px.
+- Yeni yazı tipleri (ücretsiz, SIL OFL, fonts/ ve çevrimdışı önbellek): **EB Garamond** (listede "Garamond (EB Garamond)"), **Bodoni Moda**.
+- Girintili stillerde (Kindle, Garamond) satır bölmenin paragraf arası boşluğu kapatıldı; bu stillerde varsayılan başlık süsü gizli.
+
 ## 191 (22.12.2026) · Okur: Google Play · Sepya teması; menüler yine gri
 - Hazır görünümlere **Google Play · Sepya** (yeni): ekran görüntüsünden ölçüldü — sayfa #ede2cd, yazı #51412a, Literata Normal, ~22 px yazı, satır aralığı 1,5, sola dayalı, heceleme yok, girintisiz paragraf ve paragraf arası ~0,4 satır, kenar boşlukları 28 px. Diğer hazırlar paragraf arası boşluğu varsayılana döndürür.
 - Okuma sayfasındaki üst/alt menü yine **gri (Mevcut)** varsayılan; Kâğıt kart Ekran › Menü tasarımı'nda seçenek olarak duruyor.
