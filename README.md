@@ -7,6 +7,11 @@
 
 
 
+## 188 (22.12.2026) · Okur: yazı tipi yükleyici ZIP ve çoklu dosya alır
+- "Kendi yazı tipin › Yükle" artık birden çok dosya ya da **ZIP** kabul eder (en çok 25 MB). Dosya adlarından aile ve hâller çıkarılır; en eksiksiz aile seçilir (ör. Bookerly, Bookerly Display'den önce) ve **Normal, İtalik, Kalın, Kalın italik** tek adla kurulur. Her dosya denetlenir.
+- Dosyalar bu cihazda Blob olarak saklanır, kitap sayfalarına kısa blob: adresleriyle aktarılır (büyük yazı tipleri sayfayı yavaşlatmaz). Eski tek dosyalı yüklemeler çalışmaya devam eder.
+- Lisanslı yazı tipleri (ör. Bookerly) depoya konmaz; kullanıcı kendi cihazında yükler.
+
 ## 187 (22.12.2026) · Okur: kendi yazı tipini yükle; Kindle hissi iyileştirildi
 - **Kendi yazı tipin:** Görünüm ayarları › Yazı tipi listesinin altında "Yükle" — TTF, OTF, WOFF, WOFF2 (en çok 8 MB). Dosya denetlenir, bu cihazda saklanır, listede dosya adıyla görünür ve hemen seçilir; kitap sayfasına da uygulanır. "Değiştir" ve "Kaldır" ile yönetilir. Her cihazda ayrı yüklenir.
 - **Kindle dizgisi geliştirildi (Kindle temaları):** yazı e-mürekkep gibi biraz daha dolgun ve koyu (açık temalarda), daha düzgün heceleme sınırları, büyük ilk harf Kindle'daki gibi **2 satır** ve ince Baskerville, bölüm başlığı Kindle sayfasındaki gibi ince Baskerville, geniş harf aralıklı büyük harf, üstte ve altta geniş boşluk.
