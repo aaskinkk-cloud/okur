@@ -7,6 +7,10 @@
 
 
 
+## 194 (22.12.2026) · Okur: "Kaldığın yer" sessiz
+- Kitap, en ileri okuduğun yerden geride açılırsa artık pencere çıkmaz: **sormadan en ileri yere geçer**, altta 4 saniye soluk şerit görünür — "Kaldığın yere geçildi · Konum … · %…  [Geri]". Geri'ye dokununca önceki konuma döner; dokunulmazsa kendiliğinden kaybolur.
+- Ayarlar › Yer imleri › **Kaldığın yer: Sessiz / Sor** — eski seçenek penceresi "Sor" ile duruyor. "Kaldığın yeri takip et" kapatılırsa hiçbir şey yapılmaz.
+
 ## 193 (22.12.2026) · Okur: kullanıcının verdiği iki kitap sayfası stili hazır görünüm oldu
 - **Garamond · Kitap** (yeni): verilen HTML/CSS birebir — kâğıt #f7f6f2, metin #202020, EB Garamond 400 (~16,8 px), satır aralığı 1,65, harf aralığı .012 em, iki yana yaslı, paragraflar boşluksuz ve 2,1 em girintili (bölüm başındaki girintisiz), 2 satırlık büyük ilk harf, bölüm numarası italik küçük harf, başlığın üstünde süs (fleuron), başlık büyük harf ve .22 em aralıklı, altında geniş boşluk; mobil kenar 20 px.
 - **Baskerville · Bodoni**: verilen CSS birebir — sayfa #f5f4f1, yazı #292725, Libre Baskerville 700, satır 1,65, harf .005 em / kelime .035 em, iki yana yaslı, girintisiz paragraf ve 20 px boşluk, başlık Bodoni Moda 400 büyük harf .105 em aralıklı, bölüm numarası Bodoni italik; masaüstü 18 px, telefon 15 px.
