@@ -7,6 +7,12 @@
 
 
 
+## 182 (22.12.2026) · Okur: Kindle tarzı temalar ve yeni yazı tipleri
+- Hazır görünümlere 5 Kindle teması: **E-mürekkep** (açık gri e-kitap ekranı), **Beyaz**, **Sepya**, **Yeşil**, **Siyah**. Hepsi: Literata Normal (Bookerly benzeri), iki yana yaslı + heceleme, girintili paragraf (boşluksuz), bölüm başında büyük ilk harf, ince süslemeli ve ince/büyük harf/harf aralıklı bölüm başlığı. "Yeni" etiketi E-mürekkep'te.
+- Yazı tiplerine eklendi (ücretsiz, SIL OFL, fonts/): **Kindle (Literata Normal)**, **Baskerville** (Libre Baskerville — Kindle'daki Baskerville), **Charter (Charis)**. "Modern serif" yığınına Charis eklendi: masaüstündeki Charter/Cambria yoksa (telefon) Charter karakterinde görünür.
+- Ayarlar › "Bölüm başlığı: Kalın / Kindle tarzı" seçeneği.
+- Yeni yazı tipleri çevrimdışı önbelleğe alındı (sw.js).
+
 ## 181 (22.12.2026) · Okur: üst menü yine kaybolan, ikonlar ve alt satır soluk
 - Üst menü sürekli açık kalıyordu: "Üst bant" ayarı kayıtlı değilken varsayılan "Sabit" sayılıyordu (sıfırlama/yedekten dönüşte ayar kayboluyor). Varsayılan artık "Kaybolan"; mevcut ayar bir kez "Kaybolan"a çekildi. Üst ve alt menü ortaya dokununca birlikte açılıp kapanır. İstenirse Görünüm ayarları › Ekran › Üst bant › Sabit.
 - Üst menü ikonları ve alttaki ‹ › okları alt menü ikonları gibi soluk.
