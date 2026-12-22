@@ -7,6 +7,9 @@
 
 
 
+## 186 (22.12.2026) · Okur: alt menüde okuma kilidi
+- Üst sağdaki saat simgesinin (Okuma kilidi) aynısı alt menüye de eklendi: notlar · bütçe · görünüm ayarlarının yanında, kitaplığa dön okunun solunda. Aynı pencereyi açar; üstteki de yerinde.
+
 ## 185 (22.12.2026) · Okur: sayfa imi menünün altında, Kindle sola dayalı ve Kindle dizgisi
 - Üst menü açıkken sayfa imi kurdelesi menünün altında görünür (menü simgelerinin üstüne binmez).
 - Kindle temaları varsayılan olarak **sola dayalı** (iki yana yaslamanın açtığı kelime boşlukları yok); Kindle teması kullananlarda bir kez sola çekildi.
