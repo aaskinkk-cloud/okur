@@ -7,6 +7,10 @@
 
 
 
+## 184 (22.12.2026) · Okur: Kâğıt kart menü tasarımı (temaya göre)
+- Üst ve alt menü için **Kâğıt kart** tasarımı (varsayılan): sayfa renginin biraz koyusu (koyu temada biraz açığı) yumuşak geçişli zemin, alt menüde yuvarlak üst köşe ve gölge, simgeler yazı renginden türeyen ton, ilerleme çubuğu tema vurgu renginde. Renkler okuma temasıyla kendiliğinden değişir (Sepya, E-mürekkep, Yosun, Beyaz, Gece, Siyah… denendi).
+- Görünüm ayarları › Ekran › **Menü tasarımı: Mevcut / Kâğıt kart** — eski görünüm seçenek olarak duruyor.
+
 ## 183 (22.12.2026) · Okur: sol dokunuş tek elle okumada hep ileri
 - "Sol kenar da ileri çevirsin" açıkken sol tarafa dokunmak bazen geri götürüyordu. İki kök neden düzeltildi: (1) sayfanın solundaki kenar boşluğuna dokunma bu ayarı dikkate almıyordu; (2) kalem/fare desteği bildiren telefonlar dokunmatik sayılmıyordu. Dokunmatik algısı artık "herhangi bir dokunmatik giriş" ile yapılıyor.
 - Kaydırma daha kararlı: sayfa çevirmek için en az 80 px ve yatay hareketin dikeyin 2 katı olması gerekir; başparmak dokunuşundaki küçük kaymalar sayfayı geri çevirmez.
