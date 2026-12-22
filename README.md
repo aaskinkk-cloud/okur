@@ -7,6 +7,10 @@
 
 
 
+## 187 (22.12.2026) · Okur: kendi yazı tipini yükle; Kindle hissi iyileştirildi
+- **Kendi yazı tipin:** Görünüm ayarları › Yazı tipi listesinin altında "Yükle" — TTF, OTF, WOFF, WOFF2 (en çok 8 MB). Dosya denetlenir, bu cihazda saklanır, listede dosya adıyla görünür ve hemen seçilir; kitap sayfasına da uygulanır. "Değiştir" ve "Kaldır" ile yönetilir. Her cihazda ayrı yüklenir.
+- **Kindle dizgisi geliştirildi (Kindle temaları):** yazı e-mürekkep gibi biraz daha dolgun ve koyu (açık temalarda), daha düzgün heceleme sınırları, büyük ilk harf Kindle'daki gibi **2 satır** ve ince Baskerville, bölüm başlığı Kindle sayfasındaki gibi ince Baskerville, geniş harf aralıklı büyük harf, üstte ve altta geniş boşluk.
+
 ## 186 (22.12.2026) · Okur: alt menüde okuma kilidi
 - Üst sağdaki saat simgesinin (Okuma kilidi) aynısı alt menüye de eklendi: notlar · bütçe · görünüm ayarlarının yanında, kitaplığa dön okunun solunda. Aynı pencereyi açar; üstteki de yerinde.
 
