@@ -7,6 +7,10 @@
 
 
 
+## 189 (22.12.2026) · Okur: Kindle e-mürekkep renkleri fotoğraftan; yazı tipi yükleyici daha sağlam
+- Kindle · E-mürekkep: sayfa ve yazı rengi Kindle fotoğrafından ölçüldü — sayfa soğuk açık gri (#e2e1e5), yazı koyu gri (#36353b, siyah değil). Yapay kalınlaştırma (yazı konturu) kaldırıldı; Kindle'daki gibi daha ince ve gri. Satır aralığı 1,5, yazı boyutu %100.
+- Yazı tipi yükleyici: dosya türü uzantıdan değil içerikten anlaşılır (telefonda dosya adları uzantısız gelebiliyordu, ZIP bu yüzden açılmıyordu); aile ve stil yazı tipinin kendi ad tablosundan okunur; aynı aileden tek tek yüklenen dosyalar birbirini silmez, birleşir.
+
 ## 188 (22.12.2026) · Okur: yazı tipi yükleyici ZIP ve çoklu dosya alır
 - "Kendi yazı tipin › Yükle" artık birden çok dosya ya da **ZIP** kabul eder (en çok 25 MB). Dosya adlarından aile ve hâller çıkarılır; en eksiksiz aile seçilir (ör. Bookerly, Bookerly Display'den önce) ve **Normal, İtalik, Kalın, Kalın italik** tek adla kurulur. Her dosya denetlenir.
 - Dosyalar bu cihazda Blob olarak saklanır, kitap sayfalarına kısa blob: adresleriyle aktarılır (büyük yazı tipleri sayfayı yavaşlatmaz). Eski tek dosyalı yüklemeler çalışmaya devam eder.
