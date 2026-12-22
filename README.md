@@ -7,6 +7,10 @@
 
 
 
+## 190 (22.12.2026) · Okur: ayarlar yarım ekran; Kâğıt kart menüler kitaplık temasında
+- Okurken **Görünüm ve okuma** ayarları yarım ekran açılır (en çok ekranın %56'sı): üstte kitap görünür, yapılan ayar anında izlenir. Başlıktaki ⤢ düğmesi tam ekran ⇄ yarım ekran yapar; tercih hatırlanır.
+- **Kâğıt kart** üst/alt menü artık **kitaplık (ana sayfa) temasının** renklerini alır: Turkuaz'da turkuaz, Kâğıt'ta kahve-krem, Orman'da koyu yeşil, Göl'de açık yeşil… Simgeler ve ilerleme çubuğu temanın vurgu renginde. Ana sayfa teması değişince menüler de değişir. (189'da okuma sayfası temasına bağlanmıştı; düzeltildi.)
+
 ## 189 (22.12.2026) · Okur: Kindle e-mürekkep renkleri fotoğraftan; yazı tipi yükleyici daha sağlam
 - Kindle · E-mürekkep: sayfa ve yazı rengi Kindle fotoğrafından ölçüldü — sayfa soğuk açık gri (#e2e1e5), yazı koyu gri (#36353b, siyah değil). Yapay kalınlaştırma (yazı konturu) kaldırıldı; Kindle'daki gibi daha ince ve gri. Satır aralığı 1,5, yazı boyutu %100.
 - Yazı tipi yükleyici: dosya türü uzantıdan değil içerikten anlaşılır (telefonda dosya adları uzantısız gelebiliyordu, ZIP bu yüzden açılmıyordu); aile ve stil yazı tipinin kendi ad tablosundan okunur; aynı aileden tek tek yüklenen dosyalar birbirini silmez, birleşir.
