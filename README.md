@@ -7,6 +7,11 @@
 
 
 
+## 185 (22.12.2026) · Okur: sayfa imi menünün altında, Kindle sola dayalı ve Kindle dizgisi
+- Üst menü açıkken sayfa imi kurdelesi menünün altında görünür (menü simgelerinin üstüne binmez).
+- Kindle temaları varsayılan olarak **sola dayalı** (iki yana yaslamanın açtığı kelime boşlukları yok); Kindle teması kullananlarda bir kez sola çekildi.
+- **Kindle dizgisi** (Kindle temalarında açık, Ayarlar › "Kindle dizgisi" ile açılıp kapanır): harf çifti aralığı (kerning) ve bitişik harfler, doğal kelime ve harf aralığı, 1,5 em paragraf girintisi, paragraflar arası boşluk yok, sayfa başında/sonunda tek kalan satır yok, satır aralığı 1,42, yazı boyutu Kindle telefon varsayılanına yakın. Diğer hazır görünümler bu dizgiyi kapatır.
+
 ## 184 (22.12.2026) · Okur: Kâğıt kart menü tasarımı (temaya göre)
 - Üst ve alt menü için **Kâğıt kart** tasarımı (varsayılan): sayfa renginin biraz koyusu (koyu temada biraz açığı) yumuşak geçişli zemin, alt menüde yuvarlak üst köşe ve gölge, simgeler yazı renginden türeyen ton, ilerleme çubuğu tema vurgu renginde. Renkler okuma temasıyla kendiliğinden değişir (Sepya, E-mürekkep, Yosun, Beyaz, Gece, Siyah… denendi).
 - Görünüm ayarları › Ekran › **Menü tasarımı: Mevcut / Kâğıt kart** — eski görünüm seçenek olarak duruyor.
