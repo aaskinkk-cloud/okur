@@ -7,6 +7,10 @@
 
 
 
+## 183 (22.12.2026) · Okur: sol dokunuş tek elle okumada hep ileri
+- "Sol kenar da ileri çevirsin" açıkken sol tarafa dokunmak bazen geri götürüyordu. İki kök neden düzeltildi: (1) sayfanın solundaki kenar boşluğuna dokunma bu ayarı dikkate almıyordu; (2) kalem/fare desteği bildiren telefonlar dokunmatik sayılmıyordu. Dokunmatik algısı artık "herhangi bir dokunmatik giriş" ile yapılıyor.
+- Kaydırma daha kararlı: sayfa çevirmek için en az 80 px ve yatay hareketin dikeyin 2 katı olması gerekir; başparmak dokunuşundaki küçük kaymalar sayfayı geri çevirmez.
+
 ## 182 (22.12.2026) · Okur: Kindle tarzı temalar ve yeni yazı tipleri
 - Hazır görünümlere 5 Kindle teması: **E-mürekkep** (açık gri e-kitap ekranı), **Beyaz**, **Sepya**, **Yeşil**, **Siyah**. Hepsi: Literata Normal (Bookerly benzeri), iki yana yaslı + heceleme, girintili paragraf (boşluksuz), bölüm başında büyük ilk harf, ince süslemeli ve ince/büyük harf/harf aralıklı bölüm başlığı. "Yeni" etiketi E-mürekkep'te.
 - Yazı tiplerine eklendi (ücretsiz, SIL OFL, fonts/): **Kindle (Literata Normal)**, **Baskerville** (Libre Baskerville — Kindle'daki Baskerville), **Charter (Charis)**. "Modern serif" yığınına Charis eklendi: masaüstündeki Charter/Cambria yoksa (telefon) Charter karakterinde görünür.
