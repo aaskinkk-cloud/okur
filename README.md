@@ -7,6 +7,11 @@
 
 
 
+## 180 (22.12.2026) · Okur: alt menüde soluk künye (kitap adı · yazar)
+- Okurken ekranın ortasına dokununca açılan alt menünün en üstünde soluk, ortalı künye: kitap adı (en çok 2 satır) ve altında italik yazar adı; menüyle birlikte kaybolur.
+- Bozuk Türkçe karakterler gösterimde düzeltilir: UTF-8'in yanlış okunmuşu (Ã‡alÄ±kuÅŸu → Çalıkuşu), ISO-8859-9 bozukları (Reþat → Reşat) ve Türkçe karaktersiz yazılmış bilinen yazar/kitap adları (Bir Omur Boyunca → Bir Ömür Boyunca, Sait Faik Abasiyanik → Sait Faik Abasıyanık).
+- Künyeye dokununca başlık ve yazar elle düzeltilip kaydedilir (kitaplıkta da düzelir).
+
 ## 179 (16.12.2026) · "Yeni" düğmesi simge oldu; yarım ve bölünmüş alıntılar düzelir (Bütçe & Hedef 5.39)
 - Rastgele alıntı/zikir çubuğunda "Yeni … Getir" artık **Sil'in sağında simge**; sıra: ← · Sil · Yeni. Çubuk yine başta, tek satır ve sabit.
 - **Cümle ortasından başlayan alıntı:** kök neden, kitapta işaretlenen yerin cümlenin ortasından başlaması. Küçük harfle başlayan, 4+ kelimelik alıntının eksik başı kitabın kendisinden tamamlanır (EPUB ve PDF). Kısa kelime/deyim seçimlerine dokunulmaz; yeri kesin bulunamazsa alıntı olduğu gibi kalır.
