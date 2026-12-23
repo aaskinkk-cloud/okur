@@ -7,6 +7,10 @@
 
 
 
+## 199 (23.12.2026) · Okur: kapak penceresi dokununca kapanır
+- Başlık/yazar penceresinde kapağa ya da boş herhangi bir yere dokununca pencere kapanır, okuma sayfasına dönülür (sayfa çevrilmez). Yazı değiştirildiyse kapanmaz, yalnız klavye iner; Kaydet / Vazgeç ile çıkılır.
+- "Başlık" kaydedildikten sonra "Yazar" penceresinden çıkılırsa yeni başlık artık kaybolmaz.
+
 ## 198 (23.12.2026) · Okur: başlık/yazar penceresi tam ekran, büyük kapak
 - Kapak **başlığın üstünde ve büyük**; pencere tam ekran. Kapak kendi oranıyla, kırpılmadan görünür. Klavye açılınca kapak küçülür, kutu ve düğmeler görünür kalır.
 - Büyük kapak bulanık kalmasın diye kitabın dosyasından 1000 px genişlikte okunur (kaydedilmez; 80 MB üstü dosyada kitaplıktaki küçük kapak kalır).
