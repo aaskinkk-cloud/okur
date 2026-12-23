@@ -7,6 +7,12 @@
 
 
 
+## 195 (23.12.2026) · Okur: sayfa yönü oku
+- Sayfa çevrilince (dokunma, **sürükleme**, tuş) gidilen yönü gösteren büyük soluk ok yazının arkasında görünür: ileri → sağ ok, geri → sol ok. Ok dokunulan yeri değil **sayfanın gittiği yönü** gösterir ("Sol kenar da ileri" açıkken solda da sağ ok).
+- Çevirmeyi bekletmez: sayfa anında değişir, ok 0,32 sn'de söner, dokunuşları engellemez. Açık temada koyu, koyu temada açık renk. Kitabın başında/sonunda sayfa değişmiyorsa çıkmaz; kaydırmalı okumada kapalı. PDF sayfa kipinde de çalışır.
+- Ayarlar › **Sayfa yönü oku** ile kapatılır.
+- Düzeltme: EPUB'da sağa sürükleme (geri) tarayıcının kendi "geri" hareketine dönüşüp kitabı kapatabiliyordu; yatay sürükleme artık yalnız sayfa çevirir.
+
 ## 194 (22.12.2026) · Okur: "Kaldığın yer" sessiz
 - Kitap, en ileri okuduğun yerden geride açılırsa artık pencere çıkmaz: **sormadan en ileri yere geçer**, altta 4 saniye soluk şerit görünür — "Kaldığın yere geçildi · Konum … · %…  [Geri]". Geri'ye dokununca önceki konuma döner; dokunulmazsa kendiliğinden kaybolur.
 - Ayarlar › Yer imleri › **Kaldığın yer: Sessiz / Sor** — eski seçenek penceresi "Sor" ile duruyor. "Kaldığın yeri takip et" kapatılırsa hiçbir şey yapılmaz.
