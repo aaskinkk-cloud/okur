@@ -7,6 +7,11 @@
 
 
 
+## 198 (23.12.2026) · Okur: başlık/yazar penceresi tam ekran, büyük kapak
+- Kapak **başlığın üstünde ve büyük**; pencere tam ekran. Kapak kendi oranıyla, kırpılmadan görünür. Klavye açılınca kapak küçülür, kutu ve düğmeler görünür kalır.
+- Büyük kapak bulanık kalmasın diye kitabın dosyasından 1000 px genişlikte okunur (kaydedilmez; 80 MB üstü dosyada kitaplıktaki küçük kapak kalır).
+- Bu pencere açıkken geri tuşu kitabı değil yalnız pencereyi kapatır.
+
 ## 197 (23.12.2026) · Okur: başlık/yazar penceresinde kapak
 - Kitabın **Başlık** ve **Yazar** düzenleme pencerelerinde solda kitabın kapağı görünür (okuma ekranından da, kitaplık menüsünden de açılınca). Kapağı olmayan kitapta kitaplıktaki renkli kapak çıkar. Diğer pencereler değişmedi.
 
