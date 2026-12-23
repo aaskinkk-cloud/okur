@@ -7,6 +7,10 @@
 
 
 
+## 196 (23.12.2026) · Okur: Sakız Beyazı okuma teması
+- Tema ve parlaklık'a **Sakız Beyazı** eklendi (Beyaz'ın yanında): sayfa #f5f3e6 (kullanıcının renk kartelasından ölçüldü), yazı #2b2822. Yalnız renkleri değiştirir. PDF'te beyaz sayfa da bu tona yaklaşır.
+- Hazır görünümlere **Kindle · Sakız Beyazı** eklendi: Kindle dizgisi + bu renk. Diğer temalar değişmedi.
+
 ## 195 (23.12.2026) · Okur: sayfa yönü oku
 - Sayfa çevrilince (dokunma, **sürükleme**, tuş) gidilen yönü gösteren büyük soluk ok yazının arkasında görünür: ileri → sağ ok, geri → sol ok. Ok dokunulan yeri değil **sayfanın gittiği yönü** gösterir ("Sol kenar da ileri" açıkken solda da sağ ok).
 - Çevirmeyi bekletmez: sayfa anında değişir, ok 0,32 sn'de söner, dokunuşları engellemez. Açık temada koyu, koyu temada açık renk. Kitabın başında/sonunda sayfa değişmiyorsa çıkmaz; kaydırmalı okumada kapalı. PDF sayfa kipinde de çalışır.
