@@ -7,6 +7,9 @@
 
 
 
+## 197 (23.12.2026) · Okur: başlık/yazar penceresinde kapak
+- Kitabın **Başlık** ve **Yazar** düzenleme pencerelerinde solda kitabın kapağı görünür (okuma ekranından da, kitaplık menüsünden de açılınca). Kapağı olmayan kitapta kitaplıktaki renkli kapak çıkar. Diğer pencereler değişmedi.
+
 ## 196 (23.12.2026) · Okur: Sakız Beyazı okuma teması
 - Tema ve parlaklık'a **Sakız Beyazı** eklendi (Beyaz'ın yanında): sayfa #f5f3e6 (kullanıcının renk kartelasından ölçüldü), yazı #2b2822. Yalnız renkleri değiştirir. PDF'te beyaz sayfa da bu tona yaklaşır.
 - Hazır görünümlere **Kindle · Sakız Beyazı** eklendi: Kindle dizgisi + bu renk. Diğer temalar değişmedi.
