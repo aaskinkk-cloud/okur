@@ -7,6 +7,10 @@
 
 
 
+## 209 (24.12.2026) · Okur: Kindle · E-mürekkep varsayılanları, üst/alt boşluk
+- Kindle · E-mürekkep: kenar boşluğu 4, satır başı 18, satır sonu 18, çizgi–ekran kenarı 2, yazı boyutu %115.
+- Yeni ayar (telefon): Kenar boşlukları › **Üst ve alt boşluk** (Normal / Az). Az: yazı sistem çubuğunun hemen altından başlar, altta yaklaşık bir satır kalana kadar sürer; "yarım cümle bırakma" bu düzende uygulanmaz. E-mürekkep temasında varsayılan Az, diğer temalarda Normal.
+
 ## 208 (24.12.2026) · Okur: sabit okuma noktası (son okunan sayfa ve yer imleri)
 - Kitap **en son bıraktığın sayfada** açılır. Açılıştan sonra kendiliğinden "en ileri okuduğun yere" atlama kaldırıldı (Ayarlar › Yer imleri › Kaldığın yer: Son sayfa / En ileri / Sor).
 - Kaldığın yer artık metindeki sabit bir harf (bölüm + bölüm başından kaçıncı harf; Moon+ Reader'ın bilinen kayıt biçimindeki mantık). Yalnız sayfa çevirince ya da bir yere gidince değişir; yazı boyu, ekran boyu, tema değişince kaymaz. Metin yolu bozulsa bile harf sırası ve metinden bulunur.
