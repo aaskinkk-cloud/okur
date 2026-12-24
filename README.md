@@ -7,6 +7,10 @@
 
 
 
+## 206 (24.12.2026) · Okur: alıntıya dokununca kitaptaki yerine gider
+- Kapak ekranındaki alıntıya dokununca kitap o cümlede açılır, cümle birkaç saniye parlar (PDF'te sayfası açılır). Kitaplıktan açılan kapak ekranında da çalışır.
+- Kaldığın yer korunur: altta **Okuduğun yere dön** durur, geri tuşu da döndürür; uygulama kapansa bile kitap eski yerinden açılır. × ile ya da oradan 6 sayfa okuyunca yeni yer geçerli olur.
+
 ## 205 (24.12.2026) · Okur: kapak ekranı sade (paylaşım için)
 - "Kapağı değiştir" ve "Dokununca kapansın" gizli açılır; çerçevenin altındaki küçük ok açar, bir daha dokununca gizler. Gizliyken kapak daha büyük.
 - İşaretlenen cümlelerin altındaki "Senin işaretlediğin" yazısı kaldırıldı; bölüm adı varsa yalnız o yazar.
