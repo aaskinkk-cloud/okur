@@ -7,6 +7,12 @@
 
 
 
+## 203 (24.12.2026) · Okur: kapağı değiştir
+- Kapak ekranına **Kapağı değiştir** geldi: aynı kitabın farklı baskılarının kapakları Open Library'den (ücretsiz, anahtarsız) dizilir; arama kutusu düzenlenebilir. **Galeriden seç** ve **Google'da ara** da var.
+- Seçilen kapak önce büyük gösterilir: **Kapak yap** ile kalır, **Vazgeç** ile hiçbir şey değişmez.
+- Kitabın ilk kapağı hep saklanır (**Asıl kapağa dön**); son 6 seçilmiş kapak da listede durur. Kitap dosyası değişmez. Seçilen kapak çevrimdışı da görünür.
+- Geri tuşu adım adım döner: onay → seçme → kapak.
+
 ## 202 (24.12.2026) · Okur: üst menünün ortası kayar
 - Telefonda okuma ekranının üst menüsünde **geri** (solda) ve **ayarlar** (sağda) sabit; aradaki düğmeler sıkışmadan sağa sola kayar. Kameranın altında kalan düğme kaydırılıp açığa çıkarılır. Devamı olan kenar soluklaşır.
 
