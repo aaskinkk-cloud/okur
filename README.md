@@ -7,6 +7,14 @@
 
 
 
+## 208 (24.12.2026) · Okur: sabit okuma noktası (son okunan sayfa ve yer imleri)
+- Kitap **en son bıraktığın sayfada** açılır. Açılıştan sonra kendiliğinden "en ileri okuduğun yere" atlama kaldırıldı (Ayarlar › Yer imleri › Kaldığın yer: Son sayfa / En ileri / Sor).
+- Kaldığın yer artık metindeki sabit bir harf (bölüm + bölüm başından kaçıncı harf; Moon+ Reader'ın bilinen kayıt biçimindeki mantık). Yalnız sayfa çevirince ya da bir yere gidince değişir; yazı boyu, ekran boyu, tema değişince kaymaz. Metin yolu bozulsa bile harf sırası ve metinden bulunur.
+- Her sayfa çevirişte anında yazılır; uygulama aniden kapansa da kaybolmaz.
+- Yer imi şeridi, işaretli harfin ekrandaki gerçek yerine bakar; sayfa sınırına denk gelince kaybolmaz. Listeden seçilen yer imine sormadan gidilir.
+- Titreme: uygulamaya dönünce ekran boyu aynıysa sayfa yeniden çizilmez; başka bölümdeki yer imine giderken yalnız doğru sayfa görünür. Yeni açılan bölüm ilk karede sayfalanır.
+- Kod: düzen değiştiren işlem `rendition.display` çağırmaz, `R.yerineOtur()` çağırır.
+
 ## 207 (24.12.2026) · Okur: konuşma çizgisi hep satır başında
 - Bütün EPUB kitaplarda paragrafın içine gömülmüş konuşmalar ("— …") yeni satırdan, paragrafla aynı girintiyle başlar. Cümle ortasındaki ara söz çizgisine (— … —) dokunulmaz.
 - Kitabın metni değişmez; vurgular, yer imleri ve kaldığın yer kaymaz. Ayarlar › Satır bölme › **Konuşma çizgisi satır başında** ile kapatılır.
