@@ -7,6 +7,11 @@
 
 
 
+## 204 (24.12.2026) · Okur: kapak ekranında rastgele alıntı
+- Yazar adının altında yatık yazıyla kitaptan bir alıntı durur; altında bölümü/yeri yazar. **Yenile** düğmesi başka alıntı getirir, ekran her açıldığında da yenisi gelir.
+- Önce işaretlenen cümleler (tekrarsız), bitince kitabın içinden rastgele cümle. Konuşma satırları, künye ve çok kısa/uzun cümleler elenir. Her şey cihazda, internetsiz çalışır.
+- Metni olmayan (taranmış) kitapta bölüm hiç görünmez, eski düzen gelir. Ayarlar › Ekran › **Kapak ekranında alıntı** ile kapatılır.
+
 ## 203 (24.12.2026) · Okur: kapağı değiştir
 - Kapak ekranına **Kapağı değiştir** geldi: aynı kitabın farklı baskılarının kapakları Open Library'den (ücretsiz, anahtarsız) dizilir; arama kutusu düzenlenebilir. **Galeriden seç** ve **Google'da ara** da var.
 - Seçilen kapak önce büyük gösterilir: **Kapak yap** ile kalır, **Vazgeç** ile hiçbir şey değişmez.
