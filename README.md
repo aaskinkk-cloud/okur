@@ -7,6 +7,12 @@
 
 
 
+## 211 (24.12.2026) · Okur: yazı boyu değişince okunan yazı ekranda kalır
+- Yazı boyu (sağ kenar, A+/A−, ayarlar) değişince okunan ilk satır sayfanın en üst satırında kalır; arada başka sayfa görünmez, bölüm yeniden yüklenmez. İlk boyuta dönünce sayfalar da ilk hâline döner; kapatıp açınca aynı sayfa gelir.
+- "Cümleyi bölme" açıkken sayfa kırıkları yeni boya göre hemen hesaplanır.
+- Sol kenardan parlaklık ayarı daha hassas: 3 px yerine 8 px kaydırma = %1.
+- Kayıtlı konum bozuksa kitap artık "Kitap açılıyor" ekranında takılmaz.
+
 ## 210 (24.12.2026) · Okur: tema hafızası, alt bilgi, bütün Kindle temaları
 - Her hazır tema kendi ayarını hatırlar (yazı boyu, satır aralığı, kenarlar, yazı tipi…); bir temadaki değişiklik ötekine taşmaz. **İlk hâline döndür** düğmesi, değişen temada Varsayılan temalar bölümünde çıkar.
 - "Üst ve alt boşluk: Az" iken alttaki boş satırda silik bilgi: solda bölümde kalan sayfa, sağda kitabın yüzdesi. Kenar boşlukları › **Altta silik bilgi** ile kapanır.
