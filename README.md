@@ -7,6 +7,11 @@
 
 
 
+## 210 (24.12.2026) · Okur: tema hafızası, alt bilgi, bütün Kindle temaları
+- Her hazır tema kendi ayarını hatırlar (yazı boyu, satır aralığı, kenarlar, yazı tipi…); bir temadaki değişiklik ötekine taşmaz. **İlk hâline döndür** düğmesi, değişen temada Varsayılan temalar bölümünde çıkar.
+- "Üst ve alt boşluk: Az" iken alttaki boş satırda silik bilgi: solda bölümde kalan sayfa, sağda kitabın yüzdesi. Kenar boşlukları › **Altta silik bilgi** ile kapanır.
+- Bütün Kindle temaları (E-mürekkep, Beyaz, Sakız Beyazı, Sepya, Yeşil, Siyah) aynı kenar, boyut (%115) ve satır düzeninde.
+
 ## 209 (24.12.2026) · Okur: Kindle · E-mürekkep varsayılanları, üst/alt boşluk
 - Kindle · E-mürekkep: kenar boşluğu 4, satır başı 18, satır sonu 18, çizgi–ekran kenarı 2, yazı boyutu %115.
 - Yeni ayar (telefon): Kenar boşlukları › **Üst ve alt boşluk** (Normal / Az). Az: yazı sistem çubuğunun hemen altından başlar, altta yaklaşık bir satır kalana kadar sürer; "yarım cümle bırakma" bu düzende uygulanmaz. E-mürekkep temasında varsayılan Az, diğer temalarda Normal.
