@@ -21,3 +21,4 @@ Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunu
 - **popstate sırası:** Window'da capture ile önce çalışmayı bekleme; popstate dinleyicileri kayıt sırasıyla çalışır. Geri tuşunu kesecek dinleyici okuyucununkinden önce kaydedilmeli. (23.12.2026, 198)
 - **Klavye kendiliğinden açılmasın:** Bakıp geçilen (kapak, bilgi) ekranlarda yazı kutusuna otomatik odaklanma; klavye yalnız kutuya dokununca çıksın. Ahmet'in telefonunda klavye görünen alanı küçültmüyor, sayfayı itiyor; yalnız visualViewport'a güvenme. (24.12.2026, 199 → 200)
 - **Yeni tasarım onayı:** Bir ekranın görünümü yenilenecekse önce örnek görsel gösterilir, onaydan sonra uygulanır. (24.12.2026)
+- **Üst menü ve ön kamera:** Ahmet'in telefonunda ön kamera ortada ve üst menünün üstüne geliyor. Düğmeleri sığdırmak için sıkıştırma; ilk ve son düğme sabit, ortası kayan band olsun ve her genişlikte kayma payı kalsın. (24.12.2026, 200 → 202)

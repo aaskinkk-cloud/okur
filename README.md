@@ -7,6 +7,9 @@
 
 
 
+## 202 (24.12.2026) · Okur: üst menünün ortası kayar
+- Telefonda okuma ekranının üst menüsünde **geri** (solda) ve **ayarlar** (sağda) sabit; aradaki düğmeler sıkışmadan sağa sola kayar. Kameranın altında kalan düğme kaydırılıp açığa çıkarılır. Devamı olan kenar soluklaşır.
+
 ## 201 (24.12.2026) · Okur: kapak ekranı "Kitap sayfası" tasarımı
 - Kitabın adına dokununca açılan ekran yenilendi: sakız beyazı zemin, ince çerçeve, büyük kapak, süs, ad ve yazar (EB Garamond). Koyu temada aynı düzen koyu zeminle gelir.
 - Ada ya da yazara dokununca **aynı ekranda** ikisi birlikte düzenlenir; klavye yalnız o zaman çıkar.
