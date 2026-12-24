@@ -7,6 +7,11 @@
 
 
 
+## 207 (24.12.2026) · Okur: konuşma çizgisi hep satır başında
+- Bütün EPUB kitaplarda paragrafın içine gömülmüş konuşmalar ("— …") yeni satırdan, paragrafla aynı girintiyle başlar. Cümle ortasındaki ara söz çizgisine (— … —) dokunulmaz.
+- Kitabın metni değişmez; vurgular, yer imleri ve kaldığın yer kaymaz. Ayarlar › Satır bölme › **Konuşma çizgisi satır başında** ile kapatılır.
+- Düzeltme: satır bölme açıkken, bölünen yerden sonra gelen italik/kalın yazıdaki vurgu ve yer imleri bulunamayabiliyordu; konum çözme kökten düzeltildi.
+
 ## 206 (24.12.2026) · Okur: alıntıya dokununca kitaptaki yerine gider
 - Kapak ekranındaki alıntıya dokununca kitap o cümlede açılır, cümle birkaç saniye parlar (PDF'te sayfası açılır). Kitaplıktan açılan kapak ekranında da çalışır.
 - Kaldığın yer korunur: altta **Okuduğun yere dön** durur, geri tuşu da döndürür; uygulama kapansa bile kitap eski yerinden açılır. × ile ya da oradan 6 sayfa okuyunca yeni yer geçerli olur.

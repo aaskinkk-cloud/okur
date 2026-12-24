@@ -23,3 +23,4 @@ Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunu
 - **Yeni tasarım onayı:** Bir ekranın görünümü yenilenecekse önce örnek görsel gösterilir, onaydan sonra uygulanır. (24.12.2026)
 - **Üst menü ve ön kamera:** Ahmet'in telefonunda ön kamera ortada ve üst menünün üstüne geliyor. Düğmeleri sığdırmak için sıkıştırma; ilk ve son düğme sabit, ortası kayan band olsun ve her genişlikte kayma payı kalsın. (24.12.2026, 200 → 202)
 - **Bakmak için atlama konumu bozmasın:** Alıntı, arama gibi "bir bakıp dönme" atlamalarında kaldığın yer ve en ileri okunan yer değişmemeli (RUI._gezi) ve dönüş düğmesi (RUI.lnk) olmalı. (24.12.2026, 206)
+- **Konuşma çizgisi:** Bütün kitaplarda "— …" ile başlayan konuşma satır başından (paragraf girintisiyle) başlar; ara söz çizgisi bölünmez. Metne işaret eklenince konum gidiş-dönüşünü (CFI) italik içeren örnekle ölç. (24.12.2026, 207)
