@@ -7,6 +7,13 @@
 
 
 
+## 201 (24.12.2026) · Okur: kapak ekranı "Kitap sayfası" tasarımı
+- Kitabın adına dokununca açılan ekran yenilendi: sakız beyazı zemin, ince çerçeve, büyük kapak, süs, ad ve yazar (EB Garamond). Koyu temada aynı düzen koyu zeminle gelir.
+- Ada ya da yazara dokununca **aynı ekranda** ikisi birlikte düzenlenir; klavye yalnız o zaman çıkar.
+- Altta **Dokununca kapansın** anahtarı. Kapalıyken boş yere dokunmak ekranı kapatmaz; geri tuşu ya da sağ üstteki × kapatır.
+- Ayarlar › Ekran: **Kapak ekranı** (Kitap sayfası / Önceki) ve aynı anahtar. Önceki görünüm duruyor.
+- Düzeltme: klavye açıkken Kaydet/Vazgeç'e basınca yerleşim kayıp dokunuşun boşa gitmesi önlendi.
+
 ## 200 (24.12.2026) · Okur: klavye yalnız dokununca, ayarlar düğmesi sağda
 - Kapaklı Başlık/Yazar penceresi açılınca klavye çıkmaz; yalnız yazı kutusuna dokununca çıkar.
 - Klavye açıkken kapak ekranın dışına taşmaz: pencere klavyenin üstünde kalan alana sığar, kapak küçülür.
