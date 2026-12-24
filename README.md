@@ -7,6 +7,11 @@
 
 
 
+## 200 (24.12.2026) · Okur: klavye yalnız dokununca, ayarlar düğmesi sağda
+- Kapaklı Başlık/Yazar penceresi açılınca klavye çıkmaz; yalnız yazı kutusuna dokununca çıkar.
+- Klavye açıkken kapak ekranın dışına taşmaz: pencere klavyenin üstünde kalan alana sığar, kapak küçülür.
+- Okuma ekranının üst menüsünde **Görünüm ayarları** düğmesi en sola yakın yerinden **en sağa** alındı; simgeler ekrana sığmayıp kaysa da sağda sabit görünür.
+
 ## 199 (23.12.2026) · Okur: kapak penceresi dokununca kapanır
 - Başlık/yazar penceresinde kapağa ya da boş herhangi bir yere dokununca pencere kapanır, okuma sayfasına dönülür (sayfa çevrilmez). Yazı değiştirildiyse kapanmaz, yalnız klavye iner; Kaydet / Vazgeç ile çıkılır.
 - "Başlık" kaydedildikten sonra "Yazar" penceresinden çıkılırsa yeni başlık artık kaybolmaz.

@@ -19,3 +19,5 @@ Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunu
 - **Dokunma kuralı (touch-action) yan etkisi:** Kitap çerçevesinde `touch-action:pan-y` sürüklemeden sonraki dokunuşu ~1 sn yutuyor. Tarayıcı hareketini kapatmak için yatay touchmove'da preventDefault kullan; sürükleme değişince "sürükle + hemen dokun" sırasını eski sürümle karşılaştırarak dene. (23.12.2026, 195)
 - **Kapak yerleşimi:** Kullanıcı bir pencereye kitap kapağı isterse küçük resim değil, başlığın üstünde büyük kapak bekler; pencere tam ekran olabilir. (23.12.2026, 197 → 198)
 - **popstate sırası:** Window'da capture ile önce çalışmayı bekleme; popstate dinleyicileri kayıt sırasıyla çalışır. Geri tuşunu kesecek dinleyici okuyucununkinden önce kaydedilmeli. (23.12.2026, 198)
+- **Klavye kendiliğinden açılmasın:** Bakıp geçilen (kapak, bilgi) ekranlarda yazı kutusuna otomatik odaklanma; klavye yalnız kutuya dokununca çıksın. Ahmet'in telefonunda klavye görünen alanı küçültmüyor, sayfayı itiyor; yalnız visualViewport'a güvenme. (24.12.2026, 199 → 200)
+- **Yeni tasarım onayı:** Bir ekranın görünümü yenilenecekse önce örnek görsel gösterilir, onaydan sonra uygulanır. (24.12.2026)
