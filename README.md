@@ -7,6 +7,10 @@
 
 
 
+## 205 (24.12.2026) · Okur: kapak ekranı sade (paylaşım için)
+- "Kapağı değiştir" ve "Dokununca kapansın" gizli açılır; çerçevenin altındaki küçük ok açar, bir daha dokununca gizler. Gizliyken kapak daha büyük.
+- İşaretlenen cümlelerin altındaki "Senin işaretlediğin" yazısı kaldırıldı; bölüm adı varsa yalnız o yazar.
+
 ## 204 (24.12.2026) · Okur: kapak ekranında rastgele alıntı
 - Yazar adının altında yatık yazıyla kitaptan bir alıntı durur; altında bölümü/yeri yazar. **Yenile** düğmesi başka alıntı getirir, ekran her açıldığında da yenisi gelir.
 - Önce işaretlenen cümleler (tekrarsız), bitince kitabın içinden rastgele cümle. Konuşma satırları, künye ve çok kısa/uzun cümleler elenir. Her şey cihazda, internetsiz çalışır.
