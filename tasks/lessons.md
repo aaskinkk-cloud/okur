@@ -29,3 +29,4 @@ Kullanıcının düzelttiği hatalardan çıkan kurallar. Oturum başında okunu
 - **Uzun iş:** Süre uzayacaksa bunu baştan söyle; testleri toplu ve paralel çalıştır. (24.12.2026, 211)
 - **Yeni ses motoru:** Rakam, yüzde, saat ve Roma rakamı içeren cümlelerle konuşma tanımaya dinletilerek denenir; motor rakamı okuyamıyorsa yazıya çevrilir. Okur `stOkunus` ile Stüdyo `OkunusTr` birlikte değişir. (25.12.2026, 212)
 - **Telefonun sesi:** APK (WebView) içinde `speechSynthesis` yoktur; telefon sesi yalnız `OkurSes` köprüsüyle gelir. Samsung motoru One UI 7+ üçüncü taraf uygulamalara kapalı; söz vermeden önce bunu söyle. (25.12.2026, 213)
+- **Yeni özellik görünür olmalı:** Yeni ses/seçenek kapalı bir açılır kutunun içinde bırakılmaz; kullanıldığı yerden (okuma çubuğu) tek dokunuşla ulaşılır. Yayından önce "kullanıcı bunu ilk bakışta görür mü?" diye ekran görüntüsüyle bakılır. (25.12.2026, 214)

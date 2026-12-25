@@ -7,6 +7,10 @@
 
 
 
+## 214 (25.12.2026) · Okur: Ses seç
+- Bütün sesler (telefonun sesleri, film sesleri, önceki sesler) tek listede: ▶ dinletir, satıra dokununca seçilir, okuma kaldığı yerden sürer.
+- Giriş: okurken alttaki çubukta sesin adı; Ayarlar › Sesli okuma başındaki "Ses seç" düğmesi. Eski ses ayarları yerinde.
+
 ## 213 (25.12.2026) · Okur (APK): telefonun kendi sesleri
 - Ayarlar › Sesli okuma › Telefonun sesi: APK artık telefonda kurulu Türkçe sesleri (Google; telefon izin veriyorsa Samsung) kullanır. Kök neden: WebView'de speechSynthesis yok; `SesMotoru.java` Android'in resmi TextToSpeech yoluna köprü kurar, okur.html aynı arayüzü sağlar (kelime takibi dahil).
 - Ses ayarları: Aç (Android metin okuma ayarları) ve Yenile düğmeleri. Samsung motoru kurulu ama kapalıysa nedeni yazılır.
