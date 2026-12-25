@@ -54,6 +54,8 @@ public class MainActivity extends Activity {
     private boolean sayfaHata = false;
     private static final int DOSYA_SEC = 41;
     private WebView web;
+    private SesMotoru sesMotoru;
+    @Override protected void onDestroy() { if (sesMotoru != null) sesMotoru.kapat(); super.onDestroy(); }
     private ValueCallback<Uri[]> dosyaCb;
     private android.widget.FrameLayout kap;
     private int kameraPx = 0;
@@ -106,6 +108,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " OkurAndroid/1");
         web.addJavascriptInterface(new Kopru(), "OkurAndroid");
+        sesMotoru = new SesMotoru(this, web); web.addJavascriptInterface(sesMotoru, "OkurSes"); // telefonun sesleri
 
         web.setWebViewClient(new WebViewClient() {
             /* 1.13: dış bağlantı (Trendyol, Hepsiburada, LCW, Decathlon…) uygulamanın içinde açılmasın: ana çerçevede başka siteye geçiş

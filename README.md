@@ -7,6 +7,12 @@
 
 
 
+## 213 (25.12.2026) · Okur (APK): telefonun kendi sesleri
+- Ayarlar › Sesli okuma › Telefonun sesi: APK artık telefonda kurulu Türkçe sesleri (Google; telefon izin veriyorsa Samsung) kullanır. Kök neden: WebView'de speechSynthesis yok; `SesMotoru.java` Android'in resmi TextToSpeech yoluna köprü kurar, okur.html aynı arayüzü sağlar (kelime takibi dahil).
+- Ses ayarları: Aç (Android metin okuma ayarları) ve Yenile düğmeleri. Samsung motoru kurulu ama kapalıysa nedeni yazılır.
+- Sınır: One UI 7 ve sonrasında Samsung kendi seslerini yalnız Samsung uygulamalarına açar; bu engel aşılmaz.
+- Yeni APK gerekir: releases/download/android/okur.apk
+
 ## 212 (25.12.2026) · Okur: "Çörtük Elmalar" film sesleri
 - Ayarlar › Sesli okuma › Okur sesi › Ses: filmdeki Anlatıcı, Esnaf, Çocuk sesleri ve aynı motorun 5 kadın + 3 erkek sesi eklendi. Önceki sesler (Fahrettin, Fettah, DFKI) duruyor; seçili ses kendiliğinden değişmez.
 - Motor: Supertonic 3 (kod MIT, model OpenRAIL-M), ONNX Runtime Web 1.31 ile cihazda çalışır. Bir kez ≈ 160 MB iner, sonra internetsiz; bütün film sesleri aynı dosyaları kullanır.
