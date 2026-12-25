@@ -7,6 +7,12 @@
 
 
 
+## 212 (25.12.2026) · Okur: "Çörtük Elmalar" film sesleri
+- Ayarlar › Sesli okuma › Okur sesi › Ses: filmdeki Anlatıcı, Esnaf, Çocuk sesleri ve aynı motorun 5 kadın + 3 erkek sesi eklendi. Önceki sesler (Fahrettin, Fettah, DFKI) duruyor; seçili ses kendiliğinden değişmez.
+- Motor: Supertonic 3 (kod MIT, model OpenRAIL-M), ONNX Runtime Web 1.31 ile cihazda çalışır. Bir kez ≈ 160 MB iner, sonra internetsiz; bütün film sesleri aynı dosyaları kullanır.
+- Cümle bütün okunur, sonraki iki cümle önceden hazırlanır; kalite telefonun hızına göre ayarlanır (4–8 adım), MP3/WAV kaydında 12 adım.
+- Sayı, saat, tarih, yüzde ve Roma rakamı okunuşuyla seslendirilir (Stüdyo `OkunusTr` ile aynı kurallar).
+
 ## 211 (24.12.2026) · Okur: yazı boyu değişince okunan yazı ekranda kalır
 - Yazı boyu (sağ kenar, A+/A−, ayarlar) değişince okunan ilk satır sayfanın en üst satırında kalır; arada başka sayfa görünmez, bölüm yeniden yüklenmez. İlk boyuta dönünce sayfalar da ilk hâline döner; kapatıp açınca aynı sayfa gelir.
 - "Cümleyi bölme" açıkken sayfa kırıkları yeni boya göre hemen hesaplanır.
