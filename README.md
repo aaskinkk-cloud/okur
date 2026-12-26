@@ -7,6 +7,10 @@
 
 
 
+## 218 (27.12.2026) · Okur: sayfa yönü oku alt satırda
+- Varsayılan yer alt bilgi satırı: geri oku "Bölümde … sayfa kaldı" yazısının solunda, ileri oku yüzdenin sağında. Kenar boşluğunda durur, satırı genişletmez.
+- Ortadaki büyük ok seçenek olarak kaldı: Ayarlar › Sayfa düzeni › Okun yeri (Altta / Ortada).
+
 ## 217 (27.12.2026) · Okur: sayfa yönü oku daha uzun görünür
 - Ok 0,3 sn yerine yaklaşık 1,8 sn görünür (1,3 sn sabit, 0,5 sn sönme). Arka arkaya çevirmede her seferinde yönü yenilenir; çevirmeyi bekletmez.
 
