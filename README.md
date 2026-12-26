@@ -7,6 +7,11 @@
 
 
 
+## 215 (27.12.2026) · Okur: Raf görünümü ve kendi rafların
+- Kitaplığım başlığının sağında üç görünüm: Kapak, Liste, Raf (ilk ikisi değişmedi; süzgeç satırındaki eski geçiş düğmesinin yerine geldi).
+- Raf: ahşap raflarda kitap sırtları; sırt rengi kapaktan alınır, her rafın ilk kitabı yüzü dönük durur. Okuyorum, Favoriler, Başlanmamış, Okuduklarım kendiliğinden oluşur. Tahtaya dokun: rafın tamamı; kitaba dokun: aç; basılı tut: kitap menüsü.
+- Kendi rafların: + Yeni raf; raftaki ⋮ ile kitap koy/çıkar, adını değiştir, taşı, sil (kitaplar silinmez); kitap menüsünde Rafa koy. Raflar yedeğe dahildir.
+
 ## 214 (25.12.2026) · Okur: Ses seç
 - Bütün sesler (telefonun sesleri, film sesleri, önceki sesler) tek listede: ▶ dinletir, satıra dokununca seçilir, okuma kaldığı yerden sürer.
 - Giriş: okurken alttaki çubukta sesin adı; Ayarlar › Sesli okuma başındaki "Ses seç" düğmesi. Eski ses ayarları yerinde.
