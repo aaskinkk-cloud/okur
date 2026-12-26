@@ -7,6 +7,9 @@
 
 
 
+## 217 (27.12.2026) · Okur: sayfa yönü oku daha uzun görünür
+- Ok 0,3 sn yerine yaklaşık 1,8 sn görünür (1,3 sn sabit, 0,5 sn sönme). Arka arkaya çevirmede her seferinde yönü yenilenir; çevirmeyi bekletmez.
+
 ## 216 (27.12.2026) · Okur: raftaki kitaplar gerçek kitabı yansıtır
 - Kalınlık gerçek sayfa sayısından: EPUB'da basılı sayfa listesi, yoksa metnin uzunluğu (1600 harf ≈ 1 sayfa); PDF'te gerçek sayfa. Bir kez hesaplanıp `b.syf`te saklanır; kitap menüsünde de yazar.
 - Sırt, kapağın sol kenarının devamıdır; yazı rengi kapaktaki okunaklı renktir. Uydurma etiket, şerit ve kabartmalar kaldırıldı.
