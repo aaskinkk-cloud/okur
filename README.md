@@ -7,6 +7,11 @@
 
 
 
+## 216 (27.12.2026) · Okur: raftaki kitaplar gerçek kitabı yansıtır
+- Kalınlık gerçek sayfa sayısından: EPUB'da basılı sayfa listesi, yoksa metnin uzunluğu (1600 harf ≈ 1 sayfa); PDF'te gerçek sayfa. Bir kez hesaplanıp `b.syf`te saklanır; kitap menüsünde de yazar.
+- Sırt, kapağın sol kenarının devamıdır; yazı rengi kapaktaki okunaklı renktir. Uydurma etiket, şerit ve kabartmalar kaldırıldı.
+- Boylar roman boyunda (kapağın en-boy oranına göre 152–168 px); ad sırta sığan en büyük yazıyla yazılır.
+
 ## 215 (27.12.2026) · Okur: Raf görünümü ve kendi rafların
 - Kitaplığım başlığının sağında üç görünüm: Kapak, Liste, Raf (ilk ikisi değişmedi; süzgeç satırındaki eski geçiş düğmesinin yerine geldi).
 - Raf: ahşap raflarda kitap sırtları; sırt rengi kapaktan alınır, her rafın ilk kitabı yüzü dönük durur. Okuyorum, Favoriler, Başlanmamış, Okuduklarım kendiliğinden oluşur. Tahtaya dokun: rafın tamamı; kitaba dokun: aç; basılı tut: kitap menüsü.
