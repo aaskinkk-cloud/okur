@@ -7,6 +7,11 @@
 
 
 
+## 221 (27.12.2026) · Okur: çift dokununca sesli okuma, ses hatası düzeltmesi
+- **Çift dokunma:** Kitabın herhangi bir yerine çift dokununca sesli okuma başlar, yeniden çift dokununca kapanır (EPUB ve PDF, dokunmatik). Ayarlar › Sesli okuma › "Çift dokununca sesli oku", varsayılan açık. Kenarda tek dokunuş sayfayı beklemeden çevirir; ortada menü 0,3 sn sonra açılır. Fareyle çift tık eskisi gibi kelime seçer.
+- **Düzeltme:** Yeni APK'da, ses dosyaları telefona yerleştikten sonraki açılışlarda "Cannot access 'p' before initialization" uyarısı çıkıp ses başlamıyordu (219'da oluşmuştu).
+- **Düzeltme:** Sesli okuma tam başlarken kapatılırsa kelime takibi arka planda sürüp sayfayı geri çekebiliyordu.
+
 ## 220 (27.12.2026) · Okur & Bütçe: yavaş internette de hemen açılır
 - Açılış artık telefondaki kopyadan yapılır, internetin hızına bağlı değildir (`sw.js`). Eskiden sunucu yanıt verip yavaş indirdiğinde sayfanın tamamı beklenir, ekran boş kalırdı.
 - Yeni sürüm arka planda iner; tüm sayfalar eksiksiz inmeden devreye girmez, yarım kalırsa eski sürüm çalışır. Hazır olunca "Yeni sürüm hazır · Yenile" çıkar; sayfa kendiliğinden zorla yenilenmez.
