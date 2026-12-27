@@ -7,6 +7,12 @@
 
 
 
+## 219 (27.12.2026) · Okur: Anlatıcı modu
+- **Anlatıcı modu** (Ses seç › Film sesleri, varsayılan açık): Çörtük Elmalar filmindeki ses ayarı — 16 adıma kadar üretim, 70 Hz altı süzme, düzey eşitleme, hafif doyurma, cümle sonlarında nefes payı. Kapatılınca önceki hızlı okuma.
+- **Yerel motor (yeni APK):** Film sesleri tarayıcı yerine telefonun işlemcisinde çalışır (`FilmMotor.java`, `FilmKopru.java`; ONNX Runtime 1.24.3, MIT). Ses dosyaları bir kez uygulamanın alanına taşınır. Telefon yetişemezse adım kendiliğinden azalır. Tarayıcıda ve eski APK'da eski yol sürer.
+- Film seslerinin okuma hızı ayrı hatırlanır (1.0x = filmdeki hız); diğer seslerin hızı değişmez.
+- APK derlemesinde motor gerçek modelle sınanır (`FilmMotorTest`).
+
 ## 218 (27.12.2026) · Okur: sayfa yönü oku alt satırda
 - Varsayılan yer alt bilgi satırı: geri oku "Bölümde … sayfa kaldı" yazısının solunda, ileri oku yüzdenin sağında. Kenar boşluğunda durur, satırı genişletmez.
 - Ortadaki büyük ok seçenek olarak kaldı: Ayarlar › Sayfa düzeni › Okun yeri (Altta / Ortada).
