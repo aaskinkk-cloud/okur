@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><style id="yakinlastirma-yok">/* 132: iki parmakla sayfa büyüyüp küçülmez (uygulama gibi). PDF'nin kendi yakınlaştırması dokunuş olaylarıyla çalışır, etkilenmez. */html,body{touch-action:pan-x pan-y}</style>
 <title>Okur &amp; Bütçe</title>
-<meta name="surum" content="219" data-ad="Okur &amp; Bütçe" data-tarih="27.12.2026">
+<meta name="surum" content="220" data-ad="Okur &amp; Bütçe" data-tarih="27.12.2026">
 <meta name="theme-color" content="#eef0ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -173,12 +173,14 @@ window.OB_KABUK=true;
       let son=0;const kontrol=()=>{if(Date.now()-son<60000)return;son=Date.now();
         /* v124: sunucudaki SAYFANIN kendi sürümüyle karşılaştır (sw.js ile değil): sürüm numaraları elle eşitlenmese de "Yeni sürüm hazır" döngüye girmez */
         fetch('index.html?k='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const x=/<meta name="surum" content="(\d+)"/.exec(t||'');const bu=parseInt($('meta[name=surum]').content,10)||0;
-          if(x&&+x[1]>bu){reg.update().catch(()=>{});if(!sessionStorage.getItem('tazeOto')){sessionStorage.setItem('tazeOto','1');setTimeout(tazeYukle,1500)}else setTimeout(()=>{if(!$('#obUpd'))afis()},8000)}else sessionStorage.removeItem('tazeOto')}).catch(()=>{})};
+          if(!(x&&+x[1]>bu))return;
+            /* 220: sayfa ağdan zorla yenilenmez; yeni sürüm arka planda iner, devreye girince (controllerchange) bildirim çıkar. sw.js değişmemişse bildirim yine çıkar, Yenile ağdan alır */
+            reg.update().then(()=>{if(!reg.installing&&!reg.waiting)setTimeout(()=>afis(tazeYukle),3000)}).catch(()=>{})}).catch(()=>{})};
       kontrol();document.addEventListener('visibilitychange',()=>{if(!document.hidden)kontrol()})}).catch(()=>{});
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}afis()});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}afis(()=>location.reload())});
     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
-  function afis(){if($('#obUpd'))return;const b=document.createElement('div');b.id='obUpd';b.setAttribute('role','status');
-    b.innerHTML='<span>Yeni sürüm hazır</span><button type="button">Yenile</button>';b.querySelector('button').onclick=tazeYukle;body.appendChild(b)}
+  function afis(yenile){if($('#obUpd'))return;const b=document.createElement('div');b.id='obUpd';b.setAttribute('role','status');
+    b.innerHTML='<span>Yeni sürüm hazır</span><button type="button">Yenile</button>';b.querySelector('button').onclick=yenile;body.appendChild(b)}
   function tazeYukle(){try{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage('taze')}catch(e){}setTimeout(()=>{location.replace(location.pathname+'?taze='+Date.now())},150)}
 })();
 </script>

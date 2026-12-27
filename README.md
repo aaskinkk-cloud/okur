@@ -7,6 +7,11 @@
 
 
 
+## 220 (27.12.2026) · Okur & Bütçe: yavaş internette de hemen açılır
+- Açılış artık telefondaki kopyadan yapılır, internetin hızına bağlı değildir (`sw.js`). Eskiden sunucu yanıt verip yavaş indirdiğinde sayfanın tamamı beklenir, ekran boş kalırdı.
+- Yeni sürüm arka planda iner; tüm sayfalar eksiksiz inmeden devreye girmez, yarım kalırsa eski sürüm çalışır. Hazır olunca "Yeni sürüm hazır · Yenile" çıkar; sayfa kendiliğinden zorla yenilenmez.
+- Yazı tipleri her sürümde yeniden indirilmez.
+
 ## 219 (27.12.2026) · Okur: Anlatıcı modu
 - **Anlatıcı modu** (Ses seç › Film sesleri, varsayılan açık): Çörtük Elmalar filmindeki ses ayarı — 16 adıma kadar üretim, 70 Hz altı süzme, düzey eşitleme, hafif doyurma, cümle sonlarında nefes payı. Kapatılınca önceki hızlı okuma.
 - **Yerel motor (yeni APK):** Film sesleri tarayıcı yerine telefonun işlemcisinde çalışır (`FilmMotor.java`, `FilmKopru.java`; ONNX Runtime 1.24.3, MIT). Ses dosyaları bir kez uygulamanın alanına taşınır. Telefon yetişemezse adım kendiliğinden azalır. Tarayıcıda ve eski APK'da eski yol sürer.
