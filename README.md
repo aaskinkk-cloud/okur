@@ -7,6 +7,9 @@
 
 
 
+## 224 (28.12.2026) · Okur: yatayda varsayılan tek sütun
+- Yatay okuma tek sütunla açılır; iki sütun alt menüdeki düğmeden veya Ayarlar › "Yatayda sütun"dan seçilir. Önceki seçim bir kez tek sütuna alınır.
+
 ## 223 (28.12.2026) · Okur: yatayda tek sütun seçeneği
 - Yatayda alt menüde döndürme düğmesinin yanında **tek / iki sütun** düğmesi; aynı seçenek Ayarlar'da "Yatayda sütun". Seçim hatırlanır, okunan kelime yerinde kalır. Varsayılan iki sütundur. Yalnız mobilde görünür; yeni APK gerekmez.
 
