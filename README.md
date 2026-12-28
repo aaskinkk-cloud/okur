@@ -7,6 +7,10 @@
 
 
 
+## 226 (28.12.2026) · Okur (bilgisayar): sekme değişince titreme ve kaybolma düzeldi
+- **Kök neden:** Sekmeye dönünce yapılan "sayfa boş mu" denetimi ekranın tam ortasına bakıyordu; iki sayfalı görünümde orası cilt boşluğudur. Dolu sayfa boş sanılıp kitap baştan kuruluyordu. Artık sol ve sağ sayfaya da bakılır.
+- "Sağ sayfada oku" görünümünde pencere boyu değişince bölüm silinip yeniden yüklenmez, yerinde düzenlenir.
+
 ## 225 (28.12.2026) · Okur (bilgisayar): iki sayfa arasında gidip gelme düzeldi
 - **Kök neden:** "Sağ sayfada oku" düzeninde sayfa adımı bir sütun olmalıyken her yeniden ölçmede iki sütuna sıfırlanıyordu; iki farklı yer hesaplanıp sayfa gidip geliyordu. Adım ölçüldüğü anda sabitlenir.
 - Her çevirişte bir sayfa ilerler (ikişer atlıyordu); bölüm sonundaki fazladan boş sayfa kalktı; "Bölüm 6/15" sayacı gerçek sayfa sayısını gösterir.
