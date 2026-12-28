@@ -7,6 +7,9 @@
 
 
 
+## 223 (28.12.2026) · Okur: yatayda tek sütun seçeneği
+- Yatayda alt menüde döndürme düğmesinin yanında **tek / iki sütun** düğmesi; aynı seçenek Ayarlar'da "Yatayda sütun". Seçim hatırlanır, okunan kelime yerinde kalır. Varsayılan iki sütundur. Yalnız mobilde görünür; yeni APK gerekmez.
+
 ## 222 (28.12.2026) · Okur: yatay okuma (APK 1.19)
 - **Yatay/dikey düğmesi:** Kitapta alt menüde yüzdenin sağında. Dokun → yatay, yeniden dokun → dikey. Son seçim kitap yeniden açılınca sürer; kitaplık ve Bütçe telefonun kendi yönünde açılır. Döndürme için APK 1.19 gerekir (`OkurAndroid.yon`).
 - **Kindle düzeni:** Yatayda iki sütun; yazı çok büyükse kendiliğinden tek sütun. "İki sayfa yan yana: Kapalı" ise hep tek. Telefon yan tutulunca bilgisayar değil telefon düzeni kullanılır (dar kenar, dolu sayfa, ön kamera payı).
