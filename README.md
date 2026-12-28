@@ -7,6 +7,13 @@
 
 
 
+## 222 (28.12.2026) · Okur: yatay okuma (APK 1.19)
+- **Yatay/dikey düğmesi:** Kitapta alt menüde yüzdenin sağında. Dokun → yatay, yeniden dokun → dikey. Son seçim kitap yeniden açılınca sürer; kitaplık ve Bütçe telefonun kendi yönünde açılır. Döndürme için APK 1.19 gerekir (`OkurAndroid.yon`).
+- **Kindle düzeni:** Yatayda iki sütun; yazı çok büyükse kendiliğinden tek sütun. "İki sayfa yan yana: Kapalı" ise hep tek. Telefon yan tutulunca bilgisayar değil telefon düzeni kullanılır (dar kenar, dolu sayfa, ön kamera payı).
+- **Okunan yer korunur:** Dönünce sayfanın ilk kelimesi yine ilk satırda kalır. Aynı düzeltme dikeyde yazı boyu değişimine de yarar.
+- Dikeyde kaydırma çubuğu daralmasın diye alt menüdeki diğer simgeler bir alt sıraya geçti.
+- PDF'te önceki EPUB'un alt bilgisi görünmez.
+
 ## 221 (27.12.2026) · Okur: çift dokununca sesli okuma, ses hatası düzeltmesi
 - **Çift dokunma:** Kitabın herhangi bir yerine çift dokununca sesli okuma başlar, yeniden çift dokununca kapanır (EPUB ve PDF, dokunmatik). Ayarlar › Sesli okuma › "Çift dokununca sesli oku", varsayılan açık. Kenarda tek dokunuş sayfayı beklemeden çevirir; ortada menü 0,3 sn sonra açılır. Fareyle çift tık eskisi gibi kelime seçer.
 - **Düzeltme:** Yeni APK'da, ses dosyaları telefona yerleştikten sonraki açılışlarda "Cannot access 'p' before initialization" uyarısı çıkıp ses başlamıyordu (219'da oluşmuştu).

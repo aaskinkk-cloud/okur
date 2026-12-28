@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><style id="yakinlastirma-yok">/* 132: iki parmakla sayfa büyüyüp küçülmez (uygulama gibi). PDF'nin kendi yakınlaştırması dokunuş olaylarıyla çalışır, etkilenmez. */html,body{touch-action:pan-x pan-y}</style>
 <title>Okur &amp; Bütçe</title>
-<meta name="surum" content="221" data-ad="Okur &amp; Bütçe" data-tarih="27.12.2026">
+<meta name="surum" content="222" data-ad="Okur &amp; Bütçe" data-tarih="27.12.2026">
 <meta name="theme-color" content="#eef0ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -76,7 +76,7 @@ window.OB_KABUK=true;
 
   /* ---- ön kamera boşluğu (Android uygulaması --kamera değişkenini bu sayfaya yazar) ---- */
   const kamOku=()=>(R.style.getPropertyValue('--kamera')||'').trim()||'0px';
-  let kam=kamOku();
+  let kam=kamOku();const yanOku=()=>(R.style.getPropertyValue('--kamYan')||'').trim()||'0px';let yan=yanOku(); /* 222: yatayda kamera yandadır */
   const ustOlc=()=>{R.style.setProperty('--kam',kam);R.style.setProperty('--ustH',$('#ust').offsetHeight+'px')};
 
   /* ---- renk: üst bant etkin uygulamanın zeminini alır; Android kabuğuna da bu renk bildirilir ---- */
@@ -106,7 +106,7 @@ window.OB_KABUK=true;
   }
   function kamDagit(){
     /* Okur kitapta kendi kamera boşluğunu kullanır; kitaplıkta ve Bütçe'de boşluğu üst bant karşılar */
-    try{const d=F.okur.contentDocument,w=F.okur.contentWindow;if(d){d.documentElement.style.setProperty('--kamera',kam);
+    try{const d=F.okur.contentDocument,w=F.okur.contentWindow;if(d){d.documentElement.style.setProperty('--kamera',kam);d.documentElement.style.setProperty('--kamYan',yan);
       try{w.RUI&&w.RUI.open&&w.RUI.vfit()}catch(e){}}}catch(e){}
     try{const d=F.butce.contentDocument;if(d)d.documentElement.style.setProperty('--kamera',kam)}catch(e){}
   }
@@ -136,7 +136,7 @@ window.OB_KABUK=true;
 
   /* ---- sekme değiştir ---- */
   function sec(k){
-    if(!F[k])return;akt=k;try{localStorage.setItem(SK,k)}catch(e){}
+    if(!F[k])return;akt=k;try{const Y=F.okur.contentWindow.Yon222;Y&&Y(k==='okur')}catch(e){} /* 222: Bütçe dik açılır, kitaba dönünce yatay sürer */try{localStorage.setItem(SK,k)}catch(e){}
     $('#sec').dataset.s=k;for(const x in F){const a=x===k;F[x].classList.toggle('pasif',!a);T[x].setAttribute('aria-selected',a);T[x].tabIndex=a?0:-1}
     yukle(k);okumaKontrol();renk();
     if(k==='butce'){try{const w=F.butce.contentWindow;w.okurAl&&w.okurAl()}catch(e){}}  /* Okur'daki yeni alıntılar hemen gelsin */
@@ -149,7 +149,7 @@ window.OB_KABUK=true;
   ustOlc();sec(akt);
   setTimeout(()=>yukle(akt==='okur'?'butce':'okur'),1800);
   addEventListener('resize',ustOlc);
-  new MutationObserver(()=>{const y=kamOku();if(y!==kam){kam=y;ustOlc();kamDagit()}}).observe(R,{attributes:true,attributeFilter:['style']});
+  new MutationObserver(()=>{const y=kamOku(),z=yanOku();if(y!==kam||z!==yan){kam=y;yan=z;ustOlc();kamDagit()}}).observe(R,{attributes:true,attributeFilter:['style']});
   /* Bütçe'nin "ana sayfa" düğmesi kabukta Okur'a döner */
   window.modulKapat=()=>sec('okur');
   /* v109: bağlantılar — q:alıntı, k:kitap (Okur) · n:not, z:zikir (Bütçe & Hedef). Hedef çerçeve hazır olana kadar bekler. */

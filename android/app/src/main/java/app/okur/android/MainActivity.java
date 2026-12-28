@@ -58,14 +58,14 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy() { if (sesMotoru != null) sesMotoru.kapat(); if (film != null) film.bitir(); super.onDestroy(); }
     private ValueCallback<Uri[]> dosyaCb;
     private android.widget.FrameLayout kap;
-    private int kameraPx = 0;
+    private int kameraPx = 0, kameraYanPx = 0; // 1.19: yatayda kamera yandadır
 
     /** Ön kamera yüksekliğini sayfaya bildirir (CSS: --kamera). Üst menü en üstte açılır, yazı kameranın altından başlar. */
     private void kameraYaz() {
         if (web == null) return;
         float d = getResources().getDisplayMetrics().density;
         int css = Math.round(kameraPx / d);
-        web.evaluateJavascript("document.documentElement.style.setProperty('--kamera','" + css + "px');try{RUI&&RUI.open&&RUI.vfit()}catch(e){}", null);
+        web.evaluateJavascript("document.documentElement.style.setProperty('--kamera','" + css + "px');document.documentElement.style.setProperty('--kamYan','" + Math.round(kameraYanPx / d) + "px');try{RUI&&RUI.open&&RUI.vfit()}catch(e){}", null);
     }
 
     @Override
@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
                 sol = ins.getDisplayCutout().getSafeInsetLeft();
                 sag = ins.getDisplayCutout().getSafeInsetRight();
             }
-            kameraPx = ust;
+            kameraPx = ust; kameraYanPx = Math.max(sol, sag);
             kameraYaz();
             return ins;
         });
@@ -437,6 +437,11 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return ""; }
         }
         @JavascriptInterface public void indirTemizle() { try { if (indirDosya != null) indirDosya.delete(); } catch (Exception e) { } indirDosya = null; }
+        /** 1.19: kitapta yatay/dikey düğmesi ("" = telefonun kendi ayarı) */
+        @JavascriptInterface public void yon(String y) { runOnUiThread(() -> setRequestedOrientation(
+            "yatay".equals(y) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            : "dikey".equals(y) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)); }
         @JavascriptInterface public void renk(String c) { runOnUiThread(() -> renkUygula(c)); }
         /** 1.12: Bütçe › Hedef › "Ürün linki ekle" — ürün sayfasını uygulama indirir (tarayıcı CORS yüzünden okuyamaz).
          *  urunBasla(url) bir iş numarası döndürür; sayfa urunSonuc(no) ile sorar: hazır değilse "", bitince {ok,kod,url,html} JSON'u. */
