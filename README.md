@@ -7,6 +7,11 @@
 
 
 
+## 225 (28.12.2026) · Okur (bilgisayar): iki sayfa arasında gidip gelme düzeldi
+- **Kök neden:** "Sağ sayfada oku" düzeninde sayfa adımı bir sütun olmalıyken her yeniden ölçmede iki sütuna sıfırlanıyordu; iki farklı yer hesaplanıp sayfa gidip geliyordu. Adım ölçüldüğü anda sabitlenir.
+- Her çevirişte bir sayfa ilerler (ikişer atlıyordu); bölüm sonundaki fazladan boş sayfa kalktı; "Bölüm 6/15" sayacı gerçek sayfa sayısını gösterir.
+- Üstte sağda bölüm adı artık hiç gösterilmez.
+
 ## 224 (28.12.2026) · Okur: yatayda varsayılan tek sütun
 - Yatay okuma tek sütunla açılır; iki sütun alt menüdeki düğmeden veya Ayarlar › "Yatayda sütun"dan seçilir. Önceki seçim bir kez tek sütuna alınır.
 
