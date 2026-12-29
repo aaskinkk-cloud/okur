@@ -7,6 +7,12 @@
 
 
 
+## 227 (29.12.2026) · Gezinme tuşları açılınca alt menü yükselir (yeni APK gerekir)
+- **Kök neden:** telefonun tuşları "geçici" kipte açılıyordu; Android bu kipte uygulamaya yer bildirmez, tuşlar alt menünün üstüne biniyordu.
+- Tuşlar artık yer bildiren kipte açılır (`AltCubuk.java`). Yükseklik sayfaya `--altcubuk` olarak yazılır; Okur ve Bütçe'nin alt menüsü, alttan açılan pencereler ve seslendirme çubuğu o kadar yükselir. **Kitap sayfası ve metin kımıldamaz.**
+- Tuşlar 3,5 sn kullanılmazsa ya da sayfaya dokununca kapanır. Simgeleri temaya göre koyu/açık olur. Menüyü kaydırırken yanlışlıkla açılırsa hemen kapanır.
+- Android 11 öncesinde ve Chrome'da davranış değişmedi.
+
 ## 226 (28.12.2026) · Okur (bilgisayar): sekme değişince titreme ve kaybolma düzeldi
 - **Kök neden:** Sekmeye dönünce yapılan "sayfa boş mu" denetimi ekranın tam ortasına bakıyordu; iki sayfalı görünümde orası cilt boşluğudur. Dolu sayfa boş sanılıp kitap baştan kuruluyordu. Artık sol ve sağ sayfaya da bakılır.
 - "Sağ sayfada oku" görünümünde pencere boyu değişince bölüm silinip yeniden yüklenmez, yerinde düzenlenir.

@@ -41,7 +41,7 @@ import java.io.OutputStream;
 /**
  * Okur — Android kabuğu.
  * Sayfa: https://aaskinkk-cloud.github.io/okur/ (GitHub'a gönderilen her güncelleme kendiliğinden gelir, çevrimdışı da açılır).
- * Ekran: kalıcı tam ekran (immersive). Alttaki tuşlar kaydırılınca sayfanın ÜSTÜNE biner, sayfa yeniden boyutlanmaz,
+ * Ekran: kalıcı tam ekran. Alttaki tuşlar kaydırılınca sayfa yeniden boyutlanmaz ve kaymaz, yalnız alt menü tuşların üstüne çıkar (AltCubuk);
  * birkaç saniye sonra kendiliğinden gizlenir. Chrome'un "Tam ekrandan çıkmak için…" uyarısı ve "Dokunarak ara" paneli bu uygulamada yoktur.
  */
 public class MainActivity extends Activity {
@@ -55,9 +55,10 @@ public class MainActivity extends Activity {
     private static final int DOSYA_SEC = 41;
     private WebView web;
     private SesMotoru sesMotoru; private FilmKopru film;
-    @Override protected void onDestroy() { if (sesMotoru != null) sesMotoru.kapat(); if (film != null) film.bitir(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (altCubuk != null) altCubuk.bitir(); if (sesMotoru != null) sesMotoru.kapat(); if (film != null) film.bitir(); super.onDestroy(); }
     private ValueCallback<Uri[]> dosyaCb;
     private android.widget.FrameLayout kap;
+    private AltCubuk altCubuk;
     private int kameraPx = 0, kameraYanPx = 0; // 1.19: yatayda kamera yandadır
 
     /** Ön kamera yüksekliğini sayfaya bildirir (CSS: --kamera). Üst menü en üstte açılır, yazı kameranın altından başlar. */
@@ -85,7 +86,9 @@ public class MainActivity extends Activity {
         kap.setBackgroundColor(0xFFDAE4D4);
         kap.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
         setContentView(kap);
+        altCubuk = new AltCubuk(this, web, this::cubukGizle);
         kap.setOnApplyWindowInsetsListener((v, ins) -> {
+            altCubuk.yer(ins);
             int ust = 0, sol = 0, sag = 0;
             if (Build.VERSION.SDK_INT >= 28 && ins.getDisplayCutout() != null) {
                 ust = ins.getDisplayCutout().getSafeInsetTop();
@@ -128,7 +131,7 @@ public class MainActivity extends Activity {
             @Override public void onPageFinished(WebView v, String url) {
                 if (url != null && url.startsWith("http") && !sayfaHata) { deneme = 0; otoDeneme = 0; v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
                     sayfaHazir = true; if (bekleyen != null) { final Runnable r = bekleyen; bekleyen = null; v.postDelayed(r, 600); } }
-                v.evaluateJavascript(INDIR_JS, null); kameraYaz(); tamEkran(); }
+                v.evaluateJavascript(INDIR_JS, null); kameraYaz(); altCubuk.sayfayaYaz(); tamEkran(); }
             @Override public void onReceivedHttpError(WebView v, android.webkit.WebResourceRequest r, android.webkit.WebResourceResponse res) {
                 if (r.isForMainFrame() && res != null && (res.getStatusCode() == 404 || res.getStatusCode() >= 500)) { sayfaHata = true; yedegeGec(v, "HTTP " + res.getStatusCode()); }
             }
@@ -159,24 +162,27 @@ public class MainActivity extends Activity {
         final Window w = getWindow();
         final View d = w.getDecorView();
         w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        int yerlesim = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        /* Android 11+: gizlemeyi aşağıdaki denetleyici yapar; eski IMMERSIVE_STICKY bayrağı çubuğu geçici (üste binen) kipe zorluyordu */
+        d.setSystemUiVisibility(Build.VERSION.SDK_INT >= 30 ? yerlesim : yerlesim | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
         if (Build.VERSION.SDK_INT >= 30) {
-            Runnable r = () -> {
-                WindowInsetsController c = d.getWindowInsetsController();
-                if (c == null) c = w.getInsetsController();
-                if (c != null) {
-                    c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                    c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                }
-            };
+            Runnable r = this::cubukGizle;
             r.run();
             d.post(r);
             d.postDelayed(r, 300);
         }
     }
 
+    private void cubukGizle() {
+        if (Build.VERSION.SDK_INT < 30) return;
+        WindowInsetsController c = getWindow().getDecorView().getWindowInsetsController();
+        if (c == null) c = getWindow().getInsetsController();
+        if (c == null) return;
+        c.setSystemBarsBehavior(1); /* BEHAVIOR_DEFAULT: açılınca uygulamaya yer bildirilir (AltCubuk) */
+        c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) { if (altCubuk != null) altCubuk.dokunus(ev); return super.dispatchTouchEvent(ev); }
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
     @Override protected void onResume() { super.onResume(); tamEkran(); if (web != null) web.onResume(); }
     @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
