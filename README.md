@@ -7,6 +7,11 @@
 
 
 
+## 228 (29.12.2026) · Okur: okuma süresi sayacı yüzdenin üstüne binmiyor
+- **Kök neden:** sayaç ekranın sağ alt köşesine sabitti; yüzde aynı yere sonradan eklenen alt bilgi satırındaydı.
+- Sayaç artık o satırın parçası: yüzdenin hemen solunda, aynı yazı boyu ve hizada. Menü açıkken menünün, seslendirme çubuğu görünürken çubuğun üstünde durur. Bilgisayar görünümünde de alt satırdadır.
+- Sayaca dokunmak sayfayı çevirmez; 3 sn basılı tutunca erken açma sürüyor. Yeni APK gerekmez.
+
 ## 227 (29.12.2026) · Gezinme tuşları açılınca alt menü yükselir (yeni APK gerekir)
 - **Kök neden:** telefonun tuşları "geçici" kipte açılıyordu; Android bu kipte uygulamaya yer bildirmez, tuşlar alt menünün üstüne biniyordu.
 - Tuşlar artık yer bildiren kipte açılır (`AltCubuk.java`). Yükseklik sayfaya `--altcubuk` olarak yazılır; Okur ve Bütçe'nin alt menüsü, alttan açılan pencereler ve seslendirme çubuğu o kadar yükselir. **Kitap sayfası ve metin kımıldamaz.**
