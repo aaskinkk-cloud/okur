@@ -7,6 +7,10 @@
 
 
 
+## 229 (30.12.2026) · Okur: alt menüde bütün simgeler tek satırda
+- Yatay okuma ve Notlar düğmeleri kaydırma çubuğunun yanından alttaki simge satırına indi (dikey telefon görünümü). Üst satırda yalnız konum, kaydırma çubuğu ve yüzde kaldı; çubuk uzadı.
+- Satır, görünen simge sayısına göre eşit aralıkla dağılır; ileride sığmazsa fazlası üst satıra alınabilir. Yatay ve bilgisayar görünümü değişmedi.
+
 ## 228 (29.12.2026) · Okur: okuma süresi sayacı yüzdenin üstüne binmiyor
 - **Kök neden:** sayaç ekranın sağ alt köşesine sabitti; yüzde aynı yere sonradan eklenen alt bilgi satırındaydı.
 - Sayaç artık o satırın parçası: yüzdenin hemen solunda, aynı yazı boyu ve hizada. Menü açıkken menünün, seslendirme çubuğu görünürken çubuğun üstünde durur. Bilgisayar görünümünde de alt satırdadır.
